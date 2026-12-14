@@ -23,11 +23,30 @@ body{margin:0;min-height:100svh;background:linear-gradient(160deg,#d9d2f0,#f6c9d
 .star{position:absolute;font-size:22px;color:#fff;text-shadow:0 2px 8px rgba(139,127,199,.6)}
 .map{font-size:34px;letter-spacing:.2em}
 .small{font-size:12px;color:#a298bd;line-height:1.7}
+
+.icons{position:absolute;left:16px;top:110px;display:flex;flex-direction:column;gap:18px;z-index:1}
+.icon{text-align:center;font-size:11px;color:#5c4a7a;cursor:pointer;width:62px}
+.icon .e{font-size:34px;filter:drop-shadow(0 4px 8px rgba(92,74,122,.35))}
+.win{touch-action:none}
+#winMusic{right:5%;top:14%;width:196px;z-index:2;transform:rotate(1.5deg);display:none}
+.wave{display:flex;gap:3px;align-items:flex-end;justify-content:center;height:38px;margin:8px 0}
+.wave i{width:5px;background:#d6336c;border-radius:3px;animation:wv 1s ease-in-out infinite}
+@keyframes wv{50%{transform:scaleY(.35)}}
+.playbtn{background:#8b7fc7;color:#fff;border:0;width:44px;height:44px;border-radius:50%;font-size:17px;cursor:pointer}
 </style></head><body>
 <div class="file"><b>FOR YOU.zip</b><br>Birthday Archive</div>
 <span class="star" style="right:12%;top:12%">✦</span>
 <span class="star" style="left:8%;top:38%">✦</span>
 <span class="star" style="right:20%;top:66%">✦</span>
+<div class="icons">
+<div class="icon" id="iconLetter"><div class="e">💌</div>letter.txt</div>
+<div class="icon" id="iconPhoto"><div class="e">🖼️</div>photo.png</div>
+<div class="icon" id="iconMusic"><div class="e">🎵</div>song.mp3</div>
+<div class="icon"><div class="e">🗑️</div>烦恼</div>
+</div>
+<div class="win" id="winMusic"><div class="bar"><span>song.mp3</span><span>×</span></div>
+<div class="body"><div class="wave" id="wave"></div>
+<button class="playbtn" id="playBtn">▶</button><p class="small">生日快乐歌 · 音乐盒版</p></div></div>
 <div class="win" id="winMain"><div class="bar"><span>FOR YOU.zip</span><span>— □ ×</span></div>
 <div class="body"><div class="env">💌</div><p class="small">点开信封<br>里面有封信</p></div></div>
 <div class="win" id="winMap"><div class="bar"><span>memory map</span><span>×</span></div>
@@ -49,6 +68,37 @@ document.getElementById('winMain').onclick=()=>{letter.style.display='block';
  setTimeout(()=>photo.style.display='block',500)};
 document.getElementById('closeLetter').onclick=e=>{e.stopPropagation();letter.style.display='none'};
 document.getElementById('winMap').onclick=()=>{photo.style.display='block'};
+
+document.getElementById('wave').innerHTML=Array.from({length:22},(_,i)=>
+ `<i style="height:${10+((i*37)%28)}px;animation-delay:${i*.07}s"></i>`).join('');
+let actx=null,playing=false;
+const N={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,G5:783.99};
+const SONG=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2]];
+function note(f,t,d){const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.015);
+ g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d)}
+document.getElementById('playBtn').onclick=e=>{e.stopPropagation();if(playing)return;
+ actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+ if(actx.state==='suspended')actx.resume();playing=true;
+ const btn=document.getElementById('playBtn');btn.textContent='♪';
+ let t=actx.currentTime+.05,total=0;
+ for(const[n,d]of SONG){note(N[n],t,Math.max(.5,d*.72));t+=d*.42;total+=d*.42}
+ setTimeout(()=>{playing=false;btn.textContent='▶'},total*1000+300)};
+const musicWin=document.getElementById('winMusic');
+document.getElementById('iconMusic').onclick=()=>musicWin.style.display='block';
+document.getElementById('iconLetter').onclick=()=>letter.style.display='block';
+document.getElementById('iconPhoto').onclick=()=>photo.style.display='block';
+// draggable windows
+let zTop=10;
+document.querySelectorAll('.win').forEach(w=>{
+ const bar=w.querySelector('.bar');let sx,sy,ox,oy,drag=false;
+ bar.addEventListener('pointerdown',e=>{drag=true;sx=e.clientX;sy=e.clientY;
+  const r=w.getBoundingClientRect();ox=r.left;oy=r.top;
+  w.style.left=ox+'px';w.style.top=oy+'px';w.style.transform='none';
+  w.style.zIndex=++zTop;bar.setPointerCapture(e.pointerId)});
+ bar.addEventListener('pointermove',e=>{if(!drag)return;
+  w.style.left=(ox+e.clientX-sx)+'px';w.style.top=(oy+e.clientY-sy)+'px'});
+ bar.addEventListener('pointerup',()=>drag=false)});
 function clock(){const d=new Date();
  document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
 clock();setInterval(clock,30000);

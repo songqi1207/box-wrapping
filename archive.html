@@ -23,24 +23,34 @@ input{width:100%;padding:14px;border:2px solid #1a1a1a;border-radius:10px;font-s
 .gift .e{font-size:40px}.gift .t{font-size:12px;color:#8a7f72;margin-top:8px}
 #result{text-align:center;font-size:17px;font-weight:800;color:#c93a2e;line-height:1.8;min-height:30px;margin:20px 0 0}
 .coupon{border:2px dashed #c93a2e;border-radius:12px;padding:16px;text-align:center;margin-top:18px;color:#c93a2e;font-weight:800;line-height:1.8}
-</style></head><body><div class="card">
-<section class="screen on" id="s0">
+
+.stamp{position:absolute;top:18px;right:18px;border:2.5px solid #c93a2e;color:#c93a2e;font-weight:900;padding:4px 10px;border-radius:6px;transform:rotate(9deg);letter-spacing:.2em;font-size:12px;opacity:.85}
+.barcode{height:34px;margin-top:22px;background:repeating-linear-gradient(90deg,#1a1a1a 0 2px,transparent 2px 5px,#1a1a1a 5px 9px,transparent 9px 12px,#1a1a1a 12px 13px,transparent 13px 17px)}
+.steps{display:flex;gap:8px;margin-bottom:18px}
+.steps i{flex:1;height:7px;border-radius:99px;background:#e8dcc8}
+.steps i.on{background:#f2762e}
+#burst{position:fixed;inset:0;pointer-events:none;z-index:20}
+.gift{position:relative;overflow:hidden}
+.gift::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);transform:translateX(-130%);transition:transform .7s}
+.gift:hover::after{transform:translateX(130%)}
+</style></head><body><canvas id="burst"></canvas><div class="card"><div class="stamp">机密</div>
+<section class="screen on" id="s0"><div class="steps"><i class="on"></i><i></i><i></i></div>
 <p class="eyebrow">PRIVATE ARCHIVE · 专属档案</p>
 <h1>请输入档案密码</h1>
 <p class="sub" id="hint">这份档案只属于一个人。<br>密码提示：你的生日（随便输 4 位也行）</p>
 <input id="pwd" inputmode="numeric" maxlength="8" placeholder="••••">
 <div class="bar" id="bar"><i id="barFill"></i></div>
 <button class="btn" id="unlock">解锁档案</button>
-<div class="tag">本人专属</div>
+<div class="barcode"></div><div class="tag">本人专属</div>
 </section>
-<section class="screen" id="s1">
+<section class="screen" id="s1"><div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
 <p class="eyebrow">身份验证 · 滑块拼图</p>
 <h1>把这张照片<br>拼回去</h1>
 <div class="photo">🎂</div>
 <div class="track" id="track"><div class="knob" id="knob">→</div></div>
 <p class="sub" style="text-align:center">把滑块拖到最右边</p>
 </section>
-<section class="screen" id="s2">
+<section class="screen" id="s2"><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
 <p class="eyebrow">VERIFIED · 验证通过</p>
 <h1 id="doneTitle">寿星本人请签收</h1>
 <div class="strip">🎁 礼物柜已解锁</div>
@@ -74,6 +84,15 @@ function moveKnob(x){const r=track.getBoundingClientRect();
 knob.addEventListener('pointerdown',e=>{drag=true;knob.setPointerCapture(e.pointerId)});
 knob.addEventListener('pointermove',e=>{if(drag)moveKnob(e.clientX)});
 knob.addEventListener('pointerup',()=>drag=false);
-document.querySelectorAll('.gift').forEach(g=>g.onclick=()=>{
+const bc=document.getElementById('burst'),bx=bc.getContext('2d');let parts=[];
+function burstFx(){bc.width=innerWidth;bc.height=innerHeight;
+ const cols=['#f2762e','#ffd23f','#3fae6a','#ff8fab','#a8c8ff'];
+ for(let i=0;i<100;i++)parts.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*12,vy:-Math.random()*10-3,g:.32,s:5+Math.random()*6,c:cols[i%5],r:Math.random()*6.28,vr:(Math.random()-.5)*.3});
+ if(!burstFx.on){burstFx.on=true;requestAnimationFrame(tick)}}
+function tick(){bx.clearRect(0,0,bc.width,bc.height);parts=parts.filter(p=>p.y<bc.height+20);
+ for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;
+  bx.save();bx.translate(p.x,p.y);bx.rotate(p.r);bx.fillStyle=p.c;bx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);bx.restore()}
+ if(parts.length)requestAnimationFrame(tick);else{burstFx.on=false;bx.clearRect(0,0,bc.width,bc.height)}}
+document.querySelectorAll('.gift').forEach(g=>g.onclick=()=>{burstFx();
  document.getElementById('result').textContent=g.dataset.r});
 </script></body></html>

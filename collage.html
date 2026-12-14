@@ -23,11 +23,27 @@ clip-path:polygon(0 4%,3% 0,97% 2%,100% 96%,96% 100%,2% 98%)}
 .msg{text-align:center;font-size:19px;font-weight:800;color:#c96f2e;line-height:1.9;margin:28px 0 0}
 .from{text-align:center;color:#b08a5e;font-size:14px;margin-top:10px}
 .center{text-align:center}
+
+.tape{position:absolute;width:92px;height:24px;background:rgba(255,214,165,.8);border-radius:3px;box-shadow:0 3px 8px rgba(150,100,50,.18);z-index:2}
+.doodle{position:absolute;color:#e88a8a;font-size:20px;opacity:.75;pointer-events:none}
+.station{position:relative}
+.station::before{content:"";position:absolute;left:16px;top:38px;bottom:-20px;border-left:3px dashed #f0b429;opacity:.7}
+.station:last-child::before{display:none}
+.pola::before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);width:70px;height:19px;background:rgba(168,216,234,.75);border-radius:3px;z-index:2}
+.cal{position:relative}
+.cal::before,.cal::after{content:"";position:absolute;top:-11px;width:64px;height:21px;background:rgba(255,214,165,.85);border-radius:3px}
+.cal::before{left:26px;transform:rotate(-6deg)}.cal::after{right:26px;transform:rotate(6deg)}
 </style></head><body><div class="wrap">
 <section class="screen on" id="s0">
 <div class="clip" id="clip"></div>
 <div class="note" id="note">每一站都有小故事，<br>牵好手，我们出发啦 →</div>
 <span class="sticker" style="right:16px;top:120px">🐹🎂</span>
+<span class="tape" style="left:6px;top:64px;transform:rotate(-8deg)"></span>
+<span class="tape" style="right:2px;top:320px;transform:rotate(10deg);background:rgba(168,216,234,.75)"></span>
+<span class="doodle" style="right:34px;top:52px">♡ ♡</span>
+<span class="doodle" style="left:16px;top:250px">✿ ✿</span>
+<span class="sticker" style="left:52%;top:196px;font-size:30px">🍓</span>
+<span class="sticker" style="right:8px;top:420px;font-size:34px">🧸</span>
 <span class="sticker" style="right:70px;top:230px;font-size:30px">💗</span>
 <span class="sticker" style="left:8px;top:300px;font-size:28px">⭐</span>
 <div style="height:130px"></div>
@@ -54,6 +70,9 @@ const caps=[q.get('c1')||'我们的春天',q.get('c2')||'一起晒太阳',q.get(
 const ems=['🌸','☀️','🍀','🎂'],bgs=['#ffe3ec','#fff3d6','#e3f2e1','#e8e6ff'];
 document.getElementById('stations').innerHTML=caps.map((c,i)=>
  `<div class="station"><div class="dot">${i+1}</div><div class="pola"><div class="ph" style="background:${bgs[i]}">${ems[i]}</div><div class="cap">${c}</div></div></div>`).join('');
+const now=new Date();
+document.getElementById('day').textContent=now.getDate();
+document.getElementById('mon').textContent=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][now.getMonth()]+' · HAPPY BIRTHDAY';
 document.getElementById('go').onclick=()=>{
  document.getElementById('s0').classList.remove('on');
  document.getElementById('s1').classList.add('on');scrollTo(0,0)};
