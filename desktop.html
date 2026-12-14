@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Birthday Archive</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;background:linear-gradient(160deg,#d9d2f0,#f6c9d4);font-family:ui-monospace,"PingFang SC",monospace;color:#4a3f6b;overflow:hidden}
+.file{position:absolute;top:20px;left:20px;font-size:13px;color:#8b7fc7;line-height:1.8}
+.file b{color:#d6336c}
+.win{position:absolute;background:#fff;border:2px solid #8b7fc7;border-radius:10px;box-shadow:8px 8px 0 rgba(139,127,199,.45);overflow:hidden;cursor:pointer;transition:transform .35s}
+.win:active{transform:scale(.98)}
+.bar{background:#e6ddf5;padding:8px 12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;border-bottom:2px solid #8b7fc7}
+.body{padding:18px;text-align:center}
+#winMain{left:50%;top:16%;transform:translateX(-58%);width:min(330px,80vw);z-index:3}
+#winMain:active{transform:translateX(-58%) scale(.98)}
+.env{font-size:76px;line-height:1.2}
+#winMap{right:4%;top:44%;width:170px;z-index:2;transform:rotate(2deg)}
+#winPhoto{left:4%;top:56%;width:180px;z-index:4;transform:rotate(-2deg);display:none}
+#winLetter{left:50%;top:12%;transform:translateX(-50%);width:min(360px,90vw);z-index:6;display:none}
+.letterBody{padding:26px 24px;text-align:left;font-family:"PingFang SC",sans-serif}
+.letterBody .to{font-weight:800;font-size:17px}
+.letterBody .msg{font-size:16px;line-height:1.95;margin:18px 0;color:#5c4a7a}
+.letterBody .from{text-align:right;color:#a298bd;font-size:13px}
+.taskbar{position:absolute;left:0;right:0;bottom:0;background:#8b7fc7;color:#fff;padding:12px 18px;display:flex;gap:14px;align-items:center;font-size:13px;z-index:8}
+.taskbar .start{background:#fff;color:#8b7fc7;font-weight:800;padding:5px 14px;border-radius:6px}
+.star{position:absolute;font-size:22px;color:#fff;text-shadow:0 2px 8px rgba(139,127,199,.6)}
+.map{font-size:34px;letter-spacing:.2em}
+.small{font-size:12px;color:#a298bd;line-height:1.7}
+</style></head><body>
+<div class="file"><b>FOR YOU.zip</b><br>Birthday Archive</div>
+<span class="star" style="right:12%;top:12%">✦</span>
+<span class="star" style="left:8%;top:38%">✦</span>
+<span class="star" style="right:20%;top:66%">✦</span>
+<div class="win" id="winMain"><div class="bar"><span>FOR YOU.zip</span><span>— □ ×</span></div>
+<div class="body"><div class="env">💌</div><p class="small">点开信封<br>里面有封信</p></div></div>
+<div class="win" id="winMap"><div class="bar"><span>memory map</span><span>×</span></div>
+<div class="body"><div class="map">✦—✦<br>╲ ✦</div><p class="small">我们的星图</p></div></div>
+<div class="win" id="winPhoto"><div class="bar"><span>photo.png</span><span>×</span></div>
+<div class="body"><div style="font-size:64px">🎂</div><p class="small" id="photoCap">新的一岁</p></div></div>
+<div class="win" id="winLetter"><div class="bar"><span>letter.txt</span><span id="closeLetter">×</span></div>
+<div class="letterBody"><div class="to" id="to">亲爱的你：</div>
+<div class="msg" id="msg">愿你新的一岁<br>被爱包围，好运常在 ✨</div>
+<div class="from" id="from"></div></div></div>
+<div class="taskbar"><span class="start">开始</span><span>💌 FOR YOU.zip</span><span style="margin-left:auto" id="clock"></span></div>
+<script>const q=new URLSearchParams(location.search);
+if(q.get('name')){document.getElementById('to').textContent='亲爱的 '+q.get('name')+'：';document.title='给 '+q.get('name')+' 的档案'}
+if(q.get('msg'))document.getElementById('msg').textContent=q.get('msg');
+if(q.get('c4'))document.getElementById('photoCap').textContent=q.get('c4');
+if(q.get('from'))document.getElementById('from').textContent='—— '+q.get('from');
+const letter=document.getElementById('winLetter'),photo=document.getElementById('winPhoto');
+document.getElementById('winMain').onclick=()=>{letter.style.display='block';
+ setTimeout(()=>photo.style.display='block',500)};
+document.getElementById('closeLetter').onclick=e=>{e.stopPropagation();letter.style.display='none'};
+document.getElementById('winMap').onclick=()=>{photo.style.display='block'};
+function clock(){const d=new Date();
+ document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')}
+clock();setInterval(clock,30000);
+</script></body></html>

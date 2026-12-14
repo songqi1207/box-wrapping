@@ -45,11 +45,12 @@ textarea{resize:none;min-height:80px}
 <div class="step">第 1 页 / 共 6 页</div><div class="emoji">🎴</div>
 <h2>选一种贺卡类型</h2><p>五种形态，玩法完全不一样。</p>
 <div class="types" id="types">
-<button class="type on" data-form="pink">📖 双页翻书</button>
-<button class="type" data-form="letter">💌 信封拆信</button>
-<button class="type" data-form="flip">🎁 3D 翻卡</button>
-<button class="type" data-form="wall">📸 照片墙</button>
-<button class="type" data-form="cake">🎂 许愿蛋糕</button>
+<button class="type on" data-form="heart">💗 弹窗拼爱心</button>
+<button class="type" data-form="paper">✉️ 纸质翻页卡</button>
+<button class="type" data-form="archive">🗂️ 档案闯关</button>
+<button class="type" data-form="collage">🧩 奶油拼贴</button>
+<button class="type" data-form="desktop">🖥️ 复古桌面</button>
+<button class="type" data-form="pink">📖 双页翻书</button>
 </div>
 <label>翻书款的节日主题（其他类型不用选）</label>
 <div class="types" id="themes">
@@ -120,7 +121,7 @@ let tx=null;
 addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;
  if(dx<-60&&cur<sheets.length-1){cur++;render()}else if(dx>60&&cur>0){cur--;render()}},{passive:true});
-let chosenTheme='birthday',chosenForm='pink';
+let chosenTheme='birthday',chosenForm='heart';
 document.querySelectorAll('#types .type').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('#types .type').forEach(x=>x.classList.remove('on'));
  b.classList.add('on');chosenForm=b.dataset.form});

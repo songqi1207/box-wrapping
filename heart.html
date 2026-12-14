@@ -1,0 +1,82 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>生日快乐</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;overflow:hidden;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:radial-gradient(circle at 50% 42%,#f9c9d8,#e58bb0 78%);transition:background 1s}
+body.dark{background:#050505}
+.pop{position:absolute;width:118px;padding:7px 8px 9px;border-radius:9px;box-shadow:0 8px 20px rgba(160,60,100,.28);transform:translate(-50%,-50%) scale(0);transition:transform .35s cubic-bezier(.2,1.6,.4,1);z-index:2}
+.pop.in{transform:translate(-50%,-50%) scale(1) rotate(var(--r))}
+.pop .bar{display:flex;justify-content:space-between;font-size:10px;color:#d96a8a;margin-bottom:3px}
+.pop .txt{font-size:11.5px;color:#7a3b4a;text-align:center;line-height:1.45;font-weight:600}
+#center{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);text-align:center;z-index:1;opacity:0;transition:opacity .8s}
+#center.show{opacity:1}
+#center .big{font-size:clamp(38px,10vw,58px);font-weight:900;color:#d92b2b;letter-spacing:.06em;text-shadow:0 3px 0 rgba(255,255,255,.6)}
+#center .en{font-size:17px;color:#d92b2b;letter-spacing:.35em;font-weight:700}
+#card{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%) scale(0);width:min(340px,86vw);background:#fff8ec;border-radius:20px;padding:28px 24px;text-align:center;box-shadow:0 24px 50px rgba(160,60,100,.35);z-index:5;transition:transform .5s cubic-bezier(.2,1.5,.4,1)}
+#card.show{transform:translate(-50%,-50%) scale(1)}
+#card h1{color:#d92b2b;font-size:34px;margin:0 0 8px}
+#card p{color:#9a7a72;font-size:14px;line-height:1.7;margin:0 0 18px}
+#go{background:#ff8fab;color:#fff;border:0;padding:14px 28px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 22px rgba(255,143,171,.5)}
+#cakePage{position:absolute;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:6}
+#cakePage.show{display:flex}
+.ring{position:absolute;width:min(78vw,380px);height:min(78vw,380px);border:2px solid rgba(255,198,92,.75);border-radius:50%;transform:rotateX(72deg);box-shadow:0 0 34px rgba(255,198,92,.55);animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotateX(72deg) rotateZ(360deg)}}
+.cake{font-size:150px;filter:drop-shadow(0 0 34px rgba(255,220,160,.75));animation:float 3.4s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-14px)}}
+#cakePage .wish{color:#ffe9b8;font-size:20px;font-weight:800;margin-top:26px;text-align:center;line-height:1.7;padding:0 20px}
+.pill{position:absolute;top:18px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35);padding:8px 16px;border-radius:999px;font-size:13px;cursor:pointer;z-index:7}
+#replay{left:16px}#back{right:16px}
+#burst{position:fixed;inset:0;pointer-events:none;z-index:8}
+</style></head><body>
+<canvas id="burst"></canvas>
+<div id="center"><div class="big" id="centerBig">生日快乐</div><div class="en">HAPPY BIRTHDAY</div></div>
+<div id="card"><h1 id="cardTitle">生日快乐 ❤</h1><p id="cardMsg">愿你新的一岁<br>被爱包围，好运常在 ✨</p><button id="go">🎂 进入星河蛋糕 →</button></div>
+<div id="cakePage"><button class="pill" id="replay">组装我的蛋糕</button><button class="pill" id="back">返回</button>
+<div class="ring"></div><div class="cake">🎂</div><p class="wish" id="wish"></p></div>
+<script>const q=new URLSearchParams(location.search);
+const name=q.get('name')||'你';
+document.getElementById('centerBig').textContent=name==='你'?'生日快乐':name+' 生日快乐';
+document.getElementById('cardTitle').textContent=(name==='你'?'生日快乐':name+' 生日快乐')+' ❤';
+if(q.get('msg'))document.getElementById('cardMsg').textContent=q.get('msg');
+document.getElementById('wish').textContent=q.get('wish')||'愿望收到啦，今年一定实现 🎉';
+const texts=['祝'+name+'生日快乐','天天开心','好运常在','心想事成','平安喜乐','暴富暴美','万事顺意','被爱包围'];
+const cols=['#ffffff','#d8f0e2','#fdf3d8','#e6ddf5'];
+const pops=[];
+function heartPoint(t){const x=16*Math.pow(Math.sin(t),3);
+ const y=13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t);return[x,y]}
+function build(){
+ pops.forEach(p=>p.remove());pops.length=0;
+ document.getElementById('center').classList.remove('show');
+ document.getElementById('card').classList.remove('show');
+ const cx=innerWidth/2,cy=innerHeight*.44,scale=Math.min(innerWidth,innerHeight)/38;
+ const N=64;
+ for(let i=0;i<N;i++){const t=i/N*Math.PI*2,[hx,hy]=heartPoint(t);
+  const el=document.createElement('div');el.className='pop';
+  el.style.left=(cx+hx*scale)+'px';el.style.top=(cy-hy*scale)+'px';
+  el.style.background=cols[i%4];el.style.setProperty('--r',((Math.random()-.5)*10)+'deg');
+  el.style.zIndex=2+(i%3);
+  el.innerHTML='<div class="bar"><span>💗</span><span>×</span></div><div class="txt">'+texts[i%texts.length]+'</div>';
+  document.body.appendChild(el);pops.push(el);
+  setTimeout(()=>el.classList.add('in'),350+i*95)}
+ setTimeout(()=>document.getElementById('center').classList.add('show'),350+N*95+250);
+ setTimeout(()=>document.getElementById('card').classList.add('show'),350+N*95+1150)}
+build();
+const bc=document.getElementById('burst'),bx=bc.getContext('2d');let parts=[];
+function burstFx(){bc.width=innerWidth;bc.height=innerHeight;
+ const cols2=['#ff8fab','#ffc65c','#8fd0a0','#a8c8ff','#ffffff'];
+ for(let i=0;i<130;i++)parts.push({x:innerWidth/2,y:innerHeight*.48,vx:(Math.random()-.5)*13,vy:-Math.random()*10-3,g:.3,s:5+Math.random()*6,c:cols2[i%5],r:Math.random()*6.28,vr:(Math.random()-.5)*.3});
+ if(!burstFx.on){burstFx.on=true;requestAnimationFrame(tick)}}
+function tick(){bx.clearRect(0,0,bc.width,bc.height);parts=parts.filter(p=>p.y<bc.height+20);
+ for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;
+  bx.save();bx.translate(p.x,p.y);bx.rotate(p.r);bx.fillStyle=p.c;bx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);bx.restore()}
+ if(parts.length)requestAnimationFrame(tick);else{burstFx.on=false;bx.clearRect(0,0,bc.width,bc.height)}}
+document.getElementById('go').onclick=()=>{
+ document.body.classList.add('dark');
+ pops.forEach(p=>p.style.opacity=0);
+ document.getElementById('center').style.opacity=0;
+ document.getElementById('card').style.transform='translate(-50%,-50%) scale(0)';
+ setTimeout(()=>{document.getElementById('cakePage').classList.add('show');burstFx()},650)};
+document.getElementById('back').onclick=()=>{
+ document.body.classList.remove('dark');
+ document.getElementById('cakePage').classList.remove('show');build()};
+document.getElementById('replay').onclick=burstFx;
+</script></body></html>

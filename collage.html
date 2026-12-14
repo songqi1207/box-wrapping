@@ -1,0 +1,60 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>生日拼贴</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#6b4a2f;
+background:#fdf6e3;background-image:linear-gradient(rgba(168,200,232,.55) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(232,138,138,.45) 1.5px,transparent 1.5px);background-size:40px 40px}
+.wrap{max-width:460px;margin:auto;padding:30px 20px 54px;position:relative}
+.clip{font-size:clamp(30px,9vw,44px);font-weight:900;line-height:1.25;margin:6px 0 4px}
+.clip span{display:inline-block;padding:1px 7px;margin:2px 1px;border-radius:4px;box-shadow:0 3px 8px rgba(150,100,50,.2)}
+.note{background:#fff;padding:12px 16px;box-shadow:0 8px 18px rgba(150,100,50,.16);font-size:14px;line-height:1.8;transform:rotate(-1.5deg);margin:20px 0;max-width:300px;
+clip-path:polygon(0 4%,3% 0,97% 2%,100% 96%,96% 100%,2% 98%)}
+.sticker{position:absolute;font-size:44px;filter:drop-shadow(0 6px 10px rgba(150,100,50,.3))}
+.btn{background:#fff;color:#c96f2e;border:2px solid #f0c9a0;padding:14px 30px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 10px 22px rgba(150,100,50,.22)}
+.screen{display:none}.screen.on{display:block}
+.cal{background:#fff;border-radius:16px;box-shadow:0 18px 36px rgba(150,100,50,.22);padding:24px;text-align:center;transform:rotate(-1deg);margin:10px 0 22px}
+.cal .mon{color:#d92b2b;font-weight:800;letter-spacing:.4em;font-size:13px}
+.cal .day{font-size:92px;font-weight:900;line-height:1.1;color:#3a2c1e}
+.cal .ph{height:150px;border-radius:10px;background:linear-gradient(150deg,#ffe3ec,#fff3d6);display:flex;align-items:center;justify-content:center;font-size:64px}
+.station{display:flex;gap:14px;align-items:flex-start;margin:0 0 18px}
+.dot{flex:0 0 34px;width:34px;height:34px;border-radius:50%;background:#ff8fab;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 14px rgba(255,143,171,.5);z-index:1}
+.pola{flex:1;background:#fff;border-radius:6px;padding:10px 10px 8px;box-shadow:0 12px 24px rgba(150,100,50,.18);transform:rotate(-1.5deg)}
+.pola .ph{height:118px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:52px}
+.pola .cap{text-align:center;font-size:13px;color:#96714c;padding:9px 0 4px}
+.msg{text-align:center;font-size:19px;font-weight:800;color:#c96f2e;line-height:1.9;margin:28px 0 0}
+.from{text-align:center;color:#b08a5e;font-size:14px;margin-top:10px}
+.center{text-align:center}
+</style></head><body><div class="wrap">
+<section class="screen on" id="s0">
+<div class="clip" id="clip"></div>
+<div class="note" id="note">每一站都有小故事，<br>牵好手，我们出发啦 →</div>
+<span class="sticker" style="right:16px;top:120px">🐹🎂</span>
+<span class="sticker" style="right:70px;top:230px;font-size:30px">💗</span>
+<span class="sticker" style="left:8px;top:300px;font-size:28px">⭐</span>
+<div style="height:130px"></div>
+<div class="center"><button class="btn" id="go">牵好手出发啦 →</button></div>
+</section>
+<section class="screen" id="s1">
+<div class="cal"><div class="mon" id="mon">HAPPY BIRTHDAY</div><div class="day" id="day">🎂</div>
+<div class="ph">📸</div></div>
+<div id="stations"></div>
+<p class="msg" id="msg">愿你新的一岁<br>被爱包围，好运常在 ✨</p>
+<p class="from" id="from"></p>
+</section>
+</div>
+<script>const q=new URLSearchParams(location.search);
+const name=q.get('name')||'';
+const word=name?name+' 生日快乐':'HAPPY BIRTHDAY';
+const cols=['#ffd6e0','#fff3d6','#d8f0e2','#d6e8ff','#e6ddf5'];
+document.getElementById('clip').innerHTML=[...word].map((c,i)=>
+ c===' '?' ':`<span style="background:${cols[i%5]};transform:rotate(${((i*37)%13)-6}deg)">${c}</span>`).join('');
+if(name)document.title=name+' 的生日拼贴';
+if(q.get('msg'))document.getElementById('msg').textContent=q.get('msg');
+if(q.get('from'))document.getElementById('from').textContent='—— '+q.get('from')+' 💌';
+const caps=[q.get('c1')||'我们的春天',q.get('c2')||'一起晒太阳',q.get('c3')||'好运常在',q.get('c4')||'新的一岁'];
+const ems=['🌸','☀️','🍀','🎂'],bgs=['#ffe3ec','#fff3d6','#e3f2e1','#e8e6ff'];
+document.getElementById('stations').innerHTML=caps.map((c,i)=>
+ `<div class="station"><div class="dot">${i+1}</div><div class="pola"><div class="ph" style="background:${bgs[i]}">${ems[i]}</div><div class="cap">${c}</div></div></div>`).join('');
+document.getElementById('go').onclick=()=>{
+ document.getElementById('s0').classList.remove('on');
+ document.getElementById('s1').classList.add('on');scrollTo(0,0)};
+</script></body></html>

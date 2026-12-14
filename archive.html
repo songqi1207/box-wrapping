@@ -1,0 +1,79 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>专属档案</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;background:#f3ead8;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#1a1a1a;display:flex;align-items:center;justify-content:center;padding:24px 14px}
+.card{width:min(400px,94vw);background:#fffdf7;border:2px solid #1a1a1a;border-radius:14px;box-shadow:10px 10px 0 #f2762e;padding:30px 26px;position:relative}
+.eyebrow{color:#c93a2e;font-size:11px;font-weight:800;letter-spacing:.32em;margin:0 0 12px}
+h1{font-size:30px;margin:0 0 10px;line-height:1.35}
+.sub{color:#8a7f72;font-size:13.5px;line-height:1.7;margin:0 0 20px}
+input{width:100%;padding:14px;border:2px solid #1a1a1a;border-radius:10px;font-size:18px;letter-spacing:.5em;text-align:center;font-family:ui-monospace,monospace;background:#fff}
+.btn{width:100%;margin-top:16px;background:#1a1a1a;color:#fff;border:0;padding:15px;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer}
+.btn:active{transform:scale(.98)}
+.tag{position:absolute;right:-8px;bottom:-14px;background:#ffd23f;border:2px solid #1a1a1a;padding:5px 12px;font-size:12px;font-weight:800;transform:rotate(-4deg)}
+.bar{height:12px;border:2px solid #1a1a1a;border-radius:99px;overflow:hidden;margin:18px 0 8px;display:none}
+.bar i{display:block;height:100%;width:0;background:#f2762e;transition:width .9s}
+.screen{display:none}.screen.on{display:block}
+.track{position:relative;height:52px;background:#d8f0e2;border:2px solid #1a1a1a;border-radius:99px;margin:22px 0 6px}
+.knob{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#3fae6a;border:2px solid #1a1a1a;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:grab;touch-action:none;color:#fff}
+.photo{height:170px;border:2px solid #1a1a1a;box-shadow:8px 8px 0 #1a1a1a;background:linear-gradient(150deg,#ffe3ec,#fff3d6);display:flex;align-items:center;justify-content:center;font-size:74px;margin:6px 0 4px}
+.strip{background:#f2762e;color:#fff;font-weight:800;padding:11px 14px;border-radius:8px;margin:16px 0;text-align:center;letter-spacing:.15em}
+.gifts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.gift{border:2px solid #1a1a1a;border-radius:12px;padding:18px 6px 12px;text-align:center;cursor:pointer;background:#fff;transition:transform .3s}
+.gift:active{transform:scale(.96)}
+.gift .e{font-size:40px}.gift .t{font-size:12px;color:#8a7f72;margin-top:8px}
+#result{text-align:center;font-size:17px;font-weight:800;color:#c93a2e;line-height:1.8;min-height:30px;margin:20px 0 0}
+.coupon{border:2px dashed #c93a2e;border-radius:12px;padding:16px;text-align:center;margin-top:18px;color:#c93a2e;font-weight:800;line-height:1.8}
+</style></head><body><div class="card">
+<section class="screen on" id="s0">
+<p class="eyebrow">PRIVATE ARCHIVE · 专属档案</p>
+<h1>请输入档案密码</h1>
+<p class="sub" id="hint">这份档案只属于一个人。<br>密码提示：你的生日（随便输 4 位也行）</p>
+<input id="pwd" inputmode="numeric" maxlength="8" placeholder="••••">
+<div class="bar" id="bar"><i id="barFill"></i></div>
+<button class="btn" id="unlock">解锁档案</button>
+<div class="tag">本人专属</div>
+</section>
+<section class="screen" id="s1">
+<p class="eyebrow">身份验证 · 滑块拼图</p>
+<h1>把这张照片<br>拼回去</h1>
+<div class="photo">🎂</div>
+<div class="track" id="track"><div class="knob" id="knob">→</div></div>
+<p class="sub" style="text-align:center">把滑块拖到最右边</p>
+</section>
+<section class="screen" id="s2">
+<p class="eyebrow">VERIFIED · 验证通过</p>
+<h1 id="doneTitle">寿星本人请签收</h1>
+<div class="strip">🎁 礼物柜已解锁</div>
+<div class="gifts">
+<div class="gift" data-r="闪光礼物：愿你新的一岁，闪闪发光 ✨"><div class="e">✨</div><div class="t">神秘礼物 A</div></div>
+<div class="gift" data-r="礼盒礼物：好运常在，万事顺意 🎁"><div class="e">🎁</div><div class="t">神秘礼物 B</div></div>
+<div class="gift" data-r="小熊礼物：被爱包围，天天开心 🧸"><div class="e">🧸</div><div class="t">神秘礼物 C</div></div>
+</div>
+<p id="result"></p>
+<div class="coupon" id="coupon">🎟️ 专属券<br>凭此券兑换一个拥抱</div>
+</section>
+</div>
+<script>const q=new URLSearchParams(location.search);
+if(q.get('name')){document.getElementById('doneTitle').textContent=q.get('name')+' 本人请签收';
+ document.getElementById('hint').innerHTML='这份档案只属于 '+q.get('name')+'。<br>密码提示：你的生日（随便输 4 位也行）';
+ document.title=q.get('name')+' 的专属档案'}
+if(q.get('msg'))document.getElementById('coupon').innerHTML='🎟️ 专属券<br>'+q.get('msg');
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+ document.getElementById(id).classList.add('on')}
+document.getElementById('unlock').onclick=()=>{
+ const v=document.getElementById('pwd').value.trim();
+ if(v.length<4){document.getElementById('hint').textContent='密码至少 4 位，再想想？';return}
+ const bar=document.getElementById('bar');bar.style.display='block';
+ requestAnimationFrame(()=>document.getElementById('barFill').style.width='100%');
+ setTimeout(()=>show('s1'),1000)};
+const track=document.getElementById('track'),knob=document.getElementById('knob');let drag=false;
+function moveKnob(x){const r=track.getBoundingClientRect();
+ const max=r.width-knob.offsetWidth-8;let left=Math.max(4,Math.min(max,x-r.left-22));
+ knob.style.left=left+'px';
+ if(left>=max-2){knob.textContent='✓';setTimeout(()=>show('s2'),350)}}
+knob.addEventListener('pointerdown',e=>{drag=true;knob.setPointerCapture(e.pointerId)});
+knob.addEventListener('pointermove',e=>{if(drag)moveKnob(e.clientX)});
+knob.addEventListener('pointerup',()=>drag=false);
+document.querySelectorAll('.gift').forEach(g=>g.onclick=()=>{
+ document.getElementById('result').textContent=g.dataset.r});
+</script></body></html>
