@@ -1,0 +1,103 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>定制你的生日贺卡</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;background:#fff3f0;background-image:radial-gradient(#ffd9d2 1.6px,transparent 1.7px);background-size:26px 26px;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#7a3b4a;overflow:hidden}
+.wrap{max-width:430px;margin:auto;padding:26px 18px 40px;min-height:100svh;display:flex;flex-direction:column}
+h1{font-size:30px;color:#e75480;margin:4px 0 2px}
+.sub{color:#b06a7d;font-size:14px;margin:0 0 16px}
+.dots{display:flex;gap:8px;margin:6px 0 16px}
+.dot{flex:1;height:6px;border-radius:99px;background:#ffd0dc;transition:background .3s}
+.dot.on{background:#ff8fab}
+.stage{flex:1;perspective:1300px;position:relative}
+.sheet{position:absolute;inset:0;background:#fffdfa;border-radius:22px;padding:26px 22px;box-shadow:0 16px 36px rgba(231,84,128,.16);transform-origin:left center;transition:transform .65s cubic-bezier(.3,.8,.3,1),opacity .65s;backface-visibility:hidden;display:flex;flex-direction:column}
+.sheet::before{content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-2deg);width:96px;height:24px;background:rgba(255,214,165,.8);border-radius:3px}
+.sheet.done{transform:rotateY(-102deg);opacity:0;pointer-events:none}
+.sheet.wait{transform:rotateY(24deg) translateX(26px);opacity:0;pointer-events:none}
+.step{font-size:12px;letter-spacing:.35em;color:#e88ca0;font-weight:700}
+.sheet h2{font-size:24px;color:#e75480;margin:10px 0 6px}
+.sheet p{font-size:14px;color:#a35d70;line-height:1.7;margin:0 0 16px}
+label{display:block;font-weight:700;font-size:14px;margin:14px 0 7px;color:#c94f78}
+input,textarea{width:100%;padding:13px 14px;border:1.5px solid #ffd0dc;border-radius:12px;font-size:16px;font-family:inherit;background:#fff;color:#7a3b4a}
+textarea{resize:none;min-height:80px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.nav{display:flex;gap:10px;margin-top:18px}
+.btn{flex:1;background:#ff8fab;color:#fff;border:0;padding:15px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(255,143,171,.45)}
+.btn.ghost{flex:0 0 96px;background:#fff;color:#e75480;border:1.5px solid #ffb3c6;box-shadow:none}
+.btn:active{transform:scale(.97)}
+.out{display:none;background:#fff0f3;border:1.5px dashed #ff8fab;border-radius:14px;padding:16px;word-break:break-all;font-size:14px;line-height:1.7;margin-top:14px}
+.out a{color:#e75480;font-weight:700}
+.note{font-size:13px;color:#c08a97;line-height:1.8;text-align:center;margin-top:14px}
+.emoji{font-size:40px}
+</style></head><body><div class="wrap">
+<h1>定制生日贺卡 🎂</h1>
+<p class="sub">一关一页，翻着填。填完生成专属链接发给 TA。</p>
+<div class="dots" id="dots"></div>
+<div class="stage" id="stage">
+
+<section class="sheet">
+<div class="step">第 1 页 / 共 5 页</div><div class="emoji">💗</div>
+<h2>第一关 · 爱心弹窗</h2><p>先告诉贺卡，这是送给谁的。</p>
+<label>收礼人名字</label><input id="name" maxlength="12" placeholder="比如：小满">
+<label>你的署名</label><input id="from" maxlength="12" placeholder="比如：阿哲">
+</section>
+
+<section class="sheet">
+<div class="step">第 2 页 / 共 5 页</div><div class="emoji">🎁</div>
+<h2>第二关 · 刮刮乐</h2><p>写一句藏在涂层下面的祝福，TA 刮开才能看到。</p>
+<label>刮刮乐祝福</label><textarea id="msg" maxlength="60" placeholder="比如：愿你新的一岁，被爱包围，好运常在 ✨"></textarea>
+</section>
+
+<section class="sheet">
+<div class="step">第 3 页 / 共 5 页</div><div class="emoji">📸</div>
+<h2>第三关 · 拍立得</h2><p>给四张拍立得各写一句小字。换合照是付费定制版，先写字。</p>
+<div class="grid2">
+<input id="c1" maxlength="10" placeholder="我们的春天">
+<input id="c2" maxlength="10" placeholder="一起晒太阳">
+<input id="c3" maxlength="10" placeholder="好运常在">
+<input id="c4" maxlength="10" placeholder="新的一岁">
+</div>
+</section>
+
+<section class="sheet">
+<div class="step">第 4 页 / 共 5 页</div><div class="emoji">🕯️</div>
+<h2>最后一关 · 吹蜡烛</h2><p>TA 点灭三根蜡烛后，出现这句话。</p>
+<label>许愿后的话</label><textarea id="wish" maxlength="50" placeholder="比如：愿望收到啦，今年一定实现 🎉"></textarea>
+</section>
+
+<section class="sheet">
+<div class="step">第 5 页 / 共 5 页</div><div class="emoji">💌</div>
+<h2>做好啦！</h2><p>点下面生成专属链接，复制发给 TA，点开就是为 TA 定制的贺卡。</p>
+<button class="btn" id="gen">生成专属链接</button>
+<div class="out" id="out"></div>
+<p class="note">想换你们的合照、加专属音乐和更多关卡？私信「贺卡」定制。</p>
+</section>
+
+</div>
+<div class="nav">
+<button class="btn ghost" id="prev">← 上一页</button>
+<button class="btn" id="next">下一页 →</button>
+</div>
+</div>
+<script>
+const sheets=[...document.querySelectorAll('.sheet')],dots=document.getElementById('dots');
+let cur=0;
+sheets.forEach(()=>{const d=document.createElement('div');d.className='dot';dots.appendChild(d)});
+function render(){sheets.forEach((s,i)=>{s.className='sheet'+(i<cur?' done':i>cur?' wait':'')});
+ [...dots.children].forEach((d,i)=>d.classList.toggle('on',i<=cur));
+ document.getElementById('prev').style.visibility=cur===0?'hidden':'visible';
+ document.getElementById('next').style.visibility=cur===sheets.length-1?'hidden':'visible'}
+document.getElementById('next').onclick=()=>{if(cur<sheets.length-1){cur++;render()}};
+document.getElementById('prev').onclick=()=>{if(cur>0){cur--;render()}};
+render();
+document.getElementById('gen').onclick=()=>{
+ const q=new URLSearchParams();
+ for(const id of['name','from','msg','c1','c2','c3','c4','wish']){
+  const v=document.getElementById(id).value.trim();if(v)q.set(id,v)}
+ const url=location.origin+location.pathname.replace(/make\.html$/,'pink.html')+(q.toString()?'?'+q.toString():'');
+ const out=document.getElementById('out');out.style.display='block';
+ out.innerHTML='你的专属贺卡链接（已复制，点开预览）：<br><a href="'+url+'" target="_blank">'+url+'</a>';
+ if(navigator.clipboard)navigator.clipboard.writeText(url).catch(()=>{});
+};
+</script></body></html>
