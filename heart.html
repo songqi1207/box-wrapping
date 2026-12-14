@@ -40,6 +40,16 @@ body.dark .star{opacity:.9}
 .flame{position:absolute;bottom:212px;width:15px;height:22px;background:radial-gradient(circle at 50% 78%,#fff7cc,#ffc65c 55%,#ff8c42);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;transform:translateX(-3px);animation:flick .5s ease-in-out infinite alternate;filter:drop-shadow(0 0 14px #ffc65c)}
 @keyframes flick{to{transform:translateX(-3px) scale(1.14) rotate(3deg)}}
 .berry{position:absolute;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff8fab,#d6336c)}
+
+.bless{color:#ffd6e0;font-size:15px;line-height:2;text-align:center;margin-top:14px;padding:0 24px;opacity:0;transition:opacity 1s}
+.bless.show{opacity:1}
+#blow{margin-top:20px;background:linear-gradient(135deg,#ff8fab,#ffc65c);color:#fff;border:0;padding:13px 30px;border-radius:999px;font-size:15px;font-weight:800;cursor:pointer;box-shadow:0 12px 26px rgba(255,143,171,.45)}
+.flame.out{opacity:0;transform:translateX(-3px) scale(.2);transition:all .5s}
+.smoke{position:absolute;bottom:214px;width:8px;height:26px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.7),transparent 70%);opacity:0}
+.smoke.go{animation:smk 1.6s ease-out forwards}
+@keyframes smk{0%{opacity:.8;transform:translateY(0)}100%{opacity:0;transform:translateY(-46px) translateX(10px) scale(1.8)}}
+.miniPola{position:absolute;background:#fff;border-radius:6px;padding:7px 7px 20px;box-shadow:0 14px 30px rgba(0,0,0,.5);font-size:34px;opacity:0;transition:all .8s cubic-bezier(.2,1.5,.4,1)}
+.miniPola.show{opacity:1}
 </style></head><body>
 <canvas id="burst"></canvas>
 <div id="center"><div class="big" id="centerBig">生日快乐</div><div class="en">HAPPY BIRTHDAY</div></div>
@@ -52,7 +62,14 @@ body.dark .star{opacity:.9}
 <div class="cand" style="left:148px"></div><div class="flame" style="left:148px"></div>
 <div class="berry" style="left:52px;bottom:58px"></div><div class="berry" style="left:160px;bottom:58px"></div>
 <div class="berry" style="left:86px;bottom:114px"></div><div class="berry" style="left:128px;bottom:114px"></div>
-</div><p class="wish" id="wish"></p></div>
+</div><p class="wish" id="wish"></p>
+<p class="bless" id="bless"></p>
+<button id="blow">🕯️ 吹灭蜡烛许个愿</button>
+<div class="miniPola" id="mp1" style="left:5%;bottom:12%;transform:rotate(-8deg) translateY(30px)">🌸</div>
+<div class="miniPola" id="mp2" style="right:5%;bottom:16%;transform:rotate(7deg) translateY(30px)">🧸</div>
+<div class="miniPola" id="mp3" style="left:8%;top:16%;transform:rotate(5deg) translateY(-30px)">🍓</div>
+<div class="miniPola" id="mp4" style="right:8%;top:13%;transform:rotate(-6deg) translateY(-30px)">✨</div>
+</div>
 <script>const q=new URLSearchParams(location.search);
 const name=q.get('name')||'你';
 document.getElementById('centerBig').textContent=name==='你'?'生日快乐':name+' 生日快乐';
@@ -108,5 +125,27 @@ document.getElementById('go').onclick=()=>{
 document.getElementById('back').onclick=()=>{
  document.body.classList.remove('dark');
  document.getElementById('cakePage').classList.remove('show');build()};
+
+const from=q.get('from');
+document.getElementById('bless').innerHTML=
+ (q.get('msg')||'新的一岁，愿你被爱包围<br>好运常在，万事顺意')+
+ (from?'<br><span style="color:#ffc65c">—— '+from+' 💌</span>':'');
+let blown=false;
+document.getElementById('blow').onclick=function(){
+ if(blown){ // relight
+  document.querySelectorAll('.flame').forEach(f=>f.classList.remove('out'));
+  this.textContent='🕯️ 吹灭蜡烛许个愿';blown=false;return}
+ blown=true;
+ document.querySelectorAll('.flame').forEach((f,i)=>{
+  setTimeout(()=>{f.classList.add('out');
+   const sm=document.createElement('div');sm.className='smoke go';
+   sm.style.left=f.style.left;f.parentNode.appendChild(sm);
+   setTimeout(()=>sm.remove(),1700)},i*260)});
+ setTimeout(()=>{burstFx();
+  document.getElementById('bless').classList.add('show');
+  ['mp1','mp2','mp3','mp4'].forEach((id,i)=>
+   setTimeout(()=>document.getElementById(id).classList.add('show'),i*220));
+ },900);
+ this.textContent='🔥 重新点亮蜡烛'};
 document.getElementById('replay').onclick=burstFx;
 </script></body></html>
