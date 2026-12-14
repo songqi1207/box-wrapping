@@ -97,7 +97,9 @@ document.getElementById('gen').onclick=()=>{
   const v=document.getElementById(id).value.trim();if(v)q.set(id,v)}
  const url=location.origin+location.pathname.replace(/make\.html$/,'pink.html')+(q.toString()?'?'+q.toString():'');
  const out=document.getElementById('out');out.style.display='block';
- out.innerHTML='你的专属贺卡链接（已复制，点开预览）：<br><a href="'+url+'" target="_blank">'+url+'</a>';
+ out.innerHTML='专属贺卡做好啦，已复制链接 💌<br><a href="'+url+'" target="_blank" style="font-size:17px">👉 点开预览你的专属贺卡</a><br><button class="btn" id="copyBtn" style="margin-top:12px;padding:12px">再复制一次链接</button>';
  if(navigator.clipboard)navigator.clipboard.writeText(url).catch(()=>{});
+ document.getElementById('copyBtn').onclick=()=>{if(navigator.clipboard)navigator.clipboard.writeText(url).catch(()=>{});
+  document.getElementById('copyBtn').textContent='已复制 ✓ 发给 TA 吧'};
 };
 </script></body></html>
