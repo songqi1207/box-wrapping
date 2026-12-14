@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>一封信 · 专属贺卡</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;background:#f6efe6;background-image:radial-gradient(#e8dcc8 1.6px,transparent 1.7px);background-size:26px 26px;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#5a4632;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.wrap{width:min(430px,94vw);text-align:center;padding:24px 0 40px}
+h1{font-size:30px;color:#8a5a3b;margin:0 0 8px}.sub{color:#a98a6a;font-size:14px;margin:0 0 34px}
+.env{position:relative;width:min(360px,88vw);height:230px;margin:auto;cursor:pointer;perspective:900px}
+.body{position:absolute;inset:0;background:#fdf8ef;border-radius:12px;box-shadow:0 20px 40px rgba(138,90,59,.25);overflow:hidden}
+.body::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 49.6%,#e8dcc8 50%,transparent 50.4%),linear-gradient(-115deg,transparent 49.6%,#e8dcc8 50%,transparent 50.4%)}
+.flap{position:absolute;left:0;right:0;top:0;height:52%;background:#f3e7d3;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .8s cubic-bezier(.3,.7,.3,1);z-index:3}
+.seal{position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#d96a5a,#a83a2e);color:#ffe9e0;display:flex;align-items:center;justify-content:center;font-size:24px;z-index:4;box-shadow:0 6px 14px rgba(168,58,46,.4);transition:opacity .4s}
+.letter{position:absolute;left:5%;right:5%;top:8%;bottom:6%;background:#fffdf7;border-radius:8px;box-shadow:0 10px 24px rgba(138,90,59,.2);padding:26px 22px;z-index:2;transition:transform .9s cubic-bezier(.3,.7,.3,1) .25s;display:flex;flex-direction:column}
+.env.open .flap{transform:rotateX(178deg);z-index:1}
+.env.open .seal{opacity:0}
+.env.open .letter{transform:translateY(-46%) scale(1.04)}
+.letter .to{font-size:19px;font-weight:800;color:#8a5a3b;text-align:left}
+.letter .msg{font-size:16px;line-height:1.9;color:#6b543e;margin:auto 0}
+.letter .from{text-align:right;color:#a98a6a;font-size:14px}
+.hint{color:#b39a7a;font-size:13px;margin-top:26px}
+</style></head><body><div class="wrap">
+<h1 id="title">一封信</h1><p class="sub">点一下火漆，拆开看看</p>
+<div class="env" id="env"><div class="body"></div>
+<div class="letter"><div class="to" id="to">亲爱的你：</div><div class="msg" id="msg">愿你新的一岁<br>被爱包围，好运常在 ✨</div><div class="from" id="from"></div></div>
+<div class="flap"></div><div class="seal">💌</div></div>
+<p class="hint">拆信型贺卡</p></div>
+<script>const q=new URLSearchParams(location.search);
+if(q.get('name')){document.getElementById('to').textContent='亲爱的 '+q.get('name')+'：';document.title='给 '+q.get('name')+' 的一封信'}
+if(q.get('msg'))document.getElementById('msg').textContent=q.get('msg');
+if(q.get('from'))document.getElementById('from').textContent='—— '+q.get('from');
+document.getElementById('env').onclick=e=>e.currentTarget.classList.toggle('open');
+</script></body></html>

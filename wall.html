@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>照片墙 · 专属贺卡</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;background:#fdf6ec;background-image:radial-gradient(#f0dfc2 1.6px,transparent 1.7px);background-size:26px 26px;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#6b4a2f}
+.wrap{max-width:430px;margin:auto;padding:34px 20px 50px}
+h1{font-size:34px;color:#c96f2e;text-align:center;margin:0 0 6px}
+.sub{text-align:center;color:#b08a5e;font-size:14px;margin:0 0 26px}
+.wall{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pola{background:#fff;border-radius:6px;padding:10px 10px 8px;box-shadow:0 12px 24px rgba(150,100,50,.18);cursor:pointer;transition:transform .5s;position:relative}
+.pola::before{content:"";position:absolute;top:-10px;left:50%;transform:translateX(-50%) rotate(-3deg);width:64px;height:18px;background:rgba(255,214,165,.85);border-radius:3px}
+.pola:nth-child(odd){transform:rotate(-3deg)}.pola:nth-child(even){transform:rotate(3deg)}
+.pola.flip{transform:rotateY(180deg)}
+.ph{height:128px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:54px}
+.cap{text-align:center;font-size:13px;color:#96714c;padding:9px 0 4px}
+.msg{text-align:center;font-size:18px;font-weight:800;color:#c96f2e;line-height:1.8;margin:30px 0 0}
+.from{text-align:center;color:#b08a5e;font-size:14px;margin-top:10px}
+.hint{text-align:center;color:#c4a678;font-size:13px;margin-top:22px}
+</style></head><body><div class="wrap">
+<h1 id="title">我们的照片墙</h1><p class="sub">点一点照片，会翻面哦</p>
+<div class="wall">
+<div class="pola"><div class="ph" style="background:#ffe3ec">🌸</div><div class="cap" id="cap1">我们的春天</div></div>
+<div class="pola"><div class="ph" style="background:#fff3d6">☀️</div><div class="cap" id="cap2">一起晒太阳</div></div>
+<div class="pola"><div class="ph" style="background:#e3f2e1">🍀</div><div class="cap" id="cap3">好运常在</div></div>
+<div class="pola"><div class="ph" style="background:#e8e6ff">🎂</div><div class="cap" id="cap4">新的一岁</div></div>
+</div>
+<p class="msg" id="msg">愿你新的一岁<br>被爱包围，好运常在 ✨</p>
+<p class="from" id="from"></p><p class="hint">照片墙型贺卡 · 可换合照</p></div>
+<script>const q=new URLSearchParams(location.search);
+if(q.get('name')){document.getElementById('title').textContent=q.get('name')+' 的照片墙';document.title=q.get('name')+' 的照片墙'}
+if(q.get('msg'))document.getElementById('msg').textContent=q.get('msg');
+for(let i=1;i<=4;i++)if(q.get('c'+i))document.getElementById('cap'+i).textContent=q.get('c'+i);
+if(q.get('from'))document.getElementById('from').textContent='—— '+q.get('from')+' 💌';
+document.querySelectorAll('.pola').forEach(el=>el.onclick=()=>el.classList.toggle('flip'));
+</script></body></html>

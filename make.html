@@ -43,8 +43,16 @@ textarea{resize:none;min-height:80px}
 
 <section class="sheet">
 <div class="step">第 1 页 / 共 6 页</div><div class="emoji">🎴</div>
-<h2>这张卡送给什么日子</h2><p>五种类型，配色、文案和音乐都不一样。</p>
+<h2>选一种贺卡类型</h2><p>五种形态，玩法完全不一样。</p>
 <div class="types" id="types">
+<button class="type on" data-form="pink">📖 双页翻书</button>
+<button class="type" data-form="letter">💌 信封拆信</button>
+<button class="type" data-form="flip">🎁 3D 翻卡</button>
+<button class="type" data-form="wall">📸 照片墙</button>
+<button class="type" data-form="cake">🎂 许愿蛋糕</button>
+</div>
+<label>翻书款的节日主题（其他类型不用选）</label>
+<div class="types" id="themes">
 <button class="type on" data-theme="birthday">🎂 生日</button>
 <button class="type" data-theme="christmas">🎄 圣诞</button>
 <button class="type" data-theme="love">💗 表白</button>
@@ -112,15 +120,18 @@ let tx=null;
 addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;
  if(dx<-60&&cur<sheets.length-1){cur++;render()}else if(dx>60&&cur>0){cur--;render()}},{passive:true});
-let chosenTheme='birthday';
-document.querySelectorAll('.type').forEach(b=>b.onclick=()=>{
- document.querySelectorAll('.type').forEach(x=>x.classList.remove('on'));
+let chosenTheme='birthday',chosenForm='pink';
+document.querySelectorAll('#types .type').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#types .type').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');chosenForm=b.dataset.form});
+document.querySelectorAll('#themes .type').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#themes .type').forEach(x=>x.classList.remove('on'));
  b.classList.add('on');chosenTheme=b.dataset.theme});
 document.getElementById('gen').onclick=()=>{
  const q=new URLSearchParams();q.set('theme',chosenTheme);
  for(const id of['name','from','msg','c1','c2','c3','c4','wish']){
   const v=document.getElementById(id).value.trim();if(v)q.set(id,v)}
- const url=location.origin+location.pathname.replace(/make\.html$/,'pink.html')+(q.toString()?'?'+q.toString():'');
+ const url=location.origin+location.pathname.replace(/make\.html$/,chosenForm+'.html')+(q.toString()?'?'+q.toString():'');
  const out=document.getElementById('out');out.style.display='block';
  out.innerHTML='专属贺卡做好啦，已复制链接 💌<br><a href="'+url+'" target="_blank" style="font-size:17px">👉 点开预览你的专属贺卡</a><br><button class="btn" id="copyBtn" style="margin-top:12px;padding:12px">再复制一次链接</button>';
  if(navigator.clipboard)navigator.clipboard.writeText(url).catch(()=>{});
