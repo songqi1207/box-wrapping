@@ -50,6 +50,15 @@ input{width:100%;padding:14px;border:2px solid #1a1a1a;border-radius:10px;font-s
 <div class="track" id="track"><div class="knob" id="knob">→</div></div>
 <p class="sub" style="text-align:center">把滑块拖到最右边</p>
 </section>
+<section class="screen" id="sQuiz">
+<p class="eyebrow">身份验证 · 回忆确认</p>
+<h1>今天是什么日子？</h1>
+<p class="sub">答对了，礼物柜才会打开。</p>
+<button class="btn quizBtn" data-ok="0" style="background:#fff;color:#1a1a1a;border:2px solid #1a1a1a">普通的一天</button>
+<button class="btn quizBtn" data-ok="1">🎂 我的生日！</button>
+<button class="btn quizBtn" data-ok="0" style="background:#fff;color:#1a1a1a;border:2px solid #1a1a1a">发工资的日子</button>
+<p class="sub" id="quizHint" style="text-align:center;margin-top:14px"></p>
+</section>
 <section class="screen" id="s2"><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
 <p class="eyebrow">VERIFIED · 验证通过</p>
 <h1 id="doneTitle">寿星本人请签收</h1>
@@ -80,10 +89,13 @@ const track=document.getElementById('track'),knob=document.getElementById('knob'
 function moveKnob(x){const r=track.getBoundingClientRect();
  const max=r.width-knob.offsetWidth-8;let left=Math.max(4,Math.min(max,x-r.left-22));
  knob.style.left=left+'px';
- if(left>=max-2){knob.textContent='✓';setTimeout(()=>show('s2'),350)}}
+ if(left>=max-2){knob.textContent='✓';setTimeout(()=>show('sQuiz'),350)}}
 knob.addEventListener('pointerdown',e=>{drag=true;knob.setPointerCapture(e.pointerId)});
 knob.addEventListener('pointermove',e=>{if(drag)moveKnob(e.clientX)});
 knob.addEventListener('pointerup',()=>drag=false);
+document.querySelectorAll('.quizBtn').forEach(b=>b.onclick=()=>{
+ if(b.dataset.ok==='1'){show('s2')}
+ else{document.getElementById('quizHint').textContent='不对哦，再想想 🎂'}});
 const bc=document.getElementById('burst'),bx=bc.getContext('2d');let parts=[];
 function burstFx(){bc.width=innerWidth;bc.height=innerHeight;
  const cols=['#f2762e','#ffd23f','#3fae6a','#ff8fab','#a8c8ff'];
