@@ -33,26 +33,41 @@ textarea{resize:none;min-height:80px}
 .out a{color:#e75480;font-weight:700}
 .note{font-size:13px;color:#c08a97;line-height:1.8;text-align:center;margin-top:14px}
 .emoji{font-size:40px}
+.types{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.type{padding:16px 0;border:1.5px solid #ffd0dc;border-radius:14px;background:#fff;font-size:16px;font-weight:700;color:#c94f78;cursor:pointer;font-family:inherit}
+.type.on{background:#ff8fab;color:#fff;border-color:#ff8fab;box-shadow:0 8px 18px rgba(255,143,171,.4)}
 </style></head><body><div class="wrap">
 <h1>定制生日贺卡 🎂</h1>
-<p class="sub">一页一页，翻着填。填完生成专属链接发给 TA。</p>
+<p class="sub">先选类型，再一页一页翻着填。填完生成专属链接发给 TA。</p>
 <div class="stage" id="stage">
 
 <section class="sheet">
-<div class="step">第 1 页 / 共 5 页</div><div class="emoji">💌</div>
+<div class="step">第 1 页 / 共 6 页</div><div class="emoji">🎴</div>
+<h2>这张卡送给什么日子</h2><p>五种类型，配色、文案和音乐都不一样。</p>
+<div class="types" id="types">
+<button class="type on" data-theme="birthday">🎂 生日</button>
+<button class="type" data-theme="christmas">🎄 圣诞</button>
+<button class="type" data-theme="love">💗 表白</button>
+<button class="type" data-theme="newyear">🧧 新年</button>
+<button class="type" data-theme="thanks">🌷 感谢</button>
+</div>
+</section>
+
+<section class="sheet">
+<div class="step">第 2 页 / 共 6 页</div><div class="emoji">💌</div>
 <h2>封面 · 送给谁</h2><p>先告诉贺卡，这是送给谁的。</p>
 <label>收礼人名字</label><input id="name" maxlength="12" placeholder="比如：小满">
 <label>你的署名</label><input id="from" maxlength="12" placeholder="比如：阿哲">
 </section>
 
 <section class="sheet">
-<div class="step">第 2 页 / 共 5 页</div><div class="emoji">🎁</div>
+<div class="step">第 3 页 / 共 6 页</div><div class="emoji">🎁</div>
 <h2>刮刮乐</h2><p>写一句藏在涂层下面的祝福，TA 刮开才能看到。</p>
 <label>刮刮乐祝福</label><textarea id="msg" maxlength="60" placeholder="比如：愿你新的一岁，被爱包围，好运常在 ✨"></textarea>
 </section>
 
 <section class="sheet">
-<div class="step">第 3 页 / 共 5 页</div><div class="emoji">📸</div>
+<div class="step">第 4 页 / 共 6 页</div><div class="emoji">📸</div>
 <h2>拍立得</h2><p>给四张拍立得各写一句小字。换合照是付费定制版，先写字。</p>
 <div class="grid2">
 <input id="c1" maxlength="10" placeholder="我们的春天">
@@ -63,13 +78,13 @@ textarea{resize:none;min-height:80px}
 </section>
 
 <section class="sheet">
-<div class="step">第 4 页 / 共 5 页</div><div class="emoji">🕯️</div>
+<div class="step">第 5 页 / 共 6 页</div><div class="emoji">🕯️</div>
 <h2>吹蜡烛</h2><p>TA 点灭三根蜡烛后，出现这句话。</p>
 <label>许愿后的话</label><textarea id="wish" maxlength="50" placeholder="比如：愿望收到啦，今年一定实现 🎉"></textarea>
 </section>
 
 <section class="sheet">
-<div class="step">第 5 页 / 共 5 页</div><div class="emoji">💌</div>
+<div class="step">第 6 页 / 共 6 页</div><div class="emoji">💌</div>
 <h2>做好啦！</h2><p>点下面生成专属链接，复制发给 TA，点开就是为 TA 定制的贺卡。</p>
 <button class="btn" id="gen">生成专属链接</button>
 <div class="out" id="out"></div>
@@ -97,8 +112,12 @@ let tx=null;
 addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;
  if(dx<-60&&cur<sheets.length-1){cur++;render()}else if(dx>60&&cur>0){cur--;render()}},{passive:true});
+let chosenTheme='birthday';
+document.querySelectorAll('.type').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('.type').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');chosenTheme=b.dataset.theme});
 document.getElementById('gen').onclick=()=>{
- const q=new URLSearchParams();
+ const q=new URLSearchParams();q.set('theme',chosenTheme);
  for(const id of['name','from','msg','c1','c2','c3','c4','wish']){
   const v=document.getElementById(id).value.trim();if(v)q.set(id,v)}
  const url=location.origin+location.pathname.replace(/make\.html$/,'pink.html')+(q.toString()?'?'+q.toString():'');

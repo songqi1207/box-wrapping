@@ -2,8 +2,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>生日快乐 · 专属贺卡</title>
 <style>
+:root{--accent:#e75480;--accent2:#ff8fab;--soft:#ffb3c6;--ink:#7a3b4a;--sub:#a35d70;--faint:#c08a97;--tagbg:#ffe3ec;--scratchbg:#fff0f3;--bg:#f7e8e4;--dotbg:#f3d5cf;--step:#e88ca0}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100svh;background:#f7e8e4;background-image:radial-gradient(#f3d5cf 1.6px,transparent 1.7px);background-size:26px 26px;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#7a3b4a;overflow:hidden}
+body{margin:0;min-height:100svh;background:var(--bg);background-image:radial-gradient(var(--dotbg) 1.6px,transparent 1.7px);background-size:26px 26px;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);overflow:hidden}
 #burst{position:fixed;inset:0;pointer-events:none;z-index:30}
 .wrap{max-width:760px;margin:auto;padding:20px 12px 26px;min-height:100svh;display:flex;flex-direction:column;justify-content:center}
 .book{position:relative;height:min(72svh,560px);perspective:1800px;filter:drop-shadow(0 24px 36px rgba(160,60,90,.28))}
@@ -19,39 +20,39 @@ body{margin:0;min-height:100svh;background:#f7e8e4;background-image:radial-gradi
 .flip.fromRight.go{transform:rotateY(-180deg)}
 .flip.fromLeft{left:0;transform-origin:right center}
 .flip.fromLeft.go{transform:rotateY(180deg)}
-.tag{align-self:center;background:#ffe3ec;color:#e75480;padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.25em}
-h1{font-size:clamp(28px,7vw,44px);line-height:1.3;color:#e75480;text-align:center;margin:22px 0 10px}
+.tag{align-self:center;background:var(--tagbg);color:var(--accent);padding:5px 12px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.25em}
+h1{font-size:clamp(28px,7vw,44px);line-height:1.3;color:var(--accent);text-align:center;margin:22px 0 10px}
 .sub{text-align:center;color:#b06a7d;font-size:13px;line-height:1.8;margin:0}
-.step{font-size:11px;letter-spacing:.3em;color:#e88ca0;font-weight:700}
-h2{font-size:21px;color:#e75480;margin:8px 0 4px}
-.panel p{font-size:12.5px;color:#a35d70;line-height:1.7;margin:0 0 12px}
-.btn{background:#ffb3c6;color:#fff;border:0;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(255,143,171,.45)}
+.step{font-size:11px;letter-spacing:.3em;color:var(--step);font-weight:700}
+h2{font-size:21px;color:var(--accent);margin:8px 0 4px}
+.panel p{font-size:12.5px;color:var(--sub);line-height:1.7;margin:0 0 12px}
+.btn{background:var(--soft);color:#fff;border:0;padding:12px 22px;border-radius:999px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(255,143,171,.45)}
 .btn:active{transform:scale(.97)}
 .center{text-align:center;margin-top:20px}
 .bigemoji{font-size:64px;text-align:center;margin:auto 0}
-.from{text-align:center;color:#c08a97;font-size:13px;margin-top:auto;line-height:1.8}
-#scratchBox{position:relative;flex:1;min-height:150px;border-radius:14px;background:#fff0f3;display:flex;align-items:center;justify-content:center;overflow:hidden}
-#scratchMsg{font-size:17px;font-weight:800;color:#e75480;text-align:center;line-height:1.7;padding:0 14px}
+.from{text-align:center;color:var(--faint);font-size:13px;margin-top:auto;line-height:1.8}
+#scratchBox{position:relative;flex:1;min-height:150px;border-radius:14px;background:var(--scratchbg);display:flex;align-items:center;justify-content:center;overflow:hidden}
+#scratchMsg{font-size:17px;font-weight:800;color:var(--accent);text-align:center;line-height:1.7;padding:0 14px}
 #scratch{position:absolute;inset:0;touch-action:none}
 .polas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .pola{background:#fff;border-radius:6px;padding:7px 7px 5px;box-shadow:0 8px 16px rgba(122,59,74,.14);cursor:pointer;transition:transform .5s}
 .pola:nth-child(odd){transform:rotate(-2.5deg)}.pola:nth-child(even){transform:rotate(2.5deg)}
 .pola.flip2{transform:rotateY(180deg)}
 .ph{height:76px;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:34px}
-.cap{text-align:center;font-size:11.5px;color:#a35d70;padding:6px 0 3px}
+.cap{text-align:center;font-size:11.5px;color:var(--sub);padding:6px 0 3px}
 .candles{display:flex;justify-content:center;gap:16px;margin:14px 0 6px}
 .candle{font-size:42px;cursor:pointer;transition:filter .3s,opacity .3s;background:none;border:0;padding:0}
 .candle.out{filter:grayscale(1);opacity:.35}
 .cake{text-align:center;font-size:24px}
-#wish{text-align:center;font-size:15px;font-weight:700;color:#e75480;min-height:24px;line-height:1.7}
+#wish{text-align:center;font-size:15px;font-weight:700;color:var(--accent);min-height:24px;line-height:1.7}
 .nav{position:absolute;left:18px;right:18px;bottom:16px;display:flex;align-items:center;gap:10px;z-index:12}
-.navbtn{flex:0 0 104px;background:#ff8fab;color:#fff;border:0;padding:13px 0;border-radius:999px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(255,143,171,.45)}
-.navbtn.ghost{background:#fff;color:#e75480;border:1.5px solid #ffb3c6;box-shadow:none}
+.navbtn{flex:0 0 104px;background:var(--accent2);color:#fff;border:0;padding:13px 0;border-radius:999px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 18px rgba(255,143,171,.45)}
+.navbtn.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--soft);box-shadow:none}
 .navbtn:active{transform:scale(.97)}
 .dots{display:flex;gap:7px;align-items:center;justify-content:center;flex:1}
 .dot{width:8px;height:8px;border-radius:99px;background:#ffd0dc;transition:all .3s}
-.dot.on{width:22px;background:#ff8fab}
-.hint{text-align:center;color:#c08a97;font-size:13px;margin:14px 0 0}
+.dot.on{width:22px;background:var(--accent2)}
+.hint{text-align:center;color:var(--faint);font-size:13px;margin:14px 0 0}
 @media (max-width:520px){
  .panel{padding:20px 13px 78px}
  h2{font-size:18px}.panel p{font-size:11.5px}
@@ -77,13 +78,13 @@ h2{font-size:21px;color:#e75480;margin:8px 0 4px}
 <div id="panels" style="display:none">
 <section class="panel" id="p0">
 <span class="tag">扉 页</span>
-<div class="bigemoji">💌</div>
+<div class="bigemoji" id="emoji0">💌</div>
 <p class="from" id="fromLine">一本为你做的小书<br>翻开看看 →</p>
 </section>
 <section class="panel" id="p1">
 <span class="tag">专 属 贺 卡</span>
 <h1 id="title">生日快乐<br>呀！🎂</h1>
-<p class="sub">这不是一张图，是一本小书。<br>一页一页翻，慢慢玩</p>
+<p class="sub" id="coverSub">这不是一张图，是一本小书。<br>一页一页翻，慢慢玩</p>
 <div class="center"><button class="btn" id="musicBtn">♪ 生日歌</button></div>
 </section>
 <section class="panel" id="p2">
@@ -95,7 +96,7 @@ h2{font-size:21px;color:#e75480;margin:8px 0 4px}
 <h2>拍立得 📸</h2>
 <p>点一点照片，会翻面哦。</p>
 <div class="polas">
-<div class="pola"><div class="ph" style="background:#ffe3ec">🌸</div><div class="cap" id="cap1">我们的春天</div></div>
+<div class="pola"><div class="ph" style="background:var(--tagbg)">🌸</div><div class="cap" id="cap1">我们的春天</div></div>
 <div class="pola"><div class="ph" style="background:#fff3d6">☀️</div><div class="cap" id="cap2">一起晒太阳</div></div>
 <div class="pola"><div class="ph" style="background:#e3f2e1">🍀</div><div class="cap" id="cap3">好运常在</div></div>
 <div class="pola"><div class="ph" style="background:#e8e6ff">🎂</div><div class="cap" id="cap4">新的一岁</div></div>
@@ -112,7 +113,7 @@ h2{font-size:21px;color:#e75480;margin:8px 0 4px}
 </section>
 <section class="panel" id="p5">
 <span class="tag">完</span>
-<div class="bigemoji">🎉</div>
+<div class="bigemoji" id="emoji5">🎉</div>
 <p class="from" id="endLine">新的一岁，天天开心</p>
 </section>
 </div>
@@ -124,6 +125,30 @@ if(q.get('msg'))document.getElementById('scratchMsg').textContent=q.get('msg');
 for(let i=1;i<=4;i++)if(q.get('c'+i))document.getElementById('cap'+i).textContent=q.get('c'+i);
 if(q.get('from')){document.getElementById('fromLine').innerHTML='—— 来自 '+q.get('from')+' 💌<br>翻开看看 →';
  document.getElementById('endLine').innerHTML='新的一岁，天天开心<br>—— '+q.get('from')+' 💌'}
+
+// themes: birthday / christmas / love / newyear / thanks
+const THEMES={
+birthday:{vars:{},title:'生日快乐<br>呀！🎂',named:n=>n+'<br>生日快乐呀！🎂',sub:'这不是一张图，是一本小书。<br>一页一页翻，慢慢玩',msg:'愿你新的一岁<br>被爱包围，好运常在 ✨',end:'新的一岁，天天开心',e0:'💌',e5:'🎉',ph:['🌸','☀️','🍀','🎂'],music:'♪ 生日歌',song:'birthday'},
+christmas:{vars:{'--accent':'#b23a2e','--accent2':'#2e7d4f','--soft':'#7fb069','--ink':'#4a2c2a','--sub':'#8a5a52','--faint':'#b08a80','--tagbg':'#f6e3d3','--scratchbg':'#eef5ee','--bg':'#eef3ec','--dotbg':'#d8e6d5','--step':'#c08552'},
+title:'圣诞快乐<br>🎄',named:n=>n+'<br>圣诞快乐 🎄',sub:'一本小小的圣诞书<br>翻开看看',msg:'愿你的圣诞<br>有雪、有光、有人陪 ✨',end:'圣诞快乐，平安喜乐',e0:'🎄',e5:'🎅',ph:['🎄','🦌','⛄','🎁'],music:'♪ 铃儿响叮当',song:'jingle'},
+love:{vars:{'--accent':'#d6336c','--accent2':'#f06595','--soft':'#faa2c1','--ink':'#5c2e3e','--sub':'#96536b','--faint':'#bd8a9c','--tagbg':'#ffe0eb','--scratchbg':'#fff0f6','--bg':'#fdf0f3','--dotbg':'#f8d7e0','--step':'#e88ca0'},
+title:'有句话<br>想对你说 💗',named:n=>n+'<br>有句话想对你说 💗',sub:'写在一本小书里<br>一页一页翻',msg:'遇见你之后<br>普通日子都发光 ✨',end:'往后余生，都是你',e0:'💗',e5:'💞',ph:['💗','🌹','🍓','💌'],music:'♪ 小情歌',song:'love'},
+newyear:{vars:{'--accent':'#c0392b','--accent2':'#e67e22','--soft':'#f0b429','--ink':'#5a2d1a','--sub':'#96604a','--faint':'#bd968a','--tagbg':'#fdeeda','--scratchbg':'#fdf3e3','--bg':'#fdf6ec','--dotbg':'#f5e3c8','--step':'#d98a4a'},
+title:'新年快乐<br>🧧',named:n=>n+'<br>新年快乐 🧧',sub:'一本新年小书<br>翻开有好运',msg:'新的一年<br>好运常在，万事顺意 ✨',end:'新年快乐，岁岁平安',e0:'🧧',e5:'🎆',ph:['🧧','🏮','🍊','🎆'],music:'♪ 恭喜发财',song:'newyear'},
+thanks:{vars:{'--accent':'#7b5ea7','--accent2':'#9b7ed9','--soft':'#c3aee6','--ink':'#3e3355','--sub':'#6f6390','--faint':'#a298bd','--tagbg':'#ece5f7','--scratchbg':'#f3effa','--bg':'#f5f2fa','--dotbg':'#e2d9f2','--step':'#a58ac9'},
+title:'谢谢你<br>🌷',named:n=>n+'<br>谢谢你 🌷',sub:'有些感谢<br>写成一本小书',msg:'谢谢你一直以来的<br>陪伴和照顾 ✨',end:'感恩有你，愿你被温柔以待',e0:'🌷',e5:'💐',ph:['🌷','🌻','🍵','💐'],music:'♪ 感恩的心',song:'thanks'}};
+const theme=THEMES[q.get('theme')]||THEMES.birthday;
+for(const[k,v]of Object.entries(theme.vars))document.documentElement.style.setProperty(k,v);
+document.getElementById('title').innerHTML=q.get('name')?theme.named(q.get('name')):theme.title;
+if(q.get('name'))document.title=q.get('name')+' · 专属贺卡';
+document.getElementById('coverSub').innerHTML=theme.sub;
+if(!q.get('msg'))document.getElementById('scratchMsg').innerHTML=theme.msg;
+document.getElementById('emoji0').textContent=theme.e0;
+document.getElementById('emoji5').textContent=theme.e5;
+document.querySelectorAll('.ph').forEach((el,i)=>el.textContent=theme.ph[i]);
+document.getElementById('musicBtn').textContent=theme.music;
+if(q.get('from'))document.getElementById('endLine').innerHTML=theme.end+'<br>—— '+q.get('from')+' 💌';
+else document.getElementById('endLine').textContent=theme.end;
 // spread book: [left,right] panel pairs
 const P=[0,1,2,3,4,5].map(i=>document.getElementById('p'+i));
 const spreads=[[0,1],[2,3],[4,5]];
@@ -160,7 +185,7 @@ place();
 // confetti
 const bc=document.getElementById('burst'),bx=bc.getContext('2d');let parts=[];
 function burstFx(){bc.width=innerWidth;bc.height=innerHeight;
- const cols=['#ff8fab','#ffc65c','#8fd0a0','#a8c8ff','#e75480'];
+ const cols=['var(--accent2)','#ffc65c','#8fd0a0','#a8c8ff','var(--accent)'];
  for(let i=0;i<90;i++)parts.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*11,vy:-Math.random()*9-3,g:.32,s:5+Math.random()*6,c:cols[i%5],r:Math.random()*6.28,vr:(Math.random()-.5)*.3});
  if(!burstFx.on){burstFx.on=true;requestAnimationFrame(tick)}}
 function tick(){bx.clearRect(0,0,bc.width,bc.height);
@@ -173,7 +198,7 @@ const sc=document.getElementById('scratch'),box=document.getElementById('scratch
 function initScratch(){if(scratchInit)return;const r=box.getBoundingClientRect();if(!r.width)return;
  scratchInit=true;sc.width=r.width;sc.height=r.height;
  const c=sc.getContext('2d');const g=c.createLinearGradient(0,0,r.width,r.height);
- g.addColorStop(0,'#ffb3c6');g.addColorStop(1,'#ff8fab');c.fillStyle=g;c.fillRect(0,0,r.width,r.height);
+ g.addColorStop(0,'var(--soft)');g.addColorStop(1,'var(--accent2)');c.fillStyle=g;c.fillRect(0,0,r.width,r.height);
  c.fillStyle='#fff';c.font='700 15px sans-serif';c.textAlign='center';
  c.fillText('✨ 刮开有惊喜 ✨',r.width/2,r.height/2+5)}
 let down=false;
@@ -193,7 +218,13 @@ document.querySelectorAll('.candle').forEach(el=>el.onclick=()=>{
 // music
 let actx=null,playing=false;
 const N={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,F5:698.46,G5:783.99};
-const SONG=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',2]];
+const SONGS={birthday:[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',2]],
+jingle:[['E5',1],['E5',1],['E5',2],['E5',1],['E5',1],['E5',2],['E5',1],['G5',1],['C5',1.5],['D5',.5],['E5',4],['F5',1],['F5',1],['F5',1.5],['F5',.5],['F5',1],['E5',1],['E5',.5],['E5',.5],['E5',1],['D5',1],['D5',1],['E5',1],['D5',2],['G5',2]],
+love:[['C5',1],['E5',1],['G5',1],['E5',1],['A4',1],['C5',1],['E5',2],['F5',1],['E5',1],['D5',1],['C5',1],['D5',2],['B4',2]],
+newyear:[['G4',.5],['G4',.5],['E5',1],['D5',.5],['C5',.5],['D5',1],['E5',1],['C5',1],['G4',.5],['G4',.5],['E5',1],['D5',.5],['C5',.5],['D5',1],['C5',2]],
+thanks:[['E5',1],['D5',1],['C5',1],['D5',1],['E5',1],['E5',1],['E5',2],['D5',1],['D5',1],['D5',2],['E5',1],['G5',1],['G5',2]]};
+const SONG=SONGS[theme.song]||SONGS.birthday;
+const _unused=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',2]];
 function note(f,t,d){const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=f;
  const o2=actx.createOscillator(),g2=actx.createGain();o2.type='sine';o2.frequency.value=f*3;
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.2,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);
@@ -204,5 +235,5 @@ document.getElementById('musicBtn').onclick=()=>{if(playing)return;
  playing=true;const btn=document.getElementById('musicBtn');btn.textContent='♪ 播放中…';
  const beat=.42;let t=actx.currentTime+.05,total=0;
  for(const[n,d]of SONG){note(N[n],t,Math.max(.5,d*beat*1.7));t+=d*beat;total+=d*beat}
- setTimeout(()=>{playing=false;btn.textContent='♪ 生日歌'},total*1000+400)};
+ setTimeout(()=>{playing=false;btn.textContent=theme.music},total*1000+400)};
 </script></body></html>
