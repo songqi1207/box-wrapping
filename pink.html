@@ -1,0 +1,120 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>生日快乐 · 专属贺卡</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;background:#fff3f0;background-image:radial-gradient(#ffd9d2 1.6px,transparent 1.7px);background-size:26px 26px;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#7a3b4a;overflow-x:hidden}
+.wrap{max-width:430px;margin:auto;padding:28px 18px 60px}
+.tag{display:inline-block;background:#ff8fab;color:#fff;font-size:12px;letter-spacing:.3em;text-indent:.3em;padding:6px 14px;border-radius:999px;transform:rotate(-2deg)}
+h1{font-size:52px;line-height:1.15;margin:16px 0 6px;color:#e75480;font-weight:800}
+.sub{font-size:15px;color:#b06a7d;margin:0 0 22px}
+.card{background:#fffdfa;border-radius:20px;padding:22px 20px;margin:18px 0;box-shadow:0 10px 26px rgba(231,84,128,.14);position:relative}
+.card::before{content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-2deg);width:96px;height:24px;background:rgba(255,214,165,.75);border-radius:3px}
+.card h2{margin:4px 0 6px;font-size:20px;color:#e75480}
+.card p{margin:0 0 14px;font-size:14px;color:#a35d70;line-height:1.7}
+.btn{background:#ff8fab;color:#fff;border:0;padding:13px 26px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;box-shadow:0 6px 16px rgba(255,143,171,.45)}
+.btn:active{transform:scale(.96)}
+/* scratch */
+#scratchBox{position:relative;border-radius:14px;overflow:hidden;background:linear-gradient(140deg,#ffe3ec,#fff0f3);height:150px;display:flex;align-items:center;justify-content:center;text-align:center}
+#scratchBox .msg{font-size:22px;font-weight:800;color:#e75480;line-height:1.6;padding:0 20px}
+#scratch{position:absolute;inset:0;touch-action:none}
+/* polaroids */
+.polas{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pola{background:#fff;padding:8px 8px 26px;border-radius:6px;box-shadow:0 8px 18px rgba(122,59,74,.16);cursor:pointer;transition:transform .35s}
+.pola:nth-child(odd){transform:rotate(-3deg)}.pola:nth-child(even){transform:rotate(2.5deg);margin-top:16px}
+.pola.flip{transform:rotate(0) scale(1.06)}
+.pola .ph{aspect-ratio:1;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:44px}
+.pola .cap{text-align:center;font-size:13px;color:#a35d70;margin-top:8px}
+/* cake */
+.cake{text-align:center;padding:8px 0 2px}
+.candles{display:flex;justify-content:center;gap:26px;margin-bottom:2px}
+.candle{width:12px;height:52px;border-radius:6px;background:repeating-linear-gradient(45deg,#ff8fab 0 7px,#fff 7px 14px);position:relative;cursor:pointer}
+.flame{position:absolute;left:50%;top:-24px;transform:translateX(-50%);width:16px;height:24px;background:radial-gradient(50% 60% at 50% 70%,#fff3b0,#ffb703 65%,#fb8500);border-radius:50% 50% 50% 50%/62% 62% 38% 38%;animation:flick .28s ease-in-out infinite alternate;box-shadow:0 0 18px 6px rgba(255,183,3,.55)}
+@keyframes flick{from{transform:translateX(-50%) scale(1) rotate(-3deg)}to{transform:translateX(-50%) scale(1.12) rotate(3deg)}}
+.candle.out .flame{display:none}
+.layer{margin:auto;border-radius:14px}
+.l1{width:190px;height:52px;background:linear-gradient(#ffd6e0,#ffb3c6)}
+.l2{width:240px;height:58px;background:linear-gradient(#ffe5ec,#ffc2d1)}
+.plate{width:290px;height:14px;background:#f1d7dc;border-radius:999px;margin:4px auto 0}
+.wish{font-size:17px;font-weight:700;color:#e75480;min-height:26px;margin-top:16px}
+.heart{position:fixed;pointer-events:none;font-size:26px;animation:rise 2.6s ease-out forwards;z-index:9}
+@keyframes rise{to{transform:translateY(-46vh) rotate(24deg) scale(1.5);opacity:0}}
+#burst{position:fixed;inset:0;pointer-events:none;z-index:8}
+.foot{text-align:center;font-size:13px;color:#c08a97;margin-top:26px;line-height:1.9}
+</style></head><body>
+<canvas id="burst"></canvas>
+<div class="wrap">
+<span class="tag">专 属 贺 卡</span>
+<h1>生日快乐<br>呀！🎂</h1>
+<p class="sub">这不是一张图，是一页为你做的小网站。慢慢玩 👇</p>
+
+<div class="card">
+<h2>第一关 · 爱心弹窗</h2><p>点一下，看看会发生什么。</p>
+<button class="btn" id="heartBtn">点我 💗</button>
+</div>
+
+<div class="card">
+<h2>第二关 · 刮刮乐</h2><p>用手指刮开涂层，祝福藏在里面。</p>
+<div id="scratchBox"><div class="msg">愿你新的一岁<br>被爱包围，好运常在 ✨</div><canvas id="scratch"></canvas></div>
+</div>
+
+<div class="card">
+<h2>第三关 · 拍立得</h2><p>点一点照片，会翻面哦。（可换成你们的合照）</p>
+<div class="polas">
+<div class="pola"><div class="ph" style="background:linear-gradient(140deg,#ffe3ec,#ffc2d1)">🌸</div><div class="cap">我们的春天</div></div>
+<div class="pola"><div class="ph" style="background:linear-gradient(140deg,#fff3b0,#ffd6a5)">☀️</div><div class="cap">一起晒太阳</div></div>
+<div class="pola"><div class="ph" style="background:linear-gradient(140deg,#d8f3dc,#b7e4c7)">🍀</div><div class="cap">好运常在</div></div>
+<div class="pola"><div class="ph" style="background:linear-gradient(140deg,#e0c3fc,#ffc8dd)">🎈</div><div class="cap">新的一岁</div></div>
+</div>
+</div>
+
+<div class="card">
+<h2>最后一关 · 吹蜡烛</h2><p>点灭三根蜡烛，许个愿吧。</p>
+<div class="cake">
+<div class="candles">
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+<div class="candle"><div class="flame"></div></div>
+</div>
+<div class="layer l1"></div><div class="layer l2"></div><div class="plate"></div>
+<div class="wish" id="wish"></div>
+</div>
+</div>
+
+<p class="foot">想把名字、照片和祝福换成专属版？<br>私信「贺卡」定制 · 照片只在本地处理</p>
+</div>
+<script>
+function burstFx(){const c=document.getElementById('burst'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+ const cs=['#ff8fab','#ffc2d1','#ffd6a5','#e75480','#b7e4c7'];
+ const ps=Array.from({length:130},()=>({x:innerWidth/2,y:innerHeight*.5,vx:(Math.random()-.5)*13,vy:-Math.random()*11-3,s:Math.random()*8+3,r:Math.random()*3,vr:(Math.random()-.5)*.3,c:cs[Math.random()*cs.length|0]}));
+ let t=0;(function tick(){x.clearRect(0,0,c.width,c.height);t++;
+  for(const p of ps){p.x+=p.vx;p.y+=p.vy;p.vy+=.3;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.globalAlpha=Math.max(0,1-t/100);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}
+  if(t<105)requestAnimationFrame(tick);else x.clearRect(0,0,c.width,c.height)})()}
+document.getElementById('heartBtn').onclick=e=>{
+ for(let i=0;i<22;i++){const h=document.createElement('div');h.className='heart';
+  h.textContent=['💗','💖','💕','✨'][Math.random()*4|0];
+  h.style.left=(8+Math.random()*84)+'vw';h.style.top=(72+Math.random()*18)+'vh';
+  h.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(h);
+  setTimeout(()=>h.remove(),3300)}
+ burstFx()};
+// scratch
+const sc=document.getElementById('scratch'),box=document.getElementById('scratchBox');
+function initScratch(){sc.width=box.clientWidth;sc.height=box.clientHeight;const x=sc.getContext('2d');
+ const g=x.createLinearGradient(0,0,sc.width,sc.height);g.addColorStop(0,'#f7c8d3');g.addColorStop(.5,'#e88ca0');g.addColorStop(1,'#f7c8d3');
+ x.fillStyle=g;x.fillRect(0,0,sc.width,sc.height);
+ x.fillStyle='rgba(255,255,255,.92)';x.font='bold 19px "PingFang SC",sans-serif';x.textAlign='center';
+ x.fillText('✦ 刮 开 有 惊 喜 ✦',sc.width/2,sc.height/2+7)}
+initScratch();
+let down=false;
+function scratchAt(e){const r=sc.getBoundingClientRect(),x=sc.getContext('2d');
+ x.globalCompositeOperation='destination-out';x.beginPath();
+ x.arc(e.clientX-r.left,e.clientY-r.top,30,0,7);x.fill()}
+sc.addEventListener('pointerdown',e=>{down=true;scratchAt(e)});
+sc.addEventListener('pointermove',e=>{if(down)scratchAt(e)});
+addEventListener('pointerup',()=>down=false);
+document.querySelectorAll('.pola').forEach(p=>p.onclick=()=>p.classList.toggle('flip'));
+let lit=3;
+document.querySelectorAll('.candle').forEach(c=>c.onclick=()=>{
+ if(c.classList.contains('out'))return;c.classList.add('out');lit--;
+ if(lit===0){document.getElementById('wish').textContent='愿望收到啦，今年一定实现 🎉';burstFx()}});
+</script></body></html>
