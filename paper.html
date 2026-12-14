@@ -50,9 +50,17 @@ body{margin:0;min-height:100svh;background:#fff;font-family:Georgia,"Songti SC",
 .envWrap.opening .slideCard{opacity:1;transform:translateX(-50%) translateY(-38%)}
 .hang{animation:sway 3.6s ease-in-out infinite;transform-origin:top center;display:inline-block}
 @keyframes sway{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-4deg)}}
+
+.fan{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);display:flex;z-index:1;pointer-events:none}
+.fanCard{width:min(190px,42vw);height:min(270px,58vw);border-radius:8px;margin:0 -34px;box-shadow:0 22px 44px rgba(120,90,50,.22);display:flex;align-items:flex-start;justify-content:center;padding-top:34px;font-size:52px}
+.fanCard.c1{background:linear-gradient(180deg,#bfe0ea 46%,#fdf8ec 46%);transform:rotate(-11deg) translateY(16px)}
+.fanCard.c2{background:linear-gradient(180deg,#cdeeda 46%,#fdf8ec 46%);transform:rotate(-5deg)}
+.fanCard.c4{background:linear-gradient(180deg,#f3c1c1 46%,#fdf8ec 46%);transform:rotate(9deg) translateY(14px)}
+.envWrap{z-index:3}
 </style></head><body>
 <canvas id="snow"></canvas><div class="logo">for you 🎩</div>
 <div class="stage">
+<div class="fan" id="fan"><div class="fanCard c1">☀️</div><div class="fanCard c2">🌿</div><div style="width:min(210px,46vw)"></div><div class="fanCard c4">🌸</div></div>
 <div class="envWrap" id="envWrap"><div class="slideCard" id="slideCard">🌙🎄</div><div class="env" id="env"><div class="flap"></div><div class="seal">★</div></div>
 <p class="hint">点 一 下 火 漆 拆 开</p></div>
 <div class="book" id="book">
@@ -83,7 +91,7 @@ body{margin:0;min-height:100svh;background:#fff;font-family:Georgia,"Songti SC",
 <div class="thumb" data-scene="☀️🌻🦋" data-bg="linear-gradient(180deg,#a8d8ea 0%,#d8f0e2 46%,#fdf6e3 46.2%)" style="background:linear-gradient(180deg,#a8d8ea 46%,#fdf6e3 46%)"></div>
 <div class="thumb" data-scene="🌸🍓💗" data-bg="linear-gradient(180deg,#f6c9d4 0%,#ffe3ec 46%,#fff8ec 46.2%)" style="background:linear-gradient(180deg,#f6c9d4 46%,#fff8ec 46%)"></div>
 <div class="thumb" data-scene="🧧🏮🎆" data-bg="linear-gradient(180deg,#8e2f26 0%,#c0392b 46%,#fdf3e3 46.2%)" style="background:linear-gradient(180deg,#8e2f26 46%,#fdf3e3 46%)"></div>
-<div class="sep"></div><button id="flipBtn" title="翻开">📖</button>
+<div class="sep"></div><button id="flipBtn" title="翻开">📖</button><button id="musicBtn" title="音乐">🎵</button>
 </div>
 <script>const q=new URLSearchParams(location.search);
 if(q.get('name')){document.getElementById('coverTitle').innerHTML=q.get('name')+'<br>生日快乐';document.title='给 '+q.get('name')+' 的贺卡'}
@@ -91,7 +99,7 @@ if(q.get('msg'))document.getElementById('msg').textContent=q.get('msg');
 if(q.get('from'))document.getElementById('from').textContent='—— '+q.get('from');
 const env=document.getElementById('env'),wrap=document.getElementById('envWrap'),
 book=document.getElementById('book'),cover=document.getElementById('cover'),dock=document.getElementById('dock');
-wrap.onclick=()=>{env.classList.add('open');wrap.classList.add('opening');
+wrap.onclick=()=>{env.classList.add('open');wrap.classList.add('opening');document.getElementById('fan').style.opacity=0;document.getElementById('fan').style.transition='opacity .6s';
  setTimeout(()=>{wrap.classList.add('gone');book.classList.add('show');dock.style.display='flex'},1500)};
 cover.onclick=()=>cover.classList.add('open');
 document.getElementById('flipBtn').onclick=()=>cover.classList.toggle('open');
@@ -111,6 +119,20 @@ book.addEventListener('pointermove',e=>{const r=book.getBoundingClientRect();
  const dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;
  book.style.transform=`rotateY(${dx*7}deg) rotateX(${-dy*5}deg)`});
 book.addEventListener('pointerleave',()=>book.style.transform='');
+
+let actx=null,playing=false;
+document.getElementById('musicBtn').onclick=()=>{if(playing)return;playing=true;
+ try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();
+ if(actx.state==='suspended')actx.resume();
+ const NN={E5:659.25,G5:783.99,C6:1046.5,D5:587.33,B4:493.88,A4:440,G4:392};
+ const SONG=[['E5',1],['G5',1],['C6',2],['B4',1],['G5',1],['A4',2],['G4',1],['E5',1],['D5',2]];
+ let t=actx.currentTime+.06,total=0;
+ for(const[n,d]of SONG){const o=actx.createOscillator(),g=actx.createGain();
+  o.type='sine';o.frequency.value=NN[n];
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.14,t+.015);
+  g.gain.exponentialRampToValueAtTime(.0001,t+d*.62);
+  o.connect(g).connect(actx.destination);o.start(t);o.stop(t+d*.66);t+=d*.4;total+=d*.4}
+ setTimeout(()=>playing=false,total*1000+300)}catch(e){playing=false}};
 document.querySelectorAll('.thumb').forEach(t=>t.onclick=()=>{
  
 // snowfall

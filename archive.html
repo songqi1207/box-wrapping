@@ -1,110 +1,206 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>专属档案</title><style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;min-height:100svh;background:#f3ead8;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#1a1a1a;display:flex;align-items:center;justify-content:center;padding:24px 14px}
-.card{width:min(400px,94vw);background:#fffdf7;border:2px solid #1a1a1a;border-radius:14px;box-shadow:10px 10px 0 #f2762e;padding:30px 26px;position:relative}
-.eyebrow{color:#c93a2e;font-size:11px;font-weight:800;letter-spacing:.32em;margin:0 0 12px}
-h1{font-size:30px;margin:0 0 10px;line-height:1.35}
-.sub{color:#8a7f72;font-size:13.5px;line-height:1.7;margin:0 0 20px}
-input{width:100%;padding:14px;border:2px solid #1a1a1a;border-radius:10px;font-size:18px;letter-spacing:.5em;text-align:center;font-family:ui-monospace,monospace;background:#fff}
-.btn{width:100%;margin-top:16px;background:#1a1a1a;color:#fff;border:0;padding:15px;border-radius:10px;font-size:16px;font-weight:800;cursor:pointer}
+body{margin:0;min-height:100svh;background:#173f35;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#1a1a1a;transition:background .8s}
+body.mint{background:#eef6ec}
+.wrap{max-width:440px;margin:auto;padding:9svh 18px 60px}
+.card{background:#fffdf4;border:2px solid #1a1a1a;border-radius:10px;box-shadow:9px 9px 0 #f2762e;padding:30px 26px;position:relative}
+.eyebrow{color:#f2762e;font-size:11px;font-weight:900;letter-spacing:.34em;margin:0 0 12px}
+h1{font-size:31px;margin:0 0 10px;line-height:1.3}
+.sub{color:#8a7f72;font-size:13px;line-height:1.75;margin:0 0 20px}
+input{width:100%;padding:15px;border:2px solid #1a1a1a;border-radius:8px;font-size:20px;letter-spacing:.55em;text-align:center;font-family:ui-monospace,monospace;background:#fff}
+input:focus{outline:3px solid #7fb2e5}
+.btn{width:100%;margin-top:16px;background:#141414;color:#fff;border:0;padding:16px;border-radius:8px;font-size:15.5px;font-weight:900;cursor:pointer}
 .btn:active{transform:scale(.98)}
-.tag{position:absolute;right:-8px;bottom:-14px;background:#ffd23f;border:2px solid #1a1a1a;padding:5px 12px;font-size:12px;font-weight:800;transform:rotate(-4deg)}
-.bar{height:12px;border:2px solid #1a1a1a;border-radius:99px;overflow:hidden;margin:18px 0 8px;display:none}
-.bar i{display:block;height:100%;width:0;background:#f2762e;transition:width .9s}
-.screen{display:none}.screen.on{display:block}
-.track{position:relative;height:52px;background:#d8f0e2;border:2px solid #1a1a1a;border-radius:99px;margin:22px 0 6px}
-.knob{position:absolute;left:4px;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:#3fae6a;border:2px solid #1a1a1a;display:flex;align-items:center;justify-content:center;font-size:20px;cursor:grab;touch-action:none;color:#fff}
-.photo{height:170px;border:2px solid #1a1a1a;box-shadow:8px 8px 0 #1a1a1a;background:linear-gradient(150deg,#ffe3ec,#fff3d6);display:flex;align-items:center;justify-content:center;font-size:74px;margin:6px 0 4px}
-.strip{background:#f2762e;color:#fff;font-weight:800;padding:11px 14px;border-radius:8px;margin:16px 0;text-align:center;letter-spacing:.15em}
-.gifts{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
-.gift{border:2px solid #1a1a1a;border-radius:12px;padding:18px 6px 12px;text-align:center;cursor:pointer;background:#fff;transition:transform .3s}
-.gift:active{transform:scale(.96)}
-.gift .e{font-size:40px}.gift .t{font-size:12px;color:#8a7f72;margin-top:8px}
-#result{text-align:center;font-size:17px;font-weight:800;color:#c93a2e;line-height:1.8;min-height:30px;margin:20px 0 0}
-.coupon{border:2px dashed #c93a2e;border-radius:12px;padding:16px;text-align:center;margin-top:18px;color:#c93a2e;font-weight:800;line-height:1.8}
-
-.stamp{position:absolute;top:18px;right:18px;border:2.5px solid #c93a2e;color:#c93a2e;font-weight:900;padding:4px 10px;border-radius:6px;transform:rotate(9deg);letter-spacing:.2em;font-size:12px;opacity:.85}
-.barcode{height:34px;margin-top:22px;background:repeating-linear-gradient(90deg,#1a1a1a 0 2px,transparent 2px 5px,#1a1a1a 5px 9px,transparent 9px 12px,#1a1a1a 12px 13px,transparent 13px 17px)}
-.steps{display:flex;gap:8px;margin-bottom:18px}
-.steps i{flex:1;height:7px;border-radius:99px;background:#e8dcc8}
-.steps i.on{background:#f2762e}
-#burst{position:fixed;inset:0;pointer-events:none;z-index:20}
-.gift{position:relative;overflow:hidden}
-.gift::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.65) 50%,transparent 65%);transform:translateX(-130%);transition:transform .7s}
-.gift:hover::after{transform:translateX(130%)}
-</style></head><body><canvas id="burst"></canvas><div class="card"><div class="stamp">机密</div>
-<section class="screen on" id="s0"><div class="steps"><i class="on"></i><i></i><i></i></div>
-<p class="eyebrow">PRIVATE ARCHIVE · 专属档案</p>
-<h1>请输入档案密码</h1>
-<p class="sub" id="hint">这份档案只属于一个人。<br>密码提示：你的生日（随便输 4 位也行）</p>
+.fine{color:rgba(255,255,255,.55);font-size:11px;text-align:center;margin-top:18px}
+.screen{display:none}.screen.on{display:block;animation:up .55s cubic-bezier(.3,.8,.3,1)}
+@keyframes up{from{opacity:0;transform:translateY(26px)}}
+.lockIco{font-size:52px;text-align:center}
+.center{text-align:center}
+.pillTag{display:inline-block;border:1.8px solid #f2762e;color:#f2762e;border-radius:999px;padding:4px 14px;font-size:11px;font-weight:900;letter-spacing:.2em;margin:14px 0 10px}
+.orangeTitle{color:#f2762e;font-size:25px;font-weight:900;margin:0 0 10px}
+.bar{height:8px;background:#f3e3d3;border-radius:99px;overflow:hidden;margin-top:24px}
+.bar i{display:block;height:100%;width:0;background:#f2762e;transition:width 1.7s linear}
+.headRow{display:flex;gap:14px;align-items:flex-start;margin-bottom:18px}
+.headRow h1{font-size:27px;flex:1}
+.note{flex:0 0 104px;border:2px dashed #f0b429;background:#fff8e6;border-radius:8px;padding:10px;font-size:11.5px;color:#96714c;line-height:1.65;transform:rotate(2deg)}
+.qcard{background:#fff;border:2px solid #1a1a1a;border-radius:14px;box-shadow:7px 7px 0 #1a1a1a;padding:22px}
+.meta{display:flex;justify-content:space-between;color:#a99a86;font-size:11.5px;margin-bottom:14px}
+.q{font-size:17.5px;font-weight:900;margin:0 0 16px;line-height:1.6}
+.opt{display:block;width:100%;text-align:left;background:#fff;border:1.8px solid #e3d9c8;border-radius:10px;padding:14px 16px;margin:10px 0;font-size:14.5px;color:#2f6fb8;font-weight:700;cursor:pointer}
+.opt:active{background:#eef4fc}
+.score{font-size:46px;font-weight:900;text-align:center}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;margin:18px 0}
+.cell{aspect-ratio:1;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:46px;cursor:pointer;position:relative;border:3px solid transparent}
+.cell.sel{border-color:#f2762e}
+.cell.sel::after{content:"✓";position:absolute;top:-9px;right:-9px;width:26px;height:26px;border-radius:50%;background:#f2762e;color:#fff;font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.smallBtn{background:#141414;color:#fff;border:0;padding:13px 30px;border-radius:8px;font-size:14px;font-weight:900;cursor:pointer}
+.okBar{display:none;background:#f2762e;color:#fff;font-weight:900;padding:14px;border-radius:8px;text-align:center;margin-top:14px}
+.photo{height:210px;border:2px solid #1a1a1a;border-radius:12px;box-shadow:7px 7px 0 #1a1a1a;background:linear-gradient(150deg,#ffe3ec,#d8f0e2);display:flex;align-items:center;justify-content:center;font-size:86px;position:relative;overflow:hidden}
+.photo .hole{position:absolute;right:34px;top:44px;width:58px;height:58px;border:3px dashed #f2762e;border-radius:12px;background:rgba(255,255,255,.55)}
+.track{position:relative;height:54px;background:#e8e2d4;border:2px solid #1a1a1a;border-radius:99px;margin:24px 0 8px;overflow:hidden}
+.track .fill{position:absolute;left:0;top:0;bottom:0;width:0;background:#3fae6a;transition:width .4s}
+.knob{position:absolute;left:5px;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:#f2762e;border:2px solid #1a1a1a;display:flex;align-items:center;justify-content:center;font-size:17px;cursor:grab;touch-action:none;color:#fff;font-weight:900;z-index:2}
+#holdBtn{position:relative;overflow:hidden;background:#f2762e}
+#holdBtn i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(0,0,0,.22)}
+#holdBtn span{position:relative;z-index:1}
+.gifts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
+.gift{background:#fff;border:2px solid #1a1a1a;border-radius:14px;box-shadow:6px 6px 0 #f2762e;padding:24px 10px 18px;text-align:center;cursor:pointer}
+.gift.wide{grid-column:1/3}
+.gift .e{font-size:52px}.gift .t{font-weight:900;margin:12px 0 4px}.gift .s{color:#f2762e;font-size:12px;font-weight:800}
+.coupon{display:none;background:#fff;border:2px dashed #c93a2e;border-radius:14px;padding:24px;text-align:center;margin-top:20px}
+.coupon.show{display:block;animation:up .5s}
+.coupon .e{font-size:74px}.coupon .t{color:#c93a2e;font-weight:900;font-size:17px;margin:12px 0 6px}
+.coupon .s{color:#8a7f72;font-size:13px;line-height:1.8}
+#burst{position:fixed;inset:0;pointer-events:none;z-index:30}
+</style></head><body><canvas id="burst"></canvas><div class="wrap">
+<section class="screen on" id="s0"><div class="card">
+<p class="eyebrow">IDENTITY CHECK · 身份核验</p>
+<h1>这份档案<br>只属于一个人</h1>
+<p class="sub" id="hint">输入你的生日，证明是你本人<br>（随便输 4 位数字也行）</p>
 <input id="pwd" inputmode="numeric" maxlength="8" placeholder="••••">
-<div class="bar" id="bar"><i id="barFill"></i></div>
-<button class="btn" id="unlock">解锁档案</button>
-<div class="barcode"></div><div class="tag">本人专属</div>
-</section>
-<section class="screen" id="s1"><div class="steps"><i class="on"></i><i class="on"></i><i></i></div>
-<p class="eyebrow">身份验证 · 滑块拼图</p>
-<h1>把这张照片<br>拼回去</h1>
-<div class="photo">🎂</div>
-<div class="track" id="track"><div class="knob" id="knob">→</div></div>
-<p class="sub" style="text-align:center">把滑块拖到最右边</p>
-</section>
+<button class="btn" id="unlock">验证身份 →</button>
+</div><p class="fine">本档案仅供寿星本人打开 · 冒领无效</p></section>
+<section class="screen" id="sUnlock"><div class="card center">
+<div class="lockIco">🔓</div><span class="pillTag">ARCHIVE OPEN</span>
+<p class="orangeTitle">档案已开启</p>
+<p class="sub">正在调取你的专属生日记录<br>请稍等一下下…</p>
+<div class="bar"><i id="barFill"></i></div>
+</div></section>
 <section class="screen" id="sQuiz">
-<p class="eyebrow">身份验证 · 回忆确认</p>
-<h1>今天是什么日子？</h1>
-<p class="sub">答对了，礼物柜才会打开。</p>
-<button class="btn quizBtn" data-ok="0" style="background:#fff;color:#1a1a1a;border:2px solid #1a1a1a">普通的一天</button>
-<button class="btn quizBtn" data-ok="1">🎂 我的生日！</button>
-<button class="btn quizBtn" data-ok="0" style="background:#fff;color:#1a1a1a;border:2px solid #1a1a1a">发工资的日子</button>
-<p class="sub" id="quizHint" style="text-align:center;margin-top:14px"></p>
+<div class="headRow"><div style="flex:1"><p class="eyebrow">STEP 01 · 本人识别</p><h1>先回答<br>三个小问题</h1></div>
+<div class="note">答错也没关系<br>礼物不会跑 📌</div></div>
+<div class="qcard" id="qcard">
+<div class="meta"><span id="qNo">01 / 03</span><span id="qScore">得分 0</span></div>
+<p class="q" id="qText"></p><div id="opts"></div>
+</div>
+<div class="qcard center" id="scoreCard" style="display:none">
+<div class="score" id="scoreNum">3/3</div>
+<p class="sub" style="color:#f2762e;font-weight:900">本人确认无误，继续往下 ↓</p>
+<button class="btn" id="toGrid">继续验证 →</button></div>
 </section>
-<section class="screen" id="s2"><div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i></div>
-<p class="eyebrow">VERIFIED · 验证通过</p>
-<h1 id="doneTitle">寿星本人请签收</h1>
-<div class="strip">🎁 礼物柜已解锁</div>
+<section class="screen" id="sGrid">
+<p class="eyebrow">STEP 02 · 图像验证</p><h1>选出所有<br>带蛋糕的图片</h1>
+<p class="sub">点选后点验证，选错可以重选</p>
+<div class="grid" id="grid"></div>
+<button class="smallBtn" id="gridBtn">验证</button>
+<div class="okBar" id="gridOk">✓ 身份已确认</div>
+<button class="btn" id="toSlider" style="display:none">继续 →</button>
+</section>
+<section class="screen" id="sSlider">
+<p class="eyebrow">STEP 03 · 滑块拼图</p><h1>把照片<br>拼回去</h1>
+<div class="photo">🎂<div class="hole"></div></div>
+<div class="track" id="track"><div class="fill" id="fill"></div><div class="knob" id="knob">⇄</div></div>
+<p class="sub center" id="sliderHint">把滑块拖到最右边</p>
+<div id="signArea" style="display:none;margin-top:30px">
+<h1 id="doneTitle">寿星本人<br>请签收</h1>
+<button class="btn" id="holdBtn"><i id="holdFill"></i><span>长按 2 秒，解锁礼物柜 🎁</span></button>
+</div>
+</section>
+<section class="screen" id="sGifts">
+<p class="eyebrow">GIFT CABINET · 礼物柜</p><h1>礼物柜已解锁</h1>
+<p class="sub">三份礼物，逐个拆开看看</p>
 <div class="gifts">
-<div class="gift" data-r="闪光礼物：愿你新的一岁，闪闪发光 ✨"><div class="e">✨</div><div class="t">神秘礼物 A</div></div>
-<div class="gift" data-r="礼盒礼物：好运常在，万事顺意 🎁"><div class="e">🎁</div><div class="t">神秘礼物 B</div></div>
-<div class="gift" data-r="小熊礼物：被爱包围，天天开心 🧸"><div class="e">🧸</div><div class="t">神秘礼物 C</div></div>
+<div class="gift" data-e="🧋" data-t="奶茶券" data-s="凭此券兑换一杯奶茶<br>口味你选，糖分我包"><div class="e">🎁</div><div class="t">神秘礼物 A</div><div class="s">点击拆开</div></div>
+<div class="gift" data-e="🤗" data-t="拥抱券" data-s="凭此券兑换一个拥抱<br>有效期：永远"><div class="e">🎁</div><div class="t">神秘礼物 B</div><div class="s">点击拆开</div></div>
+<div class="gift wide" id="letterGift"><div class="e">💌</div><div class="t">一封小信</div><div class="s">点击拆开</div></div>
 </div>
-<p id="result"></p>
-<div class="coupon" id="coupon">🎟️ 专属券<br>凭此券兑换一个拥抱</div>
+<div class="coupon" id="coupon"><div class="e" id="cE">🧋</div><div class="t" id="cT"></div><div class="s" id="cS"></div></div>
 </section>
 </div>
-<script>const q=new URLSearchParams(location.search);
-if(q.get('name')){document.getElementById('doneTitle').textContent=q.get('name')+' 本人请签收';
- document.getElementById('hint').innerHTML='这份档案只属于 '+q.get('name')+'。<br>密码提示：你的生日（随便输 4 位也行）';
- document.title=q.get('name')+' 的专属档案'}
-if(q.get('msg'))document.getElementById('coupon').innerHTML='🎟️ 专属券<br>'+q.get('msg');
-function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
- document.getElementById(id).classList.add('on')}
+<script>const q=new URLSearchParams(location.search);const name=q.get('name')||'';
+if(name){document.getElementById('hint').innerHTML='输入 '+name+' 的生日，证明是你本人<br>（随便输 4 位数字也行）';
+ document.getElementById('doneTitle').innerHTML=name+' 本人<br>请签收';
+ document.title=name+' 的专属档案'}
+function show(id,mint){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));
+ document.getElementById(id).classList.add('on');
+ document.body.classList.toggle('mint',!!mint);scrollTo(0,0)}
 document.getElementById('unlock').onclick=()=>{
- const v=document.getElementById('pwd').value.trim();
- if(v.length<4){document.getElementById('hint').textContent='密码至少 4 位，再想想？';return}
- const bar=document.getElementById('bar');bar.style.display='block';
+ if(document.getElementById('pwd').value.trim().length<4){
+  document.getElementById('hint').textContent='密码至少 4 位，再想想？';return}
+ show('sUnlock');
  requestAnimationFrame(()=>document.getElementById('barFill').style.width='100%');
- setTimeout(()=>show('s1'),1000)};
-const track=document.getElementById('track'),knob=document.getElementById('knob');let drag=false;
-function moveKnob(x){const r=track.getBoundingClientRect();
- const max=r.width-knob.offsetWidth-8;let left=Math.max(4,Math.min(max,x-r.left-22));
+ setTimeout(()=>show('sQuiz',true),1950)};
+// quiz
+const QS=[
+ {q:'今天是什么日子？',o:['普通的一天','我的生日 🎂','发工资的日子','星期五'],a:1},
+ {q:'生日这天最该做什么？',o:['加班','开开心心吃蛋糕','早睡','学习'],a:1},
+ {q:'新的一岁想要什么？',o:['好运常在','被爱包围','万事顺意','全都要 ✨'],a:3}];
+let qi=0,score=0;
+function renderQ(){const cur=QS[qi];
+ document.getElementById('qNo').textContent='0'+(qi+1)+' / 03';
+ document.getElementById('qScore').textContent='得分 '+score;
+ document.getElementById('qText').textContent=cur.q;
+ document.getElementById('opts').innerHTML=cur.o.map((o,i)=>
+  `<button class="opt" data-i="${i}">${'ABCD'[i]}. ${o}</button>`).join('');
+ document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+  if(+b.dataset.i===cur.a)score++;qi++;
+  if(qi<QS.length)renderQ();
+  else{document.getElementById('qcard').style.display='none';
+   document.getElementById('scoreCard').style.display='block';
+   document.getElementById('scoreNum').textContent=score+'/3'}})}
+renderQ();
+document.getElementById('toGrid').onclick=()=>show('sGrid',true);
+// grid
+const cells=[['🎂',1,'#ffe3ec'],['🌸',0,'#e3f2e1'],['🍓',0,'#fff3d6'],['🧸',0,'#e8e6ff'],
+['🎂',1,'#d8f0e2'],['⭐',0,'#fff8e6'],['🍰',1,'#ffe9f0'],['🌙',0,'#e3ecff'],['🎈',0,'#ffe3d6']];
+const grid=document.getElementById('grid');
+grid.innerHTML=cells.map(([e,ok,bg],i)=>
+ `<div class="cell" data-ok="${ok}" style="background:${bg}">${e}</div>`).join('');
+grid.querySelectorAll('.cell').forEach(c=>c.onclick=()=>c.classList.toggle('sel'));
+document.getElementById('gridBtn').onclick=()=>{
+ const ok=[...grid.querySelectorAll('.cell')].every(c=>
+  c.classList.contains('sel')===(c.dataset.ok==='1'));
+ if(ok){document.getElementById('gridOk').style.display='block';
+  document.getElementById('toSlider').style.display='block';
+  document.getElementById('gridBtn').style.display='none'}
+ else document.getElementById('gridBtn').textContent='再看看，选带蛋糕的'};
+document.getElementById('toSlider').onclick=()=>show('sSlider',true);
+// slider
+const track=document.getElementById('track'),knob=document.getElementById('knob');let drag=false,done=false;
+function moveKnob(x){if(done)return;const r=track.getBoundingClientRect();
+ const max=r.width-knob.offsetWidth-10;let left=Math.max(5,Math.min(max,x-r.left-23));
  knob.style.left=left+'px';
- if(left>=max-2){knob.textContent='✓';setTimeout(()=>show('sQuiz'),350)}}
+ if(left>=max-2){done=true;knob.textContent='✓';
+  document.getElementById('fill').style.width='100%';
+  document.getElementById('sliderHint').textContent='✓ 拼图完成';
+  document.getElementById('signArea').style.display='block'}}
 knob.addEventListener('pointerdown',e=>{drag=true;knob.setPointerCapture(e.pointerId)});
 knob.addEventListener('pointermove',e=>{if(drag)moveKnob(e.clientX)});
 knob.addEventListener('pointerup',()=>drag=false);
-document.querySelectorAll('.quizBtn').forEach(b=>b.onclick=()=>{
- if(b.dataset.ok==='1'){show('s2')}
- else{document.getElementById('quizHint').textContent='不对哦，再想想 🎂'}});
+// hold to unlock
+const hold=document.getElementById('holdBtn'),holdFill=document.getElementById('holdFill');
+let holdT=null,holdStart=0;
+function holdBegin(e){e.preventDefault();holdStart=Date.now();
+ holdFill.style.transition='width 2s linear';holdFill.style.width='100%';
+ holdT=setTimeout(()=>{show('sGifts',true);burstFx()},2000)}
+function holdEnd(){if(holdT){clearTimeout(holdT);holdT=null;
+ holdFill.style.transition='width .3s';holdFill.style.width='0'}}
+hold.addEventListener('pointerdown',holdBegin);
+hold.addEventListener('pointerup',holdEnd);
+hold.addEventListener('pointerleave',holdEnd);
+// gifts + confetti
 const bc=document.getElementById('burst'),bx=bc.getContext('2d');let parts=[];
 function burstFx(){bc.width=innerWidth;bc.height=innerHeight;
- const cols=['#f2762e','#ffd23f','#3fae6a','#ff8fab','#a8c8ff'];
- for(let i=0;i<100;i++)parts.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*12,vy:-Math.random()*10-3,g:.32,s:5+Math.random()*6,c:cols[i%5],r:Math.random()*6.28,vr:(Math.random()-.5)*.3});
+ const cs=['#f2762e','#ffd23f','#3fae6a','#ff8fab','#a8c8ff'];
+ for(let i=0;i<110;i++)parts.push({x:innerWidth/2,y:innerHeight*.42,vx:(Math.random()-.5)*12,vy:-Math.random()*10-3,g:.32,s:5+Math.random()*6,c:cs[i%5],r:Math.random()*6.28,vr:(Math.random()-.5)*.3});
  if(!burstFx.on){burstFx.on=true;requestAnimationFrame(tick)}}
 function tick(){bx.clearRect(0,0,bc.width,bc.height);parts=parts.filter(p=>p.y<bc.height+20);
  for(const p of parts){p.x+=p.vx;p.y+=p.vy;p.vy+=p.g;p.r+=p.vr;
   bx.save();bx.translate(p.x,p.y);bx.rotate(p.r);bx.fillStyle=p.c;bx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.62);bx.restore()}
  if(parts.length)requestAnimationFrame(tick);else{burstFx.on=false;bx.clearRect(0,0,bc.width,bc.height)}}
-document.querySelectorAll('.gift').forEach(g=>g.onclick=()=>{burstFx();
- document.getElementById('result').textContent=g.dataset.r});
+const coupon=document.getElementById('coupon');
+document.querySelectorAll('.gift[data-e]').forEach(g=>g.onclick=()=>{
+ document.getElementById('cE').textContent=g.dataset.e;
+ document.getElementById('cT').textContent='凭券兑换 · '+g.dataset.t;
+ document.getElementById('cS').innerHTML=g.dataset.s;
+ coupon.classList.add('show');burstFx();
+ coupon.scrollIntoView({behavior:'smooth',block:'center'})});
+document.getElementById('letterGift').onclick=()=>{
+ document.getElementById('cE').textContent='💌';
+ document.getElementById('cT').textContent=name?('给 '+name+' 的信'):'给你的信';
+ document.getElementById('cS').innerHTML=(q.get('msg')||'希望你不用特地长大<br>开开心心做自己就好')+
+  (q.get('from')?'<br><br>—— '+q.get('from'):'');
+ coupon.classList.add('show');burstFx();
+ coupon.scrollIntoView({behavior:'smooth',block:'center'})};
 </script></body></html>
