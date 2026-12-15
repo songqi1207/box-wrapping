@@ -104,6 +104,26 @@ body.bgPink{background:radial-gradient(circle at 50% 42%,#4a2340,#180a18 75%)}
 body.bgMint{background:radial-gradient(circle at 50% 42%,#173f35,#071812 75%)}
 body.bgGold{background:radial-gradient(circle at 50% 42%,#4a3418,#180f07 75%)}
 .gCake.heartShape .gLayer{border-radius:50% 50% 46% 46%/38% 38% 62% 62%}
+
+.gCake{--c1:#5b4b9e;--c2:#2c2a63}
+.gLayer{background:none!important;box-shadow:none;overflow:visible;transform-style:preserve-3d}
+.gLayer::before,.gLayer::after{display:none}
+.panel3d{position:absolute;left:50%;top:0;height:100%;transform-origin:center;
+background:linear-gradient(180deg,var(--c1),var(--c2));
+border-top:14px solid rgba(255,255,255,.92);
+display:flex;align-items:flex-end;justify-content:center;padding-bottom:12px;
+font-size:20px;backface-visibility:hidden}
+.top3d{position:absolute;left:50%;top:0;border-radius:50%;
+background:radial-gradient(ellipse,var(--c1),var(--c2));
+transform:translate(-50%,-50%) rotateX(90deg);
+box-shadow:inset 0 0 0 10px rgba(255,255,255,.85)}
+.layerDeco{display:none}
+
+.cakeWrap{transition:top .55s cubic-bezier(.3,.8,.3,1),transform .55s cubic-bezier(.3,.8,.3,1)}
+body.assembling .cakeWrap{top:27%;transform:translate(-50%,-50%) scale(.68)}
+#panel{background:rgba(38,30,72,.82);max-height:54svh}
+#panel .row{margin:9px 0}
+.chip{padding:7px 13px;font-size:12.5px}
 </style></head><body>
 <canvas id="burst"></canvas><canvas id="rain"></canvas>
 <div class="bgWord" id="bgWord"><div class="cn" id="bgCn">生日快乐</div><div class="en">Happy Birthday</div></div>
@@ -263,14 +283,32 @@ document.getElementById('blowBtn').onclick=function(){
  if(blown){f.classList.remove('out');document.querySelectorAll('.miniCandles i').forEach(i=>i.style.opacity=1);this.textContent='🕯️ 吹灭蜡烛许个愿';blown=false;return}
  blown=true;f.classList.add('out');document.querySelectorAll('.miniCandles i').forEach(i=>i.style.opacity=.35);burstFx();
  this.textContent='🔥 重新点亮'};
+
+// build true 3D cylinders
+function buildCylinders(){
+ document.querySelectorAll('.gLayer').forEach(layer=>{
+  layer.querySelectorAll('.panel3d,.top3d').forEach(e=>e.remove());
+  const w=layer.offsetWidth||250,r=w/2,N=16,pw=2*Math.PI*r/N+2;
+  const top=document.createElement('div');top.className='top3d';
+  top.style.width=w+'px';top.style.height=w+'px';
+  top.style.transform=`translate(-50%,-50%) rotateX(90deg)`;
+  layer.appendChild(top);
+  for(let i=0;i<N;i++){const d=document.createElement('div');d.className='panel3d';
+   d.style.width=pw+'px';d.style.marginLeft=(-pw/2)+'px';
+   d.style.transform=`rotateY(${i*360/N}deg) translateZ(${r}px)`;
+   d.style.filter=`brightness(${.72+.38*Math.abs(Math.cos(i*360/N*Math.PI/180))})`;
+   layer.appendChild(d)}})}
+buildCylinders();
 // assemble panel
 const panel=document.getElementById('panel');
 document.getElementById('assemble').onclick=()=>{
  panel.classList.toggle('show');
+ document.body.classList.toggle('assembling',panel.classList.contains('show'));
  document.getElementById('blessCard').style.visibility=
   panel.classList.contains('show')?'hidden':'visible'};
 document.getElementById('doneBtn').onclick=()=>{
  panel.classList.remove('show');
+ document.body.classList.remove('assembling');
  document.getElementById('blessCard').style.visibility='visible'};
 const palettes=[['星河','#5b4b9e','#2c2a63'],['草莓','#ff9eb8','#e56b8c'],['樱桃红','#e65a5a','#b83a3a'],
 ['宝宝蓝','#a8d8ea','#6fa8c9'],['奶油白','#fff3d6','#e8cf9e'],['薄荷绿','#a8e2c6','#5fb98c'],
@@ -280,17 +318,19 @@ palettes.forEach(([n,a,b],i)=>{
  const d=document.createElement('div');d.className='swatch'+(i===0?' on':'');
  d.title=n;d.style.background=`linear-gradient(180deg,${a},${b})`;
  d.onclick=()=>{document.querySelectorAll('.swatch').forEach(x=>x.classList.remove('on'));d.classList.add('on');
-  document.querySelectorAll('.gLayer').forEach(l=>l.style.background=`linear-gradient(180deg,${a},${b})`);burstFx()};
+  const gc=document.getElementById('gCake');gc.style.setProperty('--c1',a);gc.style.setProperty('--c2',b);burstFx()};
  sw.appendChild(d)});
 function setLayers(n){
  document.querySelector('.gl2').style.display=n>=2?'block':'none';
  document.querySelector('.gl3').style.display=n>=3?'block':'none';
- document.querySelectorAll('.layerChip').forEach(c=>c.classList.toggle('on',+c.dataset.n===n))}
+ document.querySelectorAll('.layerChip').forEach(c=>c.classList.toggle('on',+c.dataset.n===n));buildCylinders()}
 document.querySelectorAll('.layerChip').forEach(c=>c.onclick=()=>{setLayers(+c.dataset.n);burstFx()});
 
 document.querySelectorAll('.topChip').forEach(c=>c.onclick=()=>{
  document.querySelectorAll('.topChip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
- document.querySelectorAll('.layerDeco').forEach(d=>d.textContent=c.dataset.t);burstFx()});
+ const icons=[...c.dataset.t].filter(x=>x.trim());
+ document.querySelectorAll('.panel3d').forEach((d,i)=>{
+  d.textContent=icons.length?icons[i%icons.length]:''});burstFx()});
 document.querySelectorAll('.candleChip').forEach(c=>c.onclick=()=>{
  document.querySelectorAll('.candleChip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
  const n=+c.dataset.n;
