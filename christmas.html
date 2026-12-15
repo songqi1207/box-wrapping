@@ -136,6 +136,33 @@ body.started .polaroid{opacity:1;pointer-events:auto;animation:swing 4.5s ease-i
 #pol3{left:16px;top:330px;rotate:6deg;animation-delay:2.1s}
 @keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @media (max-height:700px){h1{font-size:28px}.treeBox{width:min(300px,82vw)}#startOverlay h2{font-size:34px}.polaroid{width:66px}.polaroid .ph{font-size:30px}}
+body{background:#f7efdd;background-image:radial-gradient(rgba(201,162,90,.16) 1.3px,transparent 1.4px),radial-gradient(ellipse at 50% 30%,#fffaf0 0%,#f7efdd 58%,#efe0c4 100%);background-size:24px 24px,100% 100%;color:#5b3a22}
+.moon,.stars{display:none}
+.hills{opacity:.5}
+.chip{background:rgba(255,255,255,.75);border-color:#e3c491;color:#17573c}
+.pillbtn{border:1.5px solid #e3c491;box-shadow:0 8px 20px rgba(150,113,76,.22)}
+h1{color:#17573c;text-shadow:none;font-family:"Songti SC","STSong","SimSun",serif;letter-spacing:.1em}
+h1 .gold{color:#c63d3d}
+.sub{color:#96714c}
+.hint{color:#96714c}
+#startOverlay{background:linear-gradient(180deg,rgba(247,239,221,0) 40%,rgba(247,239,221,.92) 100%)}
+#startOverlay h2{color:#17573c;text-shadow:none;font-family:"Songti SC","STSong","SimSun",serif;letter-spacing:.08em}
+#startOverlay p{color:#7a5a3d}
+#startOverlay .en{color:#c63d3d}
+#lockNote{background:rgba(255,255,255,.8);border-color:#e3c491;color:#c63d3d}
+.envBody{box-shadow:0 24px 50px rgba(150,80,50,.35),inset 0 0 0 2px rgba(255,217,150,.55),inset 0 0 34px rgba(120,30,25,.35)}
+.envCard{background:linear-gradient(180deg,#fffdf6,#fff3d6);border:2px solid #e3c491}
+.envDear{font-family:"STKaiti","KaiTi",Georgia,serif}
+.layer{stroke:rgba(255,255,255,.4);stroke-width:1.5;filter:drop-shadow(0 12px 9px rgba(110,75,40,.30))}
+.treeBox{filter:drop-shadow(0 18px 22px rgba(150,113,76,.20))}
+.bulbDot{fill:#ffd166;filter:drop-shadow(0 0 6px #f2b544);animation:bulbTw 1.6s ease-in-out infinite}
+@keyframes bulbTw{0%,100%{opacity:.35}50%{opacity:1}}
+body:not(.started) .bulbDot{opacity:.12;animation:none}
+body.light-steady .bulbDot{animation:none;opacity:1}
+.floatWord{color:#c63d3d;text-shadow:0 1px 0 #fff}
+.shoot{background:linear-gradient(90deg,transparent,#e9a13b)}
+.polaroid{box-shadow:0 14px 30px rgba(150,113,76,.30)}
+.gift .tag{color:#7a5a3d}
 </style></head><body>
 <div class="moon"></div><div class="stars" id="stars"></div>
 <svg class="hills" viewBox="0 0 430 260" preserveAspectRatio="none" aria-hidden="true">
@@ -160,20 +187,33 @@ body.started .polaroid{opacity:1;pointer-events:auto;animation:swing 4.5s ease-i
  <p class="sub">点一点树上的挂饰，拆开树下的礼物</p>
  <div class="treeBox dim" id="treeBox">
  <svg viewBox="0 0 340 400" aria-label="圣诞树">
-  <defs><clipPath id="photoClip"><circle cx="170" cy="252" r="27"/></clipPath></defs>
+  <defs><clipPath id="photoClip"><circle cx="170" cy="252" r="27"/></clipPath>
+  <radialGradient id="gRed" cx="35%" cy="30%"><stop offset="0%" stop-color="#ffb3ab"/><stop offset="45%" stop-color="#e05252"/><stop offset="100%" stop-color="#9e2b25"/></radialGradient>
+  <radialGradient id="gGold" cx="35%" cy="30%"><stop offset="0%" stop-color="#ffe9a8"/><stop offset="50%" stop-color="#f2b544"/><stop offset="100%" stop-color="#c47f17"/></radialGradient>
+  <radialGradient id="gCream" cx="35%" cy="30%"><stop offset="0%" stop-color="#ffffff"/><stop offset="60%" stop-color="#fff3d6"/><stop offset="100%" stop-color="#e3c491"/></radialGradient>
+  <radialGradient id="gPink" cx="35%" cy="30%"><stop offset="0%" stop-color="#ffd3e6"/><stop offset="55%" stop-color="#ff7eb6"/><stop offset="100%" stop-color="#d14d86"/></radialGradient>
+  <radialGradient id="gMint" cx="35%" cy="30%"><stop offset="0%" stop-color="#d8fff4"/><stop offset="55%" stop-color="#7ed6c5"/><stop offset="100%" stop-color="#3da58f"/></radialGradient>
+  <radialGradient id="gPurple" cx="35%" cy="30%"><stop offset="0%" stop-color="#e6dcff"/><stop offset="55%" stop-color="#b39df0"/><stop offset="100%" stop-color="#7d5fc4"/></radialGradient>
+  <radialGradient id="gBlue" cx="35%" cy="30%"><stop offset="0%" stop-color="#e3f4ff"/><stop offset="55%" stop-color="#a8d8f0"/><stop offset="100%" stop-color="#5d97bd"/></radialGradient>
+  </defs>
   <g id="topperStar"><path d="M170 6 L180 34 L210 35 L186 53 L195 82 L170 64 L145 82 L154 53 L130 35 L160 34Z" fill="#ffd166" stroke="#e9a13b" stroke-width="3" stroke-linejoin="round"/></g>
   <g id="topperBow" style="display:none"><path d="M170 44 C130 10 104 34 122 58 C136 76 162 62 170 50 C178 62 204 76 218 58 C236 34 210 10 170 44Z" fill="#d64541"/><circle cx="170" cy="48" r="11" fill="#b93333"/></g>
   <g id="topperSnow" style="display:none"><circle cx="170" cy="58" r="24" fill="#fff"/><circle cx="170" cy="26" r="16" fill="#fff"/><circle cx="164" cy="23" r="2.6" fill="#333"/><circle cx="176" cy="23" r="2.6" fill="#333"/><path d="M170 27 L186 31 L170 35Z" fill="#f28c28"/><path d="M154 40 Q170 50 186 40 L186 50 Q170 60 154 50Z" fill="#d64541"/></g>
-  <path class="layer" d="M170 62 L238 176 Q170 202 102 176Z"/>
-  <path class="layer d" d="M170 128 L262 262 Q170 292 78 262Z"/>
-  <path class="layer" d="M170 202 L288 344 Q170 378 52 344Z"/>
+  <ellipse cx="170" cy="392" rx="118" ry="14" fill="rgba(120,85,45,.20)"/>
+  <path class="layer" d="M170 62 L238 176 Q222 194 206 178 Q190 196 170 181 Q150 196 134 178 Q118 194 102 176Z"/>
+  <path class="layer d" d="M170 128 L262 262 Q244 282 226 264 Q208 284 189 266 Q170 286 151 266 Q132 284 114 264 Q96 282 78 262Z"/>
+  <path class="layer" d="M170 202 L288 344 Q266 366 244 346 Q222 368 200 348 Q178 370 156 348 Q134 368 112 346 Q90 366 52 344Z"/>
+  <g fill="none" stroke="rgba(255,255,255,.20)" stroke-width="3" stroke-linecap="round">
+   <path d="M128 158 Q170 180 212 158"/><path d="M104 238 Q170 272 236 238"/><path d="M82 320 Q170 358 258 320"/></g>
+  <g fill="none" stroke="rgba(0,0,0,.14)" stroke-width="3" stroke-linecap="round">
+   <path d="M138 138 Q170 154 202 138"/><path d="M116 214 Q170 242 224 214"/><path d="M94 296 Q170 330 246 296"/></g>
   <rect x="154" y="356" width="32" height="34" rx="5" fill="#7a4e33"/>
   <path d="M112 150 Q170 184 228 150" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" class="garland"/>
   <path d="M92 232 Q170 272 248 232" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" class="garland"/>
   <path d="M70 318 Q170 362 270 318" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="1 9" stroke-linecap="round" class="garland"/>
-  <g id="ornaments"></g>
+  <g id="bulbs"></g><g id="ornaments"></g>
   <g id="photoOrn" style="display:none"><circle cx="170" cy="252" r="30" fill="#fff8ec"/><image id="photoImg" x="143" y="225" width="54" height="54" clip-path="url(#photoClip)" preserveAspectRatio="xMidYMid slice"/><circle cx="170" cy="252" r="29" fill="none" stroke="#e9a13b" stroke-width="3"/></g>
-  <g id="banner"><path d="M96 300 Q170 330 244 300 L244 330 Q170 360 96 330Z" fill="#fff8ec" opacity=".96"/>
+  <g id="banner"><path d="M96 300 Q170 330 244 300 L244 330 Q170 360 96 330Z" fill="#fff8ec" stroke="#e3c491" stroke-width="2"/>
   <text id="bannerText" class="bannerText" x="170" y="330" text-anchor="middle" font-size="17" fill="#c63d3d">Merry Christmas</text></g>
  </svg>
  </div>
@@ -286,7 +326,9 @@ function drawOrnaments(){
  ornPos.forEach((p,i)=>{
   const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
   c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',i%3===0?11:9);
-  const col=cols[i%cols.length];c.setAttribute('fill',col);c.style.color=col;
+  const col=cols[i%cols.length];
+  const gradMap={'#d64541':'gRed','#f2b544':'gGold','#fff3d6':'gCream','#ff7eb6':'gPink','#7ed6c5':'gMint','#b39df0':'gPurple','#ffd166':'gGold','#a8d8f0':'gBlue','#e8f6ff':'gCream','#7fb8dd':'gBlue'};
+  c.setAttribute('fill',gradMap[col]?'url(#'+gradMap[col]+')':col);c.style.color=col;
   c.setAttribute('class','orn lit');c.style.animationDelay=(i*85)+'ms';
   const hi=document.createElementNS('http://www.w3.org/2000/svg','circle');
   hi.setAttribute('cx',p[0]-3);hi.setAttribute('cy',p[1]-3);hi.setAttribute('r',2.6);hi.setAttribute('fill','rgba(255,255,255,.85)');hi.setAttribute('pointer-events','none');
@@ -296,6 +338,15 @@ function drawOrnaments(){
  });
 }
 drawOrnaments();
+(function(){const bg=document.getElementById('bulbs');
+ const curves=[[112,150,170,184,228,150],[92,232,170,272,248,232],[70,318,170,362,270,318]];
+ curves.forEach(cv=>{for(let i=0;i<=10;i++){const t=i/10;
+  const x=(1-t)*(1-t)*cv[0]+2*(1-t)*t*cv[2]+t*t*cv[4];
+  const y=(1-t)*(1-t)*cv[1]+2*(1-t)*t*cv[3]+t*t*cv[5];
+  const b=document.createElementNS('http://www.w3.org/2000/svg','circle');
+  b.setAttribute('cx',x);b.setAttribute('cy',y);b.setAttribute('r',3.4);
+  b.setAttribute('class','bulbDot');b.style.animationDelay=(i*.16)+'s';
+  b.setAttribute('pointer-events','none');bg.appendChild(b)}})})();
 const words=['好运+1','平安','喜乐','暴富','被爱','心想事成','温暖','顺顺利利'];
 function popWord(x,y){const w=document.createElement('div');w.className='floatWord';w.textContent=words[Math.floor(Math.random()*words.length)];
  w.style.left=(x-24)+'px';w.style.top=(y-14)+'px';w.style.fontSize=(17+Math.random()*9)+'px';document.body.appendChild(w);setTimeout(()=>w.remove(),1650)}
@@ -304,7 +355,7 @@ function sizeSnow(){cv.width=innerWidth;cv.height=innerHeight;
  const n=snowMode==='off'?0:snowMode==='light'?70:170;
  flakes=Array.from({length:n},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*3.2,s:.5+Math.random()*1.5,ph:Math.random()*6.28}))}
 sizeSnow();addEventListener('resize',sizeSnow);
-(function loop(t){ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='rgba(255,255,255,.92)';
+(function loop(t){ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='rgba(201,162,90,.65)';
  flakes.forEach(f=>{f.y+=f.s;f.x+=Math.sin(t/900+f.ph)*.6;if(f.y>cv.height+6){f.y=-6;f.x=Math.random()*cv.width}
   ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill()});requestAnimationFrame(loop)})(0);
 let actx=null,musicOn=false,musicTimer=null;
@@ -484,9 +535,9 @@ document.getElementById('topperStar').addEventListener('click',makeWish);
   document.getElementById('giftModal').classList.add('show');chime(880+i*140)}});
 document.getElementById('posterBtn').onclick=()=>{
  const c=document.createElement('canvas');c.width=1080;c.height=1440;const g=c.getContext('2d');
- const grad=g.createLinearGradient(0,0,0,1440);grad.addColorStop(0,'#0d2f33');grad.addColorStop(.72,'#1a4d3e');grad.addColorStop(.73,'#f6f3e3');grad.addColorStop(1,'#f6f3e3');
+ const grad=g.createLinearGradient(0,0,0,1440);grad.addColorStop(0,'#fffaf0');grad.addColorStop(.72,'#f7efdd');grad.addColorStop(1,'#efe0c4');
  g.fillStyle=grad;g.fillRect(0,0,1080,1440);
- g.fillStyle='rgba(255,255,255,.9)';
+ g.fillStyle='rgba(201,162,90,.55)';
  for(let i=0;i<260;i++){g.beginPath();g.arc(Math.random()*1080,Math.random()*1050,2+Math.random()*3.4,0,6.29);g.fill()}
  const treeCol=getComputedStyle(document.documentElement).getPropertyValue('--tree').trim()||'#1e6b4a';
  const treeCol2=getComputedStyle(document.documentElement).getPropertyValue('--tree2').trim()||'#17573c';
@@ -499,7 +550,7 @@ document.getElementById('posterBtn').onclick=()=>{
   g.fillStyle=cols[i%cols.length];g.beginPath();
   g.arc(540+(Math.random()*2-1)*w,y,13,0,6.29);g.fill()}
  g.font='90px serif';g.textAlign='center';g.fillText('⭐',540,215);
- g.fillStyle='#fff8ec';g.font='700 74px Georgia,serif';g.fillText('Merry Christmas',540,150);
+ g.fillStyle='#c63d3d';g.font='700 74px Georgia,serif';g.fillText('Merry Christmas',540,150);
  g.fillStyle='#17573c';g.font='900 84px "PingFang SC",sans-serif';
  g.fillText(name+'，圣诞快乐',540,1170);
  g.fillStyle='#7a5a3d';g.font='italic 44px Georgia,serif';
