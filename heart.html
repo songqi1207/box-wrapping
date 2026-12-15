@@ -40,7 +40,7 @@ font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 14px 30px rgba(170,70
 .ring{position:absolute;left:50%;top:56%;width:118%;aspect-ratio:1;border:2px solid rgba(255,214,140,.65);
 border-radius:50%;transform:translate(-50%,-50%) rotateX(74deg) rotateZ(-18deg);box-shadow:0 0 30px rgba(255,214,140,.35)}
 .ring.r2{width:132%;border-color:rgba(168,200,255,.45);transform:translate(-50%,-50%) rotateX(74deg) rotateZ(-24deg)}
-.gCake{position:relative;margin:auto;width:250px;animation:float 3.6s ease-in-out infinite}
+.gCake{position:relative;margin:auto;width:250px}
 @keyframes float{50%{transform:translateY(-12px)}}
 .gLayer{position:relative;margin:0 auto;border-radius:16px;box-shadow:inset 0 -16px 0 rgba(0,0,0,.14),0 20px 38px rgba(0,0,0,.5);
 background:linear-gradient(180deg,#5b4b9e,#2c2a63);overflow:hidden;transition:all .55s}
@@ -97,6 +97,13 @@ padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:point
 #doneBtn{position:relative;z-index:30}
 
 .layerDeco{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:21px;letter-spacing:.34em;z-index:3;pointer-events:none;text-shadow:0 3px 8px rgba(0,0,0,.35)}
+
+.gCake{transform-style:preserve-3d;cursor:grab}
+.cakeWrap{perspective:900px}
+body.bgPink{background:radial-gradient(circle at 50% 42%,#4a2340,#180a18 75%)}
+body.bgMint{background:radial-gradient(circle at 50% 42%,#173f35,#071812 75%)}
+body.bgGold{background:radial-gradient(circle at 50% 42%,#4a3418,#180f07 75%)}
+.gCake.heartShape .gLayer{border-radius:50% 50% 46% 46%/38% 38% 62% 62%}
 </style></head><body>
 <canvas id="burst"></canvas><canvas id="rain"></canvas>
 <div class="bgWord" id="bgWord"><div class="cn" id="bgCn">生日快乐</div><div class="en">Happy Birthday</div></div>
@@ -108,7 +115,7 @@ padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:point
 <button class="pill" id="back">← 返回爱心</button>
 <div class="cakeWrap"><div class="ring r2"></div><div class="ring"></div>
 <div class="gCake" id="gCake"><img class="photoTop" id="photoTop" alt="">
-<div class="topping" id="topping"></div><div class="miniCandles" id="miniCandles"></div>
+<div class="miniCandles" id="miniCandles"></div>
 <div class="bigFlame" id="flame"></div><div class="bigCandle" id="bigCandle"></div>
 <div class="cakeText" id="cakeText"></div>
 <div class="gLayer gl3" style="display:none"><div class="layerDeco"></div></div><div class="gLayer gl2" style="display:none"><div class="layerDeco"></div></div><div class="gLayer gl1"><div class="layerDeco"></div></div>
@@ -142,6 +149,17 @@ padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:point
 <label class="chip" for="photoInput" style="cursor:pointer">📸 放一张照片到蛋糕上</label>
 <input type="file" id="photoInput" accept="image/*" style="display:none">
 <button class="chip" id="photoClear" style="display:none">去掉照片</button></div>
+<div class="row"><span class="lab">旋转</span>
+<button class="chip" id="spinBtn">🔄 自动旋转</button>
+<span style="font-size:12px;color:#bdb4ea">也可以直接拖蛋糕转</span></div>
+<div class="row"><span class="lab">形状</span>
+<button class="chip shapeChip on" data-s="">圆形</button>
+<button class="chip shapeChip" data-s="heartShape">爱心形</button></div>
+<div class="row"><span class="lab">背景</span>
+<button class="chip bgChip on" data-b="">星河蓝</button>
+<button class="chip bgChip" data-b="bgPink">玫瑰粉</button>
+<button class="chip bgChip" data-b="bgMint">墨绿</button>
+<button class="chip bgChip" data-b="bgGold">鎏金</button></div>
 <div class="row"><span class="lab">底盘</span>
 <button class="chip plateChip on" data-p="radial-gradient(ellipse,#8fc3ff,#3a5fb8 70%)">星光盘</button>
 <button class="chip plateChip" data-p="radial-gradient(ellipse,#ffe9b8,#d4a94e 72%)">金盘</button>
@@ -272,7 +290,6 @@ document.querySelectorAll('.layerChip').forEach(c=>c.onclick=()=>{setLayers(+c.d
 
 document.querySelectorAll('.topChip').forEach(c=>c.onclick=()=>{
  document.querySelectorAll('.topChip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
- document.getElementById('topping').textContent=c.dataset.t;
  document.querySelectorAll('.layerDeco').forEach(d=>d.textContent=c.dataset.t);burstFx()});
 document.querySelectorAll('.candleChip').forEach(c=>c.onclick=()=>{
  document.querySelectorAll('.candleChip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
@@ -297,6 +314,25 @@ document.querySelectorAll('.plateChip').forEach(c=>c.onclick=()=>{
  const plate=document.querySelector('.plate');
  if(c.dataset.p==='none')plate.style.opacity=0;
  else{plate.style.opacity=1;plate.style.background=c.dataset.p}burstFx()});
+
+// cake rotation: drag + auto spin
+const gCake=document.getElementById('gCake');let rotY=0,spinOn=false,spinTimer=null;
+function applyRot(){gCake.style.transform=`rotateY(${rotY}deg)`}
+let dragX=null;
+gCake.addEventListener('pointerdown',e=>{dragX=e.clientX;gCake.setPointerCapture(e.pointerId)});
+gCake.addEventListener('pointermove',e=>{if(dragX===null)return;
+ rotY+=(e.clientX-dragX)*.55;dragX=e.clientX;applyRot()});
+gCake.addEventListener('pointerup',()=>dragX=null);
+document.getElementById('spinBtn').onclick=function(){
+ spinOn=!spinOn;this.classList.toggle('on',spinOn);
+ if(spinOn){spinTimer=setInterval(()=>{rotY+=2.2;applyRot()},30)}
+ else clearInterval(spinTimer)};
+document.querySelectorAll('.shapeChip').forEach(c=>c.onclick=()=>{
+ document.querySelectorAll('.shapeChip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+ gCake.classList.toggle('heartShape',c.dataset.s==='heartShape');burstFx()});
+document.querySelectorAll('.bgChip').forEach(c=>c.onclick=()=>{
+ document.querySelectorAll('.bgChip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+ document.body.className='dark '+c.dataset.b;burstFx()});
 document.getElementById('randomBtn').onclick=()=>{
  setLayers(1+Math.floor(Math.random()*3));
  const idx=Math.floor(Math.random()*palettes.length);
