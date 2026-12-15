@@ -88,6 +88,13 @@ padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:point
 #panel{max-height:62svh;overflow-y:auto}
 #panel input[type=text]{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;color:#fff;font-size:13.5px;min-width:130px}
 #panel input[type=text]::placeholder{color:rgba(255,255,255,.55)}
+
+.cakeWrap,.ring,.bgWord,.pop{pointer-events:none}
+#panel{visibility:hidden}
+#panel.show{visibility:visible}
+#blessCard{z-index:20}
+#blowBtn{position:relative;z-index:30}
+#doneBtn{position:relative;z-index:30}
 </style></head><body>
 <canvas id="burst"></canvas><canvas id="rain"></canvas>
 <div class="bgWord" id="bgWord"><div class="cn" id="bgCn">生日快乐</div><div class="en">Happy Birthday</div></div>
