@@ -95,6 +95,8 @@ padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:point
 #blessCard{z-index:40}
 #blowBtn{position:relative;z-index:50}
 #doneBtn{position:relative;z-index:30}
+
+.layerDeco{position:absolute;left:0;right:0;bottom:10px;text-align:center;font-size:21px;letter-spacing:.34em;z-index:3;pointer-events:none;text-shadow:0 3px 8px rgba(0,0,0,.35)}
 </style></head><body>
 <canvas id="burst"></canvas><canvas id="rain"></canvas>
 <div class="bgWord" id="bgWord"><div class="cn" id="bgCn">生日快乐</div><div class="en">Happy Birthday</div></div>
@@ -109,7 +111,7 @@ padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:point
 <div class="topping" id="topping"></div><div class="miniCandles" id="miniCandles"></div>
 <div class="bigFlame" id="flame"></div><div class="bigCandle" id="bigCandle"></div>
 <div class="cakeText" id="cakeText"></div>
-<div class="gLayer gl3" style="display:none"></div><div class="gLayer gl2" style="display:none"></div><div class="gLayer gl1"></div>
+<div class="gLayer gl3" style="display:none"><div class="layerDeco"></div></div><div class="gLayer gl2" style="display:none"><div class="layerDeco"></div></div><div class="gLayer gl1"><div class="layerDeco"></div></div>
 <div class="plate"></div></div></div>
 <div id="blessCard"><div class="msg" id="blessMsg">希望你不用特地长大<br>开开心心做自己就好</div>
 <div class="from" id="blessFrom"></div>
@@ -270,7 +272,8 @@ document.querySelectorAll('.layerChip').forEach(c=>c.onclick=()=>{setLayers(+c.d
 
 document.querySelectorAll('.topChip').forEach(c=>c.onclick=()=>{
  document.querySelectorAll('.topChip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
- document.getElementById('topping').textContent=c.dataset.t;burstFx()});
+ document.getElementById('topping').textContent=c.dataset.t;
+ document.querySelectorAll('.layerDeco').forEach(d=>d.textContent=c.dataset.t);burstFx()});
 document.querySelectorAll('.candleChip').forEach(c=>c.onclick=()=>{
  document.querySelectorAll('.candleChip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
  const n=+c.dataset.n;
