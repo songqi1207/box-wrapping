@@ -92,8 +92,8 @@ padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:point
 .cakeWrap,.ring,.bgWord,.pop{pointer-events:none}
 #panel{visibility:hidden}
 #panel.show{visibility:visible}
-#blessCard{z-index:20}
-#blowBtn{position:relative;z-index:30}
+#blessCard{z-index:40}
+#blowBtn{position:relative;z-index:50}
 #doneBtn{position:relative;z-index:30}
 </style></head><body>
 <canvas id="burst"></canvas><canvas id="rain"></canvas>
@@ -177,7 +177,7 @@ function heartPoint(t){const x=16*Math.pow(Math.sin(t),3);
 function buildHeart(){
  pops.forEach(p=>p.remove());pops.length=0;
  document.getElementById('card').classList.remove('show');
- document.getElementById('go').classList.remove('show');
+ document.getElementById('go').classList.remove('show');document.getElementById('go').style.display='none';document.getElementById('card').style.display='none';
  const cx=innerWidth/2,cy=innerHeight*.47;
  const scale=Math.min(innerWidth*.92,innerHeight*1.02)/36;
  const N=80;
@@ -224,7 +224,7 @@ document.getElementById('go').onclick=()=>{
  pops.forEach(p=>p.style.opacity=0);
  document.getElementById('bgWord').style.opacity=0;
  document.getElementById('card').style.transform='translate(-50%,-50%) scale(0)';
- document.getElementById('go').classList.remove('show');
+ document.getElementById('go').classList.remove('show');document.getElementById('go').style.display='none';document.getElementById('card').style.display='none';
  setTimeout(()=>{document.getElementById('cakePage').classList.add('show');
   burstFx();rainStart();
   setTimeout(()=>document.getElementById('blessCard').classList.add('show'),1100)},420)};
@@ -239,8 +239,8 @@ document.getElementById('back').onclick=()=>{
 let blown=false;
 document.getElementById('blowBtn').onclick=function(){
  const f=document.getElementById('flame');
- if(blown){f.classList.remove('out');this.textContent='🕯️ 吹灭蜡烛许个愿';blown=false;return}
- blown=true;f.classList.add('out');burstFx();
+ if(blown){f.classList.remove('out');document.querySelectorAll('.miniCandles i').forEach(i=>i.style.opacity=1);this.textContent='🕯️ 吹灭蜡烛许个愿';blown=false;return}
+ blown=true;f.classList.add('out');document.querySelectorAll('.miniCandles i').forEach(i=>i.style.opacity=.35);burstFx();
  this.textContent='🔥 重新点亮'};
 // assemble panel
 const panel=document.getElementById('panel');
