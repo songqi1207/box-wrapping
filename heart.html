@@ -245,8 +245,13 @@ document.getElementById('blowBtn').onclick=function(){
  this.textContent='🔥 重新点亮'};
 // assemble panel
 const panel=document.getElementById('panel');
-document.getElementById('assemble').onclick=()=>panel.classList.toggle('show');
-document.getElementById('doneBtn').onclick=()=>panel.classList.remove('show');
+document.getElementById('assemble').onclick=()=>{
+ panel.classList.toggle('show');
+ document.getElementById('blessCard').style.visibility=
+  panel.classList.contains('show')?'hidden':'visible'};
+document.getElementById('doneBtn').onclick=()=>{
+ panel.classList.remove('show');
+ document.getElementById('blessCard').style.visibility='visible'};
 const palettes=[['星河','#5b4b9e','#2c2a63'],['草莓','#ff9eb8','#e56b8c'],['樱桃红','#e65a5a','#b83a3a'],
 ['宝宝蓝','#a8d8ea','#6fa8c9'],['奶油白','#fff3d6','#e8cf9e'],['薄荷绿','#a8e2c6','#5fb98c'],
 ['香芋紫','#cdbcf0','#9a7fd4'],['巧克力','#8a5a3b','#5a3620']];
