@@ -174,7 +174,7 @@ body.light-steady .bulbDot{animation:none;opacity:1}
 <canvas id="snow"></canvas><canvas id="fx"></canvas><div class="shoot" id="shoot"></div>
 <button class="polaroid" id="pol1"><div class="ph">🧧</div><div class="cap" id="cap1">恭喜发财</div></button>
 <button class="polaroid" id="pol2"><div class="ph">🏮</div><div class="cap" id="cap2">红红火火</div></button>
-<button class="polaroid" id="pol3"><div class="ph">🐎</div><div class="cap" id="cap3">马到成功</div></button>
+<button class="polaroid" id="pol3"><div class="ph">🐐</div><div class="cap" id="cap3">三羊开泰</div></button>
 <div class="wrap">
  <div class="topbar">
   <span class="chip" id="countChip">🧧 新年快乐</span>
@@ -525,7 +525,7 @@ makeWish=function(){_makeWish();if(started){firework(innerWidth*.3,innerHeight*.
  setTimeout(()=>firework(innerWidth*.5,innerHeight*.16),520)}};
 document.getElementById('wishBtn').onclick=makeWish;
 document.getElementById('topperStar').addEventListener('click',makeWish);
-[['pol1','🧧'],['pol2','🏮'],['pol3','🐎']].forEach(([id,em],i)=>{
+[['pol1','🧧'],['pol2','🏮'],['pol3','🐐']].forEach(([id,em],i)=>{
  document.getElementById(id).onclick=()=>{
   document.getElementById('giftEmoji').textContent=em;
   document.getElementById('giftTitle').textContent=document.getElementById('cap'+(i+1)).textContent;
