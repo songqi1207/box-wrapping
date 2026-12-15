@@ -34,6 +34,8 @@ textarea{resize:none;min-height:80px}
 .note{font-size:13px;color:#c08a97;line-height:1.8;text-align:center;margin-top:14px}
 .emoji{font-size:40px}
 .types{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+#types{grid-template-columns:1fr 1fr 1fr;gap:8px}
+#types .type{font-size:13.5px;padding:11px 2px}
 .type{padding:12px 0;border:1.5px solid #ffd0dc;border-radius:14px;background:#fff;font-size:15px;font-weight:700;color:#c94f78;cursor:pointer;font-family:inherit}
 .type.wide{grid-column:span 2}
 .type.on{background:#ff8fab;color:#fff;border-color:#ff8fab;box-shadow:0 8px 18px rgba(255,143,171,.4)}
@@ -44,7 +46,7 @@ textarea{resize:none;min-height:80px}
 
 <section class="sheet">
 <div class="step">第 1 页 / 共 6 页</div><div class="emoji">🎴</div>
-<h2>选一种贺卡类型</h2><p>七种形态，玩法完全不一样。</p>
+<h2>选一种贺卡类型</h2><p>九种形态，玩法完全不一样。</p>
 <div class="types" id="types">
 <button class="type on" data-form="heart">💗 弹窗拼爱心</button>
 <button class="type" data-form="paper">✉️ 纸质翻页卡</button>
@@ -52,7 +54,9 @@ textarea{resize:none;min-height:80px}
 <button class="type" data-form="collage">🧩 奶油拼贴</button>
 <button class="type" data-form="desktop">🖥️ 复古桌面</button>
 <button class="type" data-form="pink">📖 双页翻书</button>
-<button class="type wide" data-form="christmas">🎄 圣诞点灯树（新）</button>
+<button class="type" data-form="christmas">🎄 圣诞点灯树</button>
+<button class="type" data-form="newyear">🧧 新年摇钱树</button>
+<button class="type" data-form="love">💗 表白爱心树</button>
 </div>
 <label>翻书款的节日主题（其他类型不用选）</label>
 <div class="types" id="themes">
