@@ -21,7 +21,7 @@ background:linear-gradient(180deg,#0d2f33 0%,#123f3a 46%,#1a4d3e 72%,#e9f2e4 72.
 h1{margin:14px 0 2px;font-size:34px;letter-spacing:.06em;text-align:center;text-shadow:0 3px 18px rgba(0,0,0,.35)}
 h1 .gold{color:#ffd166}
 .sub{margin:0;font-size:14px;color:#ffe9bd;text-align:center}
-.treeBox{position:relative;width:min(340px,86vw);margin-top:2px}
+.treeBox{position:relative;width:min(380px,92vw);margin-top:2px}
 .treeBox svg{width:100%;height:auto;display:block;overflow:visible}
 .layer{fill:var(--tree);transition:fill .5s}
 .layer.d{fill:var(--tree2)}
@@ -83,7 +83,19 @@ h1 .gold{color:#ffd166}
 @keyframes shoot{0%{opacity:0;transform:translate(0,0) rotate(18deg)}15%{opacity:1}100%{opacity:0;transform:translate(115vw,34vh) rotate(18deg)}}
 .confetti{position:fixed;z-index:65;pointer-events:none;border-radius:2px;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(680deg);opacity:.15}}
-@media (max-height:700px){h1{font-size:28px}.treeBox{width:min(280px,78vw)}}
+body:not(.started) .topbar,body:not(.started) h1,body:not(.started) .sub,body:not(.started) .gifts,body:not(.started) .actions,body:not(.started) .hint{opacity:0;pointer-events:none}
+.topbar,h1,.sub,.gifts,.actions,.hint{transition:opacity .8s}
+#startOverlay{background:linear-gradient(180deg,rgba(9,34,36,0) 42%,rgba(9,34,36,.62) 100%);backdrop-filter:none;align-items:flex-end;padding-bottom:64px}
+#startOverlay .card{background:transparent;box-shadow:none;color:#fff8ec;overflow:visible;padding:0 10px}
+#startOverlay .card::before{display:none}
+#startOverlay .en{color:#ffd166;font-size:14px}
+#startOverlay h2{color:#fff8ec;font-size:42px;text-shadow:0 4px 24px rgba(0,0,0,.5);margin:10px 0 4px}
+#startOverlay p{color:#ffe9bd}
+#startOverlay .treeEmoji{display:none}
+#lockNote{display:none;font-size:15px;font-weight:800;color:#ffd166;background:rgba(255,248,236,.14);border:1px solid rgba(255,248,236,.4);border-radius:999px;padding:13px 22px}
+.sendOut{display:none;background:#fff;border:1.5px dashed #d9a05b;border-radius:14px;padding:14px;word-break:break-all;font-size:14px;line-height:1.7;margin-top:14px}
+.sendOut a{color:#c63d3d;font-weight:800}
+@media (max-height:700px){h1{font-size:28px}.treeBox{width:min(300px,82vw)}#startOverlay h2{font-size:34px}}
 </style></head><body>
 <div class="moon"></div><div class="stars" id="stars"></div>
 <svg class="hills" viewBox="0 0 430 260" preserveAspectRatio="none" aria-hidden="true">
@@ -134,7 +146,8 @@ h1 .gold{color:#ffd166}
   <div class="treeEmoji">🎄</div><div class="en">MERRY CHRISTMAS</div>
   <h2 id="startTitle">圣诞快乐</h2>
   <p id="startText">有一棵圣诞树，<br>是专门为你点亮的。</p>
-  <button class="bigbtn" id="startBtn">✨ 点亮圣诞树</button>
+  <button class="bigbtn" id="startBtn">✨ 点亮圣诞树，拆开这封信</button>
+  <div id="lockNote"></div>
   <p style="font-size:12px;margin:14px 0 0;color:#b59a78">点开会有音乐盒的声音</p>
 </div></div>
 <div class="modal" id="giftModal"><div class="card">
@@ -148,6 +161,7 @@ h1 .gold{color:#ffd166}
   <div style="display:flex;gap:10px;justify-content:center;margin-top:20px;position:relative;z-index:2">
    <button class="closeBtn" id="againBtn">再看一次</button>
    <button class="closeBtn" id="finalDressBtn" style="background:#c63d3d">装扮一下</button>
+   <button class="closeBtn" id="sendBtn" style="background:#e9a13b;color:#6b3d08">💌 我也寄一张</button>
   </div>
 </div></div>
 <div class="panel" id="panel">
@@ -169,13 +183,44 @@ h1 .gold{color:#ffd166}
  <button class="opt" id="photoRemove" style="display:none">取下照片</button></div>
  <button class="doneBtn" id="panelDone">完成 ✨</button>
 </div>
+<div class="panel" id="sendPanel">
+ <h3>💌 寄一张圣诞贺卡</h3>
+ <p class="psub">写好名字和祝福，选什么时候让 TA 打开，生成链接发过去。</p>
+ <div class="optLabel">送给谁</div>
+ <input type="text" id="sendName" maxlength="12" placeholder="比如：小满">
+ <div class="optLabel">你的署名</div>
+ <input type="text" id="sendFrom" maxlength="12" placeholder="比如：阿哲">
+ <div class="optLabel">祝福（许愿后出现）</div>
+ <input type="text" id="sendMsg" maxlength="60" placeholder="比如：愿你这个冬天有人陪，有热可可喝">
+ <div class="optLabel">什么时候打开</div>
+ <div class="opts" id="timingOpts">
+  <button class="opt on" data-v="now">立即打开</button>
+  <button class="opt" data-v="eve">🎄 平安夜打开</button>
+  <button class="opt" data-v="day">🎅 圣诞节打开</button>
+ </div>
+ <button class="doneBtn" id="genLinkBtn">生成专属链接</button>
+ <div class="sendOut" id="sendOut"></div>
+ <button class="doneBtn" id="sendClose" style="background:#17573c;margin-top:12px">先不寄了</button>
+</div>
 <script>
 const q=new URLSearchParams(location.search);
 const name=(q.get('name')||'你').slice(0,12), from=(q.get('from')||'').slice(0,12);
 const msg=q.get('msg')||'', wish=q.get('wish')||'';
 document.getElementById('toName').textContent=name;
-document.getElementById('startTitle').textContent=name+'，圣诞快乐';
-if(from)document.getElementById('startText').innerHTML='有一棵圣诞树，<br>是 <b>'+from.replace(/</g,'&lt;')+'</b> 专门为你点亮的。';
+document.getElementById('startTitle').textContent='给 '+name+' 的一封信';
+if(from)document.getElementById('startText').innerHTML='圣诞快乐。这棵树还没亮，<br>是 <b>'+from.replace(/</g,'&lt;')+'</b> 留给你点亮的。';
+else document.getElementById('startText').innerHTML='圣诞快乐。这棵树还没亮，<br>等你来点亮它。';
+const openAt=q.get('open');
+if(openAt){const t=new Date(openAt+'T00:00:00');
+ if(!isNaN(t)&&Date.now()<t.getTime()){
+  const label=openAt.slice(5)==='12-24'?'平安夜':openAt.slice(5)==='12-25'?'圣诞节':openAt;
+  const days=Math.ceil((t-Date.now())/864e5);
+  document.getElementById('startTitle').textContent='给 '+name+' 的一封信';
+  document.getElementById('startText').innerHTML='寄信的人说，<b>'+label+'</b> 才能打开。<br>先把这棵树收好，别偷看。';
+  document.getElementById('startBtn').style.display='none';
+  const ln=document.getElementById('lockNote');ln.style.display='inline-block';
+  ln.textContent='🔒 '+label+'打开 · 还有 '+days+' 天';
+ }}
 (function(){const now=new Date();let xmas=new Date(now.getFullYear(),11,25);
  if(now>new Date(now.getFullYear(),11,26))xmas=new Date(now.getFullYear()+1,11,25);
  const d=Math.ceil((xmas-now)/864e5);
@@ -243,7 +288,7 @@ document.getElementById('startBtn').onclick=()=>{
  document.getElementById('startOverlay').classList.add('gone');
  document.getElementById('treeBox').classList.remove('dim');
  document.getElementById('hint').textContent='点一点挂饰，再拆开树下的三个礼物';
- setMusic(true);burst(70);started=true;
+ setMusic(true);burst(70);started=true;document.body.classList.add('started');
 };
 const giftData=[
  {e:'🍬',t:'一颗好运糖',x:'吃掉它，\n接下来的一整年都甜甜的。'},
@@ -306,4 +351,27 @@ document.getElementById('photoRemove').onclick=()=>{
  document.getElementById('photoOrn').style.display='none';
  document.getElementById('photoRemove').style.display='none';
  document.getElementById('photoInput').value=''};
+let timing='now';
+document.querySelectorAll('#timingOpts .opt').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#timingOpts .opt').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');timing=b.dataset.v});
+const sendPanel=document.getElementById('sendPanel');
+document.getElementById('sendBtn').onclick=()=>{
+ document.getElementById('finalModal').classList.remove('show');sendPanel.classList.add('show')};
+document.getElementById('sendClose').onclick=()=>sendPanel.classList.remove('show');
+document.getElementById('genLinkBtn').onclick=()=>{
+ const n=document.getElementById('sendName').value.trim()||'你';
+ const f=document.getElementById('sendFrom').value.trim();
+ const m=document.getElementById('sendMsg').value.trim();
+ const qq=new URLSearchParams();qq.set('name',n);if(f)qq.set('from',f);if(m)qq.set('wish',m);
+ if(timing!=='now'){const now=new Date();let y=now.getFullYear();
+  const md=timing==='eve'?'12-24':'12-25';
+  if(now>new Date(y,11,25,23,59))y++;
+  qq.set('open',y+'-'+md)}
+ const url=location.origin+location.pathname+'?'+qq.toString();
+ const out=document.getElementById('sendOut');out.style.display='block';
+ out.innerHTML='链接做好啦，已复制 💌<br><a href="'+url+'" target="_blank">👉 点开预览</a><br>'+url;
+ if(navigator.clipboard)navigator.clipboard.writeText(url).catch(()=>{});
+ burst(40);
+};
 </script></body></html>
