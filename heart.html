@@ -33,7 +33,7 @@ font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 14px 30px rgba(170,70
 #go.show{opacity:1;transform:translateX(-50%);pointer-events:auto}
 #cakePage{position:absolute;inset:0;display:none;z-index:16}
 #cakePage.show{display:block}
-.pill{position:absolute;top:18px;border:0;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:800;cursor:pointer;z-index:18}
+.pill{position:absolute;top:18px;border:0;padding:10px 18px;border-radius:999px;font-size:13.5px;font-weight:800;cursor:pointer;z-index:26}
 #assemble{left:16px;background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.35)}
 #back{right:16px;background:#7c6bd9;color:#fff}
 .cakeWrap{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:min(340px,84vw);text-align:center}
@@ -68,7 +68,7 @@ opacity:0;pointer-events:none;transition:all .7s}
 #blowBtn{margin-top:16px;background:linear-gradient(135deg,#ff8fab,#ffc65c);color:#fff;border:0;
 padding:12px 28px;border-radius:999px;font-size:15px;font-weight:900;cursor:pointer}
 #panel{position:absolute;left:50%;bottom:0;transform:translateX(-50%) translateY(110%);width:min(560px,96vw);z-index:19;
-background:rgba(38,30,72,.92);backdrop-filter:blur(14px);border-radius:20px 20px 0 0;padding:18px 20px 26px;color:#fff;transition:transform .5s}
+background:rgba(38,30,72,.92);backdrop-filter:blur(14px);border-radius:20px 20px 0 0;padding:18px 20px 26px;color:#fff;transition:transform .5s;z-index:25}
 #panel.show{transform:translateX(-50%)}
 #panel .row{display:flex;gap:9px;align-items:center;margin:12px 0;flex-wrap:wrap}
 #panel .lab{font-size:12.5px;color:#bdb4ea;width:52px;flex:0 0 52px}
@@ -78,6 +78,16 @@ background:rgba(38,30,72,.92);backdrop-filter:blur(14px);border-radius:20px 20px
 padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:pointer}
 .chip.on{background:#ff8fab;border-color:#ff8fab}
 #burst,#rain{position:fixed;inset:0;pointer-events:none;z-index:14}
+
+.topping{position:absolute;top:-30px;left:0;right:0;text-align:center;font-size:27px;letter-spacing:.28em;z-index:4;pointer-events:none;text-shadow:0 4px 10px rgba(0,0,0,.35)}
+.cakeText{position:absolute;left:0;right:0;top:44%;text-align:center;color:#fff;font-weight:900;font-size:19px;letter-spacing:.14em;z-index:3;text-shadow:0 2px 10px rgba(0,0,0,.45);pointer-events:none}
+.photoTop{position:absolute;left:50%;top:-96px;transform:translateX(-50%) rotate(-4deg);width:86px;height:86px;border-radius:50%;border:5px solid #fff;object-fit:cover;box-shadow:0 14px 30px rgba(0,0,0,.45);z-index:5;display:none}
+.miniCandles{position:absolute;left:0;right:0;top:-58px;display:flex;justify-content:center;gap:44px;z-index:3;pointer-events:none}
+.miniCandles i{width:9px;height:42px;border-radius:4px;background:repeating-linear-gradient(45deg,#a8d8ea 0 6px,#fff 6px 12px);position:relative}
+.miniCandles i::before{content:"";position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:15px;height:21px;background:radial-gradient(circle at 50% 80%,#fffbe8,#ffd98a 55%,#ff9a3d);border-radius:50% 50% 50% 50%/64% 64% 36% 36%;filter:drop-shadow(0 0 12px #ffb84d)}
+#panel{max-height:62svh;overflow-y:auto}
+#panel input[type=text]{flex:1;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;color:#fff;font-size:13.5px;min-width:130px}
+#panel input[type=text]::placeholder{color:rgba(255,255,255,.55)}
 </style></head><body>
 <canvas id="burst"></canvas><canvas id="rain"></canvas>
 <div class="bgWord" id="bgWord"><div class="cn" id="bgCn">生日快乐</div><div class="en">Happy Birthday</div></div>
@@ -88,7 +98,10 @@ padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:point
 <button class="pill" id="assemble">🎂 组装我的蛋糕</button>
 <button class="pill" id="back">← 返回爱心</button>
 <div class="cakeWrap"><div class="ring r2"></div><div class="ring"></div>
-<div class="gCake" id="gCake"><div class="bigFlame" id="flame"></div><div class="bigCandle"></div>
+<div class="gCake" id="gCake"><img class="photoTop" id="photoTop" alt="">
+<div class="topping" id="topping"></div><div class="miniCandles" id="miniCandles"></div>
+<div class="bigFlame" id="flame"></div><div class="bigCandle" id="bigCandle"></div>
+<div class="cakeText" id="cakeText"></div>
 <div class="gLayer gl3" style="display:none"></div><div class="gLayer gl2" style="display:none"></div><div class="gLayer gl1"></div>
 <div class="plate"></div></div></div>
 <div id="blessCard"><div class="msg" id="blessMsg">希望你不用特地长大<br>开开心心做自己就好</div>
@@ -102,6 +115,29 @@ padding:8px 16px;border-radius:999px;font-size:13px;font-weight:700;cursor:point
 <button class="chip" id="randomBtn">🎲 随机</button>
 <button class="chip" id="doneBtn" style="margin-left:auto;background:#ffc65c;color:#6b4226;border-color:#ffc65c">完成</button></div>
 <div class="row"><span class="lab">颜色</span><span id="swatches" style="display:flex;gap:9px;flex-wrap:wrap"></span></div>
+<div class="row"><span class="lab">装饰</span>
+<button class="chip topChip" data-t="🍓🍒🍓🍒🍓">草莓樱桃</button>
+<button class="chip topChip" data-t="🌸🌼🌸🌼🌸">小花</button>
+<button class="chip topChip" data-t="⭐✨⭐✨⭐">星星</button>
+<button class="chip topChip" data-t="🍫🍪🍫🍪🍫">巧克力</button>
+<button class="chip topChip on" data-t="">无</button></div>
+<div class="row"><span class="lab">蜡烛</span>
+<button class="chip candleChip on" data-n="1">1 根大蜡烛</button>
+<button class="chip candleChip" data-n="3">3 根</button>
+<button class="chip candleChip" data-n="5">5 根</button>
+<button class="chip candleChip" data-n="0">不要蜡烛</button></div>
+<div class="row"><span class="lab">写字</span>
+<input type="text" id="writeInput" maxlength="12" placeholder="写在蛋糕上的字，如 生日快乐">
+<button class="chip" id="writeBtn">写上去</button></div>
+<div class="row"><span class="lab">照片</span>
+<label class="chip" for="photoInput" style="cursor:pointer">📸 放一张照片到蛋糕上</label>
+<input type="file" id="photoInput" accept="image/*" style="display:none">
+<button class="chip" id="photoClear" style="display:none">去掉照片</button></div>
+<div class="row"><span class="lab">底盘</span>
+<button class="chip plateChip on" data-p="radial-gradient(ellipse,#8fc3ff,#3a5fb8 70%)">星光盘</button>
+<button class="chip plateChip" data-p="radial-gradient(ellipse,#ffe9b8,#d4a94e 72%)">金盘</button>
+<button class="chip plateChip" data-p="radial-gradient(ellipse,#ffd6e0,#e56b8c 72%)">粉盘</button>
+<button class="chip plateChip" data-p="none">不要底盘</button></div>
 </div>
 </div>
 <script>const q=new URLSearchParams(location.search);
@@ -218,8 +254,37 @@ function setLayers(n){
  document.querySelector('.gl3').style.display=n>=3?'block':'none';
  document.querySelectorAll('.layerChip').forEach(c=>c.classList.toggle('on',+c.dataset.n===n))}
 document.querySelectorAll('.layerChip').forEach(c=>c.onclick=()=>{setLayers(+c.dataset.n);burstFx()});
+
+document.querySelectorAll('.topChip').forEach(c=>c.onclick=()=>{
+ document.querySelectorAll('.topChip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+ document.getElementById('topping').textContent=c.dataset.t;burstFx()});
+document.querySelectorAll('.candleChip').forEach(c=>c.onclick=()=>{
+ document.querySelectorAll('.candleChip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+ const n=+c.dataset.n;
+ document.getElementById('bigCandle').style.display=n===1?'block':'none';
+ document.getElementById('flame').style.display=n===1?'block':'none';
+ document.getElementById('miniCandles').innerHTML=
+  n>1?Array.from({length:n},()=>'<i></i>').join(''):'';burstFx()});
+document.getElementById('writeBtn').onclick=()=>{
+ document.getElementById('cakeText').textContent=
+  document.getElementById('writeInput').value.trim();burstFx()};
+const photoTop=document.getElementById('photoTop');
+document.getElementById('photoInput').onchange=e=>{
+ const f=e.target.files[0];if(!f)return;
+ photoTop.src=URL.createObjectURL(f);photoTop.style.display='block';
+ document.getElementById('photoClear').style.display='inline-block';burstFx()};
+document.getElementById('photoClear').onclick=()=>{
+ photoTop.style.display='none';photoTop.removeAttribute('src');
+ document.getElementById('photoClear').style.display='none'};
+document.querySelectorAll('.plateChip').forEach(c=>c.onclick=()=>{
+ document.querySelectorAll('.plateChip').forEach(x=>x.classList.remove('on'));c.classList.add('on');
+ const plate=document.querySelector('.plate');
+ if(c.dataset.p==='none')plate.style.opacity=0;
+ else{plate.style.opacity=1;plate.style.background=c.dataset.p}burstFx()});
 document.getElementById('randomBtn').onclick=()=>{
  setLayers(1+Math.floor(Math.random()*3));
  const idx=Math.floor(Math.random()*palettes.length);
- sw.children[idx].click()};
+ sw.children[idx].click();
+ const tops=document.querySelectorAll('.topChip');
+ tops[Math.floor(Math.random()*(tops.length-1))].click()};
 </script></body></html>
