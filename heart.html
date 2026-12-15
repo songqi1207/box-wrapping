@@ -177,7 +177,8 @@ function heartPoint(t){const x=16*Math.pow(Math.sin(t),3);
 function buildHeart(){
  pops.forEach(p=>p.remove());pops.length=0;
  document.getElementById('card').classList.remove('show');
- document.getElementById('go').classList.remove('show');document.getElementById('go').style.display='none';document.getElementById('card').style.display='none';
+ document.getElementById('go').classList.remove('show');
+ document.getElementById('card').style.display='';document.getElementById('go').style.display='';
  const cx=innerWidth/2,cy=innerHeight*.47;
  const scale=Math.min(innerWidth*.92,innerHeight*1.02)/36;
  const N=80;
