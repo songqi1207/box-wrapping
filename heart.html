@@ -199,9 +199,14 @@ if(q.get('from'))document.getElementById('blessFrom').textContent='—— '+q.ge
 let actx=null;
 const NN={G4:392,A4:440,B4:493.88,C5:523.25,D5:587.33,E5:659.25,G5:783.99,F5:698.46};
 const SONG=[['G4',.75],['G4',.25],['A4',1],['G4',1],['C5',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D5',1],['C5',2],['G4',.75],['G4',.25],['G5',1],['E5',1],['C5',1],['B4',1],['A4',2],['F5',.75],['F5',.25],['E5',1],['C5',1],['D5',1],['C5',2]];
+const BGM=q.get('bgm')||'birthday';
+const SONGS={birthday:SONG,
+meng:[['E5',1],['G5',1],['A5',2],['G5',1],['E5',1],['D5',2],['C5',1],['D5',1],['E5',3],['E5',1],['G5',1],['A5',2],['G5',1],['E5',1],['D5',1],['C5',3]],
+guofeng:[['C5',.5],['D5',.5],['E5',.5],['G5',.5],['A5',1],['G5',.5],['E5',.5],['D5',.5],['C5',1],['D5',.5],['E5',.5],['D5',.5],['C5',2]]};
+NN.A5=880;
 function playSong(){try{actx=actx||new(window.AudioContext||window.webkitAudioContext)();
  if(actx.state==='suspended')actx.resume();let t=actx.currentTime+.06;
- for(const[n,d]of SONG){const o=actx.createOscillator(),g=actx.createGain();
+ for(const[n,d]of (SONGS[BGM]||SONG)){const o=actx.createOscillator(),g=actx.createGain();
   o.type='sine';o.frequency.value=NN[n];
   g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.15,t+.015);
   g.gain.exponentialRampToValueAtTime(.0001,t+Math.max(.55,d*.75));
@@ -384,4 +389,15 @@ document.getElementById('randomBtn').onclick=()=>{
  sw.children[idx].click();
  const tops=document.querySelectorAll('.topChip');
  tops[Math.floor(Math.random()*(tops.length-1))].click()};
+// sender-decorated cake preset from generator
+(function(){const L=q.get('layers');if(L)setLayers(Math.min(3,Math.max(1,+L||2)));
+ const ci=q.get('color');if(ci!==null&&palettes[+ci]){const[n,a,b]=palettes[+ci];
+  const gc=document.getElementById('gCake');gc.style.setProperty('--c1',a);gc.style.setProperty('--c2',b);
+  document.querySelectorAll('.swatch').forEach((x,i)=>x.classList.toggle('on',i===+ci))}
+ const deco=q.get('deco');if(deco){const icons=[...deco].filter(x=>x.trim());
+  document.querySelectorAll('.panel3d').forEach((d,i)=>{d.textContent=icons[i%icons.length]})}
+ const cn=q.get('candles');if(cn!==null){const c=document.querySelector('.candleChip[data-n="'+cn+'"]');if(c)c.click()}
+ const ct=q.get('ctext');if(ct)document.getElementById('cakeText').textContent=ct;
+ if(q.get('bgm')==='none')document.getElementById('start').style.display='none';
+})();
 </script></body></html>
