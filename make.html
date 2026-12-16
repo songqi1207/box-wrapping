@@ -310,7 +310,7 @@ function buildParams(forPreview){
  return q;
 }
 function cardUrl(forPreview){
- return location.origin+location.pathname.replace(/make\.html$/,form.id+'.html')+'?'+buildParams(forPreview)}
+ return location.origin+location.pathname.replace(/make(\.html)?$/,form.id+'.html')+'?'+buildParams(forPreview)}
 let pvTimer=null,lastPv='';
 function updatePreview(now){
  clearTimeout(pvTimer);
