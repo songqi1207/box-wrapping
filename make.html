@@ -360,10 +360,15 @@ function stopBgm(){bgmPlaying=false;clearInterval(bgmTimer)}
 function playBgm(id){stopBgm();if(id==='none'||!TUNES[id])return;
  actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();
  const notes=TUNES[id];let i=0;bgmPlaying=true;
- const tick=()=>{if(!bgmPlaying)return;const o=actx.createOscillator(),g=actx.createGain();
-  o.type='sine';o.frequency.value=notes[i%notes.length];i++;
-  g.gain.setValueAtTime(.16,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.55);
-  o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.6)};
+ const roots=[130.81,174.61,196,130.81];
+ const tone=(f,vol,dur,delay)=>{const o=actx.createOscillator(),g=actx.createGain(),t0=actx.currentTime+(delay||0);
+  o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(vol,t0);
+  g.gain.exponentialRampToValueAtTime(.001,t0+dur);
+  o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+dur+.05)};
+ const tick=()=>{if(!bgmPlaying)return;const f=notes[i%notes.length];
+  tone(f,.15,.7);tone(f*2,.035,.45);tone(f*3,.015,.3);
+  if(i%4===0){const r=roots[(i/4)%4];tone(r,.09,1.7);tone(r*1.5,.05,1.3,.42);tone(r*2,.04,1.1,.84)}
+  i++};
  tick();bgmTimer=setInterval(tick,420)}
 // photo upload: compress, keep in this browser, cards pick it up
 $('photoUp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;

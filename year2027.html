@@ -378,7 +378,11 @@ let curSong='jingle';
 const bgmMap={chuxue:'wish',christmas:'deck',merry:'jingle',gongxi:'jingle',xinnianhao:'wish',xindong:'wish',musicbox:'wish'};
 if(q.get('bgm')&&bgmMap[q.get('bgm')])curSong=bgmMap[q.get('bgm')];
 function playMelody(){if(!musicOn)return;const beat=.34;let t=actx.currentTime+.06;
- songs[curSong].forEach(([n,d])=>{tone(N[n],t,Math.max(.5,d*beat*1.4),.16);t+=d*beat});
+ const roots=[130.81,174.61,196,130.81];let bar=0,acc=0;
+ songs[curSong].forEach(([n,d])=>{tone(N[n],t,Math.max(.6,d*beat*1.6),.15);
+  tone(N[n]*2,t,Math.max(.4,d*beat),.035);
+  if(acc%4===0){const r=roots[bar++%4];tone(r,t,1.6,.09);tone(r*1.5,t+beat,1.2,.05);tone(r*2,t+beat*2,1,.045)}
+  acc+=d;t+=d*beat});
  musicTimer=setTimeout(playMelody,(t-actx.currentTime)*1000+900)}
 function setMusic(on){musicOn=on;document.getElementById('musicBtn').textContent=on?'♪ 开':'♪ 关';
  if(on){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();actx.resume();clearTimeout(musicTimer);playMelody()}
