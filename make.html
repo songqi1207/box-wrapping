@@ -110,6 +110,7 @@ body[data-step="2"] .steps,body[data-step="3"] .steps{margin:8px 0 12px}
 <div class="panel" id="panelWrite"><h2><i>2</i> 写上你的祝福</h2><p class="sub">填什么，预览里立刻变什么。不填也有默认祝福，不会开天窗。</p>
 <div class="grid2">
 <div><label>送给谁</label><input id="name" maxlength="12" placeholder="比如：小满"></div>
+<div id="ageRow" style="display:none"><label>几岁生日</label><input id="age" type="number" min="1" max="120" placeholder="比如：23"></div>
 <div><label>你的署名</label><input id="from" maxlength="12" placeholder="比如：阿哲"></div>
 </div>
 <label>祝福语 <small>· 藏在礼物/信里，TA 拆开才看到</small></label>
@@ -191,7 +192,7 @@ body[data-step="2"] .steps,body[data-step="3"] .steps{margin:8px 0 12px}
 const FORMS=[
  {id:'christmas',e:'🎄',nm:'圣诞点灯树',ds:'拆火漆信封，点亮纸雕圣诞树',tag:'热门',bg:'linear-gradient(160deg,#fdf0d5,#f3ddba)',
   msg:['圣诞快乐，今年也想和你一起过冬。','凭这张券，可以兑换一个抱抱，或者一顿好吃的。'],
-  wish:['愿你这个冬天有人陪、有热可可喝，想见的人都在身边。'],
+  wish:['愿你这个冬天有人陪、有热可可喝，想见的人都在身边。','studio'],
   timing:[['now','✨ 立即打开'],['12-24','🎄 平安夜打开'],['12-25','🎅 圣诞节打开']]},
  {id:'particle',e:'⭐',nm:'星光粒子树',ds:'深蓝夜空，粒子树能拖着转',tag:'新',bg:'linear-gradient(160deg,#16245c,#0a1233)',
   msg:['星星都为你亮起来了，圣诞快乐。'],wish:['愿你的愿望，像星星一样一个个实现。'],
@@ -232,6 +233,9 @@ const FORMS=[
  {id:'ginger',e:'🍪',nm:'姜饼屋装扮',ds:'贴糖果装扮姜饼屋',tag:'新',bg:'linear-gradient(160deg,#fdf0d5,#f3ddba)',
   msg:['姜饼屋盖好了，就差你来住。'],wish:['愿你的日子，像姜饼一样甜。'],
   timing:[['now','✨ 立即打开'],['12-24','🎄 平安夜打开'],['12-25','🎅 圣诞节打开']]},
+ {id:'studio',e:'🎞️',nm:'生日回忆工作室',ds:'拆包装→贴纸拍立得→胶卷→抽签→弹钢琴',tag:'新',bg:'linear-gradient(160deg,#fff6e9,#ffe9f0)',
+  msg:['生日快乐，今年的故事我都给你存好了。'],wish:['新的一岁，愿你想要的都慢慢来到，喜欢的都在身边。'],
+  timing:[['now','✨ 立即打开']]},
  {id:'wishpool',e:'⛲',nm:'生日许愿池',ds:'投硬币许愿，涟漪藏祝福',tag:'新',bg:'linear-gradient(160deg,#e3f2fd,#bbdefb)',
   msg:['生日快乐，愿望都投进池里啦。'],wish:['愿望收到啦，今年一定实现。'],
   timing:[['now','✨ 立即打开']]},
@@ -273,7 +277,7 @@ const FORMS=[
   timing:[['now','✨ 立即打开']]},
 ];
 const CATS={christmas:'圣诞',particle:'圣诞',book:'圣诞',newyear:'新年',year2027:'新年',
-heart:'生日',pink:'生日',love:'表白',spring:'新年',valentine:'表白',paper:'通用',archive:'通用',collage:'通用',desktop:'通用',mother:'通用',graduation:'通用',wedding:'通用',santa:'圣诞',ginger:'圣诞',wishpool:'生日',balloon:'生日',blindbox:'生日',firework:'新年',reunion:'新年',postoffice:'表白',starlove:'表白',gacha:'表白'};
+heart:'生日',pink:'生日',love:'表白',spring:'新年',valentine:'表白',paper:'通用',archive:'通用',collage:'通用',desktop:'通用',mother:'通用',graduation:'通用',wedding:'通用',santa:'圣诞',ginger:'圣诞',wishpool:'生日',balloon:'生日',blindbox:'生日',studio:'生日',firework:'新年',reunion:'新年',postoffice:'表白',starlove:'表白',gacha:'表白'};
 FORMS.forEach(f=>f.cat=CATS[f.id]);
 const BGMS={'圣诞':[['chuxue','🎄 祝你圣诞快乐'],['christmas','🎀 装饰大厅'],['merry','🔔 铃儿响叮当']],
 '生日':[['meng','🎂 Make A Wish · 音乐盒版'],['birthday','🍰 Another Piece of the Cake · 音乐盒版'],['guofeng','🏮 国风祝寿 · 音乐盒版']],
@@ -306,12 +310,13 @@ renderGallery();
 function chips(el,arr,target){el.innerHTML='';arr.forEach(t=>{const c=document.createElement('button');
  c.className='chip';c.textContent='💡 '+t;c.onclick=()=>{$(target).value=t;updatePreview()};el.appendChild(c)})}
 const NEEDS={wish:['christmas','newyear','love','year2027','particle','book','heart','spring','valentine','mother','graduation','wedding','santa','ginger','wishpool','balloon','blindbox','firework','reunion','postoffice','starlove','gacha'],
-cap:['christmas','newyear','love','year2027','particle','book','collage','spring','valentine','mother','graduation','wedding','santa','ginger','wishpool','balloon','blindbox','firework','reunion','postoffice','starlove','gacha'],
+cap:['christmas','newyear','love','year2027','particle','book','collage','spring','valentine','mother','graduation','wedding','santa','ginger','wishpool','balloon','blindbox','firework','reunion','postoffice','starlove','gacha','studio'],
 time:['christmas','newyear','love','year2027','particle','book','spring','valentine','mother','graduation','wedding','santa','ginger','wishpool','balloon','blindbox','firework','reunion','postoffice','starlove','gacha'],
-photo:['christmas','newyear','year2027','love','spring','valentine','mother','graduation','wedding','santa','ginger','wishpool','balloon','blindbox','firework','reunion','postoffice','starlove','gacha'],
-bgm:['christmas','heart','newyear','year2027','love','spring','valentine','mother','graduation','wedding','santa','ginger','wishpool','balloon','blindbox','firework','reunion','postoffice','starlove','gacha']};
+photo:['christmas','newyear','year2027','love','spring','valentine','mother','graduation','wedding','santa','ginger','wishpool','balloon','blindbox','firework','reunion','postoffice','starlove','gacha','studio'],
+bgm:['christmas','heart','newyear','year2027','love','spring','valentine','mother','graduation','wedding','santa','ginger','wishpool','balloon','blindbox','firework','reunion','postoffice','starlove','gacha','studio']};
 function applyNeeds(){$('wishRow').style.display=NEEDS.wish.includes(form.id)?'':'none';
  $('capRow').style.display=NEEDS.cap.includes(form.id)?'':'none';
+ $('ageRow').style.display=form.id==='studio'?'':'none';
  $('photoRow').style.display=NEEDS.photo.includes(form.id)?'':'none';
  const bgmOk=NEEDS.bgm.includes(form.id);
  $('bgmRow').style.display=bgmOk?'':'none';
@@ -361,6 +366,7 @@ function buildParams(forPreview){
  if(forPreview)q.set('photo','1');
  if(window._imgUrl)q.set('img',window._imgUrl);
  if(window._voiceUrl)q.set('voice',window._voiceUrl);
+ if(form.id==='studio'){const av=$('age').value.trim();if(av)q.set('age',av)}
  [1,2,3].forEach(i=>{if(window['_p'+i+'Url'])q.set('p'+i,window['_p'+i+'Url'])});
  return q;
 }
