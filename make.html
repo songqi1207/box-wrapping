@@ -210,6 +210,12 @@ const FORMS=[
  {id:'love',e:'💌',nm:'表白爱心树',ds:'心动信，结尾等 TA 点愿意',tag:'',bg:'linear-gradient(160deg,#ffe3ec,#f8c8d8)',
   msg:['凭这张券，可以兑换一次约会，地点你挑。'],wish:['不是一时兴起，是想了很久才敢说。'],
   timing:[['now','✨ 立即打开']]},
+ {id:'spring',e:'🧨',nm:'春节拜年红包',ds:'拆红包抢好运，摇一摇抽签',tag:'新',bg:'linear-gradient(160deg,#fde8d5,#f7cf9f)',
+  msg:['新年快乐，红包我备好了，福气你收好。'],wish:['愿你新的一年，福气满满，钱包鼓鼓。'],
+  timing:[['now','✨ 立即打开'],['02-16','🧨 除夕打开'],['02-17','🧧 大年初一打开']]},
+ {id:'valentine',e:'🌹',nm:'情人节告白信',ds:'收集心动值，结尾等 TA 点愿意',tag:'新',bg:'linear-gradient(160deg,#ffe3ec,#f8c8d8)',
+  msg:['这封信写了很久，终于敢寄给你。'],wish:['不是一时兴起，是想了很久才敢说。'],
+  timing:[['now','✨ 立即打开'],['02-14','🌹 情人节打开'],['05-20','💗 520 打开']]},
  {id:'paper',e:'✉️',nm:'纸质翻页卡',ds:'火漆信封，抽出雪夜卡片',tag:'',bg:'linear-gradient(160deg,#eef2fb,#dbe4f5)',
   msg:['雪落下来的时候，第一个想到你。'],wish:['愿你被这个冬天温柔以待。'],
   timing:[['now','✨ 立即打开']]},
@@ -227,7 +233,7 @@ const FORMS=[
   timing:[['now','✨ 立即打开']]},
 ];
 const CATS={christmas:'圣诞',particle:'圣诞',book:'圣诞',newyear:'新年',year2027:'新年',
-heart:'生日',pink:'生日',love:'表白',paper:'通用',archive:'通用',collage:'通用',desktop:'通用'};
+heart:'生日',pink:'生日',love:'表白',spring:'新年',valentine:'表白',paper:'通用',archive:'通用',collage:'通用',desktop:'通用'};
 FORMS.forEach(f=>f.cat=CATS[f.id]);
 const BGMS={'圣诞':[['chuxue','🎄 祝你圣诞快乐'],['christmas','🎀 装饰大厅'],['merry','🔔 铃儿响叮当']],
 '生日':[['meng','🎂 Make A Wish · 音乐盒版'],['birthday','🍰 Another Piece of the Cake · 音乐盒版'],['guofeng','🏮 国风祝寿 · 音乐盒版']],
@@ -259,11 +265,11 @@ function renderGallery(){gallery.innerHTML='';
 renderGallery();
 function chips(el,arr,target){el.innerHTML='';arr.forEach(t=>{const c=document.createElement('button');
  c.className='chip';c.textContent='💡 '+t;c.onclick=()=>{$(target).value=t;updatePreview()};el.appendChild(c)})}
-const NEEDS={wish:['christmas','newyear','love','year2027','particle','book','heart'],
-cap:['christmas','newyear','love','year2027','particle','book','collage'],
-time:['christmas','newyear','love','year2027','particle','book'],
-photo:['christmas','newyear','year2027','love'],
-bgm:['christmas','heart','newyear','year2027','love']};
+const NEEDS={wish:['christmas','newyear','love','year2027','particle','book','heart','spring','valentine'],
+cap:['christmas','newyear','love','year2027','particle','book','collage','spring','valentine'],
+time:['christmas','newyear','love','year2027','particle','book','spring','valentine'],
+photo:['christmas','newyear','year2027','love','spring','valentine'],
+bgm:['christmas','heart','newyear','year2027','love','spring','valentine']};
 function applyNeeds(){$('wishRow').style.display=NEEDS.wish.includes(form.id)?'':'none';
  $('capRow').style.display=NEEDS.cap.includes(form.id)?'':'none';
  $('timeRow').style.display=NEEDS.time.includes(form.id)?'':'none';
