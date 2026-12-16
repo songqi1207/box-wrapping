@@ -10,9 +10,11 @@ body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#060b1e;c
 .top h1{font-family:Georgia,"Songti SC",serif;font-size:30px;font-weight:600;margin-top:4px}
 .top h1 b{color:#ffd98a}
 #countChip{display:inline-block;margin-top:8px;padding:4px 14px;border:1px solid rgba(255,217,138,.4);border-radius:99px;font-size:12.5px;color:#ffd98a;background:rgba(10,16,40,.5)}
-#hint{position:fixed;bottom:86px;left:0;right:0;text-align:center;font-size:13px;color:rgba(245,236,215,.65);z-index:5;pointer-events:none}
+#hint{position:fixed;bottom:172px;white-space:nowrap;font-size:12.5px;left:0;right:0;text-align:center;font-size:13px;color:rgba(245,236,215,.65);z-index:5;pointer-events:none}
 .dock{position:fixed;bottom:18px;left:0;right:0;display:flex;gap:10px;justify-content:center;z-index:6;padding:0 14px}
-.dock button{border:1px solid rgba(255,217,138,.45);background:rgba(12,18,44,.72);color:#f5ecd7;padding:11px 16px;border-radius:99px;font-size:14px;cursor:pointer;backdrop-filter:blur(6px)}
+.dock button{border:1px solid rgba(255,217,138,.45);background:rgba(12,18,44,.72);color:#f5ecd7;padding:11px 13px;border-radius:99px;font-size:13.5px;cursor:pointer;backdrop-filter:blur(6px);white-space:nowrap}
+.giftBtn{position:fixed;bottom:104px;z-index:7;background:none;border:0;font-size:40px;cursor:pointer;transform:translateX(-50%);filter:drop-shadow(0 8px 14px rgba(0,0,0,.5));animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{0%,100%{margin-bottom:0}50%{margin-bottom:6px}}
 .dock button:active{transform:scale(.96)}
 #start{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 65%,rgba(40,60,140,.35),rgba(4,7,20,.92) 70%);text-align:center;padding:24px;transition:opacity .8s}
 #start.hide{opacity:0;pointer-events:none}
@@ -47,6 +49,7 @@ body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#060b1e;c
 <div class="pol" id="pol1"><div class="ph">🎄</div><div id="cap1">圣诞快乐</div></div>
 <div class="pol" id="pol2"><div class="ph">⛄</div><div id="cap2">一起过冬</div></div>
 <div class="pol" id="pol3"><div class="ph">🦌</div><div id="cap3">好运常在</div></div>
+<button class="giftBtn" data-i="0" style="left:27%">🎁</button><button class="giftBtn" data-i="1" style="left:50%">🎁</button><button class="giftBtn" data-i="2" style="left:73%">🎁</button>
 <div id="hint">拖一拖转动圣诞树 · 点天空放烟花 · 点树下礼物</div>
 <div class="dock">
 <button id="themeBtn">🎨 换个颜色</button><button id="wishBtn">🌟 许愿</button><button id="posterBtn">📸 存海报</button><button id="sendBtn">💌 我也寄一张</button>
@@ -139,7 +142,7 @@ function draw(t){
   ctx.beginPath();for(let i=0;i<10;i++){const r=i%2?9:22,a=i*Math.PI/5-Math.PI/2;
    ctx[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r)}ctx.closePath();ctx.fill();ctx.restore();}
  // gifts
- if(lit>.8){ctx.font='30px serif';ctx.textAlign='center';
+ if(false){ctx.font='30px serif';ctx.textAlign='center';
   giftPos.forEach((gp,i)=>{const bob=Math.sin(t/500+i*2)*2.5;
    ctx.fillText(gp.e,cx+gp.dx*maxR,baseY+34+bob)});}
  fireworks=fireworks.filter(f=>f.life>0);
@@ -154,7 +157,11 @@ const gifts=[
  {e:'🍬',t:'一颗好运糖',x:'吃掉它，\n接下来的一整年都甜甜的。'},
  {e:'🧦',t:'一只圣诞袜',x:'已经挂在床头啦，\n今晚会有好梦钻进来。'},
  {e:'🎟️',t:'心愿兑换券',x:msg||'凭这张券，\n可以兑换一个抱抱，或者一顿好吃的。'}];
-let giftsOpened=0;
+let giftsOpened=0;const openedSet=new Set();
+document.querySelectorAll('.giftBtn').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,g=gifts[i];
+ document.getElementById('giftEmoji').textContent=g.e;document.getElementById('giftTitle').textContent=g.t;
+ document.getElementById('giftText').textContent=g.x;openModal('giftModal');b.textContent='✨';
+ openedSet.add(i);if(openedSet.size>=3)document.getElementById('hint').textContent='礼物都拆完啦，最后许个愿吧 🌟'});
 requestAnimationFrame(draw);
 
 let downX=0,downY=0,downT=0;
