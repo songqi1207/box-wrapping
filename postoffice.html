@@ -1,0 +1,517 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>情书邮局 · 有你的信</title><style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100svh;overflow:hidden;font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+#fx{position:fixed;inset:0;z-index:64;pointer-events:none}
+.wrap{position:relative;z-index:10;max-width:430px;margin:auto;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:16px 16px 18px}
+.topbar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:nowrap}
+.chip{border-radius:999px;padding:7px 11px;font-size:12px;font-weight:700;white-space:nowrap}
+.pillbtn{border:0;border-radius:999px;padding:9px 14px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;white-space:nowrap}
+.pillbtn:active{transform:scale(.96)}
+h1{margin:12px 0 2px;font-size:clamp(26px,8vw,34px);letter-spacing:.06em;text-align:center;white-space:nowrap;font-family:"Songti SC","STSong","SimSun",serif}
+.sub{margin:0;font-size:14px;text-align:center}
+.actions{display:flex;gap:12px;margin-top:14px;z-index:12;flex-wrap:wrap;justify-content:center}
+.bigbtn{border:0;border-radius:999px;padding:15px 26px;font-size:17px;font-weight:900;cursor:pointer;font-family:inherit;white-space:nowrap}
+.bigbtn:active{transform:scale(.96)}
+.hint{margin-top:10px;font-size:13px;font-weight:700;text-align:center;z-index:12}
+.overlay{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;padding:22px 22px 56px;transition:opacity .6s}
+.overlay.gone{opacity:0;pointer-events:none}
+.overlay .card{background:transparent;box-shadow:none;overflow:visible;padding:0 10px;text-align:center;max-width:380px;width:100%}
+.overlay .en{font-family:Georgia,serif;letter-spacing:.42em;font-size:13px;font-weight:700}
+.overlay h2{font-size:clamp(30px,9vw,42px);margin:10px 0 4px;white-space:nowrap;font-family:"Songti SC","STSong","SimSun",serif;letter-spacing:.08em}
+.overlay p{font-size:15px;line-height:1.8;margin:8px 0 20px}
+.modal{position:fixed;inset:0;z-index:55;display:flex;align-items:center;justify-content:center;padding:22px;background:rgba(40,24,40,.45);opacity:0;pointer-events:none;transition:opacity .4s}
+.modal.show{opacity:1;pointer-events:auto}
+.modal .card{border-radius:26px;padding:34px 28px 30px;max-width:360px;width:100%;text-align:center;position:relative;overflow:hidden;transform:translateY(18px) scale(.96);transition:transform .45s cubic-bezier(.3,1.3,.4,1)}
+.modal.show .card{transform:none}
+.modal .card::before{content:"";position:absolute;inset:10px;border:2px dashed;border-radius:19px;pointer-events:none;opacity:.55}
+.modal .big{font-size:52px;line-height:1.1}
+.modal .en{font-family:Georgia,serif;letter-spacing:.42em;font-size:12px;font-weight:700}
+.modal h3{font-size:24px;margin:10px 0 4px}
+.modal p{font-size:16px;line-height:1.9;margin:6px 0 20px;white-space:pre-line}
+.closeBtn{border:0;border-radius:999px;padding:13px 28px;font-size:16px;font-weight:800;cursor:pointer;font-family:inherit;position:relative;z-index:2;white-space:nowrap}
+.sign{font-family:Georgia,serif;font-style:italic;font-size:15px;margin-top:4px}
+#lockNote{display:none;font-size:15px;font-weight:800;border-radius:999px;padding:13px 22px}
+.env{position:relative;width:min(320px,84vw);height:200px;margin:0 auto 18px;perspective:900px}
+.envBody{position:absolute;inset:36px 0 0;border-radius:10px;z-index:3}
+.envBody::before,.envBody::after{content:"";position:absolute;inset:0;border-radius:10px}
+.envFlap{position:absolute;left:0;right:0;top:36px;height:96px;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top center;transition:transform .9s cubic-bezier(.3,.7,.3,1);z-index:4}
+.envCard{position:absolute;left:16px;right:16px;top:44px;height:150px;border-radius:10px;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform 1s cubic-bezier(.3,.9,.3,1)}
+.envDear{font-family:Georgia,serif;font-style:italic;font-size:26px;font-weight:700}
+.envIcon{font-size:44px;line-height:1}
+.envSub{font-size:12px;letter-spacing:.3em;font-weight:700}
+.wax{position:absolute;left:50%;top:104px;transform:translateX(-50%);width:58px;height:58px;border-radius:50%;font-size:26px;cursor:pointer;z-index:5;transition:all .5s;font-family:inherit}
+.wax:active{transform:translateX(-50%) scale(.92)}
+.env.open .envFlap{transform:rotateX(180deg);z-index:1}
+.env.open .envCard{transform:translateY(-104px) scale(1.04);z-index:6}
+.env.open .wax{opacity:0;transform:translateX(-50%) scale(1.7) rotate(30deg);pointer-events:none}
+#startBtn{transition:opacity .6s,transform .6s}
+body:not(.env-open) #startBtn{opacity:0;pointer-events:none;transform:translateY(14px)}
+body:not(.started) .topbar,body:not(.started) h1,body:not(.started) .sub,body:not(.started) .scene,body:not(.started) .gifts,body:not(.started) .actions,body:not(.started) .hint{opacity:0;pointer-events:none}
+.topbar,h1,.sub,.scene,.gifts,.actions,.hint{transition:opacity .8s}
+.gifts{display:flex;gap:18px;margin-top:4px;z-index:12}
+.gift{position:relative;width:74px;height:86px;background:none;border:0;cursor:pointer;padding:0;font-family:inherit}
+.gift .box{position:absolute;left:8px;right:8px;bottom:14px;height:62px;border-radius:9px;transition:transform .4s}
+.gift .lid{position:absolute;left:2px;right:2px;bottom:68px;height:16px;border-radius:6px;transition:transform .55s cubic-bezier(.3,1.4,.4,1);z-index:2}
+.gift .bow{position:absolute;left:50%;bottom:80px;transform:translateX(-50%);font-size:20px;z-index:3;transition:all .55s}
+.gift .tag{position:absolute;left:0;right:0;bottom:-8px;font-size:12px;font-weight:700;text-align:center;white-space:nowrap}
+.gift.open .lid{transform:translateY(-30px) rotate(-24deg)}
+.gift.open .bow{transform:translate(-130%,-36px) rotate(-40deg);opacity:0}
+.polaroid{position:fixed;z-index:11;width:82px;background:#fff;padding:7px 7px 20px;border-radius:4px;text-align:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .8s;font-family:inherit;border:0}
+.polaroid .ph{font-size:40px;line-height:1.25;border-radius:3px;padding:8px 0;overflow:hidden}
+.polaroid .ph img{width:100%;height:64px;object-fit:cover;display:block;border-radius:3px}
+.polaroid .cap{font-size:12px;font-weight:800;margin-top:5px;white-space:nowrap;overflow:hidden}
+body.started .polaroid{opacity:1;pointer-events:auto;animation:swing 4.5s ease-in-out infinite;transform-origin:top center}
+#pol1{left:12px;top:150px;rotate:-8deg}
+#pol2{right:12px;top:196px;rotate:7deg;animation-delay:1.2s}
+#pol3{left:16px;top:330px;rotate:6deg;animation-delay:2.1s}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.confetti{position:fixed;z-index:65;pointer-events:none;border-radius:2px;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(105vh) rotate(680deg);opacity:.15}}
+.floatWord{position:fixed;z-index:40;pointer-events:none;font-weight:900;animation:floatUp 1.6s ease-out forwards;white-space:nowrap}
+@keyframes floatUp{to{transform:translateY(-84px) rotate(-5deg);opacity:0}}
+.scene{position:relative;width:min(360px,92vw);margin-top:6px;text-align:center}
+.meter{width:min(320px,84vw);margin:8px auto 0;border-radius:999px;padding:8px 14px;display:flex;align-items:center;gap:10px;position:relative;z-index:13}
+.meter .bar{flex:1;height:12px;border-radius:99px;overflow:hidden}
+.meter .fill{height:100%;width:0;border-radius:99px;transition:width .45s cubic-bezier(.3,1.3,.4,1)}
+.meter .num{font-size:13px;font-weight:900;white-space:nowrap}
+.heartRain{position:fixed;top:-50px;z-index:45;pointer-events:none;animation:heartFall linear forwards}
+@keyframes heartFall{to{transform:translateY(112vh) rotate(28deg);opacity:.25}}
+.shake{animation:shakeX .45s ease}
+@keyframes shakeX{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}55%{transform:translateX(6px)}80%{transform:translateX(-3px)}}
+@media (max-height:700px){h1{font-size:26px}.polaroid{width:66px}.polaroid .ph{font-size:30px}.overlay h2{font-size:32px}}
+
+body{background:linear-gradient(180deg,#fdf6e9 0%,#fdeedd 48%,#fbe3cf 80%,#f6d3b8 100%);color:#6d4a35}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(rgba(201,120,80,.14) 1.3px,transparent 1.4px);background-size:24px 24px;pointer-events:none}
+.frame{position:fixed;inset:8px;z-index:3;pointer-events:none;border-radius:6px;
+ background-image:radial-gradient(circle at 7px 7px,transparent 4px,rgba(255,252,244,.95) 4.6px);background-size:15px 15px;
+ -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;padding:11px}
+.decoMark{position:fixed;z-index:2;pointer-events:none;border:2.5px solid rgba(178,84,74,.4);color:rgba(178,84,74,.5);
+ border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;letter-spacing:.18em;text-align:center;
+ animation:markSpin 46s linear infinite}
+@keyframes markSpin{to{transform:rotate(360deg)}}
+.chip{background:rgba(255,255,255,.82);border:1px solid #e8c39a;color:#a85f3d}
+.pillbtn{background:#fff;color:#a85f3d;border:1.5px solid #e8c39a;box-shadow:0 8px 20px rgba(168,95,61,.16)}
+h1{color:#8a4b2a}h1 .gold{color:#c2543f}
+.sub{color:#a5795c}.hint{color:#a5795c}
+.bigbtn{background:linear-gradient(135deg,#e07a5f,#c2543f);color:#fff;box-shadow:0 12px 26px rgba(194,84,63,.4)}
+.overlay{background:linear-gradient(180deg,rgba(253,246,233,0) 34%,rgba(253,238,221,.95) 100%)}
+.overlay .en{color:#c2543f}.overlay h2{color:#8a4b2a}
+.overlay p{color:#8a6a52}
+#lockNote{background:rgba(255,255,255,.88);border:1px solid #e8c39a;color:#a85f3d}
+.envBody{background:linear-gradient(160deg,#f4c99b,#e8a86e);box-shadow:0 24px 50px rgba(168,95,61,.35),inset 0 0 0 2px rgba(255,255,255,.65)}
+.envBody::before,.envBody::after{background:linear-gradient(115deg,transparent 49.5%,rgba(255,255,255,.45) 50%,transparent 50.5%),linear-gradient(-115deg,transparent 49.5%,rgba(255,255,255,.45) 50%,transparent 50.5%)}
+.envFlap{background:linear-gradient(180deg,#f7d7ae,#eeb57f)}
+.envCard{background:linear-gradient(180deg,#fffdf6,#fdf0dc);border:2px solid #e8c39a;box-shadow:0 10px 26px rgba(168,95,61,.25)}
+.envDear{color:#a85f3d}.envSub{color:#c69a72}
+.wax{border:3px solid #fff;background:radial-gradient(circle at 35% 30%,#e88a72,#b03a2e 75%);box-shadow:0 10px 24px rgba(176,58,46,.45)}
+.modal .card{background:#fffaf0;color:#6d4a35;box-shadow:0 30px 70px rgba(140,80,40,.35)}
+.modal .card::before{border-color:#e8c39a}
+.modal .en{color:#c69a72}.modal h3{color:#8a4b2a}.modal p{color:#8a6a52}
+.closeBtn{background:#c2543f;color:#fff}.sign{color:#c69a72}
+.gift .box{box-shadow:0 12px 22px rgba(168,95,61,.3)}
+.gift .tag{color:#a5795c}
+.g1 .box,.g1 .lid{background:#e07a5f}.g2 .box,.g2 .lid{background:#f2cc8f}.g3 .box,.g3 .lid{background:#c2543f}
+.polaroid{box-shadow:0 14px 30px rgba(168,95,61,.3)}
+.polaroid .ph{background:linear-gradient(180deg,#fdf0dc,#fbe3cf)}
+.polaroid .cap{color:#a85f3d}
+.meter{background:rgba(255,255,255,.85);border:1.5px solid #e8c39a}
+.meter .bar{background:#f7e3cb}
+.meter .fill{background:linear-gradient(90deg,#f2cc8f,#c2543f)}
+.meter .num{color:#a85f3d}
+.pcWrap{position:relative;width:min(330px,88vw);margin:2px auto 0;padding:10px;border-radius:4px;
+ background-image:radial-gradient(circle at 7px 7px,transparent 4px,#fffdf4 4.6px);background-size:15px 15px;
+ filter:drop-shadow(0 18px 30px rgba(168,95,61,.28))}
+.postcard{position:relative;background:linear-gradient(165deg,#fffdf6,#fdf0dc);border:1.5px solid #ecd3ac;border-radius:3px;
+ height:192px;padding:16px 18px;text-align:left;overflow:hidden}
+.postcard::after{content:"";position:absolute;left:0;right:0;top:0;height:7px;
+ background:repeating-linear-gradient(45deg,#c2543f 0 12px,#fffdf4 12px 24px,#5b7f95 24px 36px,#fffdf4 36px 48px);opacity:.85}
+.pcTo{font-family:"Songti SC","STSong","SimSun",serif;font-size:21px;font-weight:900;color:#8a4b2a;margin-top:8px;white-space:nowrap}
+.pcLine{height:2px;background:repeating-linear-gradient(90deg,#e3c9a4 0 8px,transparent 8px 14px);margin:13px 0}
+.pcMsg{font-size:14px;line-height:1.75;color:#8a6a52}
+.pcFrom{position:absolute;right:18px;bottom:14px;font-size:13.5px;font-weight:800;color:#a85f3d;white-space:nowrap}
+.pcHeart{position:absolute;left:16px;bottom:10px;font-size:30px}
+.stampSlot{position:absolute;right:14px;top:16px;width:56px;height:68px;border:2px dashed #d9b98c;border-radius:3px;
+ display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:#c69a72;font-size:11px;font-weight:800;background:rgba(255,255,255,.5)}
+.stampSlot .em{font-size:24px;line-height:1}
+.stampSlot.filled{border:3px dotted #fff;background:linear-gradient(160deg,#ff9eb8,#e0527e);color:#fff;
+ box-shadow:0 8px 18px rgba(224,82,126,.4);animation:stampPop .55s cubic-bezier(.3,1.6,.4,1);transform:rotate(3deg)}
+@keyframes stampPop{0%{transform:scale(2.1) rotate(14deg);opacity:0}100%{transform:scale(1) rotate(3deg);opacity:1}}
+.postmark{position:absolute;right:52px;top:26px;width:92px;height:92px;border:2.5px solid rgba(91,127,149,.75);border-radius:50%;
+ color:rgba(91,127,149,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;
+ font-size:11px;font-weight:900;letter-spacing:.14em;opacity:0;transform:scale(2.4) rotate(-24deg);pointer-events:none;z-index:3}
+.postmark::before{content:"";position:absolute;inset:5px;border:1.5px solid rgba(91,127,149,.6);border-radius:50%}
+.postmark .dt{font-family:Georgia,serif;font-size:13px;letter-spacing:.05em}
+.postmark.on{animation:markDown .5s cubic-bezier(.3,1.4,.4,1) forwards}
+@keyframes markDown{0%{opacity:0;transform:scale(2.4) rotate(-24deg)}60%{opacity:1;transform:scale(.94) rotate(-13deg)}100%{opacity:.92;transform:scale(1) rotate(-12deg)}}
+.waves{position:absolute;right:138px;top:44px;width:64px;opacity:0;pointer-events:none}
+.waves i{display:block;height:9px;border-top:2.5px solid rgba(91,127,149,.55);border-radius:50%}
+.waves.on{opacity:1;transition:opacity .5s .15s}
+.sentTag{position:absolute;left:14px;top:52px;z-index:4;border:3px solid #3e7d5b;color:#3e7d5b;border-radius:8px;
+ padding:4px 12px;font-size:17px;font-weight:900;letter-spacing:.3em;opacity:0;transform:scale(2.2) rotate(10deg);pointer-events:none;background:rgba(255,255,255,.35)}
+.sentTag.on{animation:markDown .5s cubic-bezier(.3,1.4,.4,1) forwards}
+.mailbox{position:absolute;right:-6px;bottom:-16px;font-size:56px;line-height:1;z-index:5;filter:drop-shadow(0 12px 16px rgba(140,80,40,.35))}
+.mailbox.bounce{animation:boxBounce .7s cubic-bezier(.3,1.6,.4,1)}
+@keyframes boxBounce{0%{transform:scale(1)}40%{transform:scale(1.22) rotate(-5deg)}100%{transform:scale(1)}}
+.flyLetter{position:fixed;z-index:66;font-size:44px;pointer-events:none;line-height:1}
+.stepBtns{display:flex;gap:9px;justify-content:center;margin-top:16px;position:relative;z-index:13;flex-wrap:nowrap}
+.stepBtn{border:1.5px solid #e8c39a;background:rgba(255,255,255,.9);color:#a85f3d;border-radius:999px;
+ padding:10px 13px;font-size:13.5px;font-weight:900;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all .3s}
+.stepBtn.wait{opacity:.45}
+.stepBtn.todo{animation:todoPulse 1.5s ease-in-out infinite;border-color:#c2543f;color:#c2543f}
+@keyframes todoPulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(194,84,63,.35)}50%{transform:scale(1.06);box-shadow:0 0 0 8px rgba(194,84,63,0)}}
+.stepBtn.done{background:linear-gradient(135deg,#e07a5f,#c2543f);color:#fff;border-color:#c2543f}
+.scratch{position:relative;width:min(320px,86vw);height:66px;margin:10px auto 0;border-radius:14px;overflow:hidden;z-index:13;
+ background:linear-gradient(135deg,#fff3e2,#ffe4ec);border:1.5px dashed #e0a878;display:flex;align-items:center;justify-content:center}
+.scratch .reply{font-size:15.5px;font-weight:900;color:#b03a2e;padding:0 14px;line-height:1.5}
+#scratchCv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:pointer;transition:opacity .6s}
+</style></head><body>
+<canvas id="fx"></canvas>
+<div class="frame"></div>
+<div class="decoMark" style="right:-34px;top:64px;width:118px;height:118px;font-size:13px">情书<br>邮局</div>
+<div class="decoMark" style="left:-42px;bottom:96px;width:104px;height:104px;font-size:12px;animation-direction:reverse">寄往<br>心里</div>
+<button class="polaroid" id="pol1"><div class="ph">📮</div><div class="cap" id="cap1">寄出啦</div></button>
+<button class="polaroid" id="pol2"><div class="ph">💌</div><div class="cap" id="cap2">情书一封</div></button>
+<button class="polaroid" id="pol3"><div class="ph">🌹</div><div class="cap" id="cap3">玫瑰邮戳</div></button>
+<div class="wrap">
+ <div class="topbar">
+  <span class="chip" id="countChip">📮 情书邮局</span>
+  <span style="display:flex;gap:8px">
+   <button class="pillbtn" id="musicBtn">♪ 音乐</button>
+   <button class="pillbtn" id="posterBtn">🖼️ 存图</button>
+  </span>
+ </div>
+ <h1><span id="toName">你</span>，<span class="gold">有你的信</span></h1>
+ <p class="sub">盖邮戳、贴邮票，把情书寄到心里</p>
+ <div class="scene">
+  <div class="pcWrap" id="pcWrap"><div class="postcard" id="postcard">
+   <div class="pcTo" id="pcTo">收件人：你</div>
+   <div class="pcLine" style="width:58%"></div>
+   <div class="pcMsg">有些话当面说不出口，<br>就让邮局替我送到你手里。</div>
+   <div class="pcLine" style="width:44%"></div>
+   <div class="pcHeart">💌</div>
+   <div class="pcFrom" id="pcFrom">寄件人：一个想你的人</div>
+   <div class="waves" id="waves"><i></i><i></i><i></i></div>
+   <div class="postmark" id="postmark"><span>情书邮局</span><span class="dt" id="markDate"></span><span>寄往心里</span></div>
+   <div class="stampSlot" id="stampSlot"><span class="em">🕊️</span><span>贴邮票</span></div>
+   <div class="sentTag" id="sentTag">已寄出</div>
+  </div><div class="mailbox" id="mailbox">📮</div></div>
+  <div class="stepBtns">
+   <button class="stepBtn todo" id="step1">🖋️ 盖邮戳</button>
+   <button class="stepBtn wait" id="step2">💮 贴邮票</button>
+   <button class="stepBtn wait" id="step3">📮 投进邮筒</button>
+  </div>
+  <div class="meter"><span style="font-size:16px">💌</span><div class="bar"><div class="fill" id="meterFill"></div></div><span class="num" id="meterNum">寄信进度 0/3</span></div>
+  <div class="scratch" id="scratchBox"><div class="reply" id="scratchReply"></div><canvas id="scratchCv" width="640" height="132"></canvas></div>
+ </div>
+ <div class="gifts">
+  <button class="gift g1" data-gift="0"><span class="bow">💮</span><span class="lid"></span><span class="box"></span><span class="tag">拆我</span></button>
+  <button class="gift g2" data-gift="1"><span class="bow">🌆</span><span class="lid"></span><span class="box"></span><span class="tag">还有我</span></button>
+  <button class="gift g3" data-gift="2"><span class="bow">💝</span><span class="lid"></span><span class="box"></span><span class="tag">别落下</span></button>
+ </div>
+ <div class="actions"><button class="bigbtn" id="wishBtn">💌 寄出这封情书</button></div>
+ <p class="hint" id="hint">拆开火漆，看看这封信寄给谁</p>
+</div>
+<div class="overlay" id="startOverlay"><div class="card">
+  <div class="env" id="env"><div class="envCard"><div class="envDear" id="envDear">Dear 你</div><div class="envIcon">📮</div><div class="envSub">LOVE POST OFFICE</div></div><div class="envBody"></div><div class="envFlap"></div><button class="wax" id="waxBtn" aria-label="拆开火漆">💌</button></div>
+  <div class="en">LOVE POST OFFICE</div>
+  <h2 id="startTitle">情书邮局</h2>
+  <p id="startText">情书邮局来信啦，<br>有一封信是专门寄给你的。</p>
+  <button class="bigbtn" id="startBtn">💌 去邮局取信</button>
+  <div id="lockNote"></div>
+  <p style="font-size:12px;margin:14px 0 0;opacity:.75">点开会有音乐盒的声音</p>
+</div></div>
+<div class="modal" id="giftModal"><div class="card">
+  <div class="big" id="giftEmoji">💝</div><h3 id="giftTitle">一份小礼物</h3>
+  <p id="giftText"></p><button class="closeBtn" id="giftClose">收下啦</button>
+</div></div>
+<div class="modal" id="finalModal"><div class="card">
+  <div class="big">💌</div><div class="en">DELIVERED WITH LOVE</div>
+  <h3 id="finalTitle">送给你</h3><p id="finalText"></p>
+  <div class="sign" id="finalSign"></div>
+  <div style="display:flex;gap:10px;justify-content:center;margin-top:20px;position:relative;z-index:2">
+   <button class="closeBtn" id="againBtn">再看一次</button>
+   <button class="closeBtn" id="finalPosterBtn" style="background:#e07a5f">🖼️ 存成图片</button>
+  </div>
+</div></div>
+
+<script>
+
+const LOCK_LABELS={'02-14':'情人节','05-20':'520','07-07':'七夕','08-19':'七夕','08-29':'七夕','08-08':'七夕','01-01':'元旦','12-25':'圣诞节'};
+const BEAT=.42, ROOTS=[130.81,174.61,196,130.81];
+const SONGS={
+ xindong:[['E',1],['G',1],['A',2],['G',1],['E',1],['D',2],['C',1],['D',1],['E',3],['D',1],
+  ['E',1],['G',1],['A',2],['C6',1],['A',1],['G',2],['E',1],['D',1],['C',3]],
+ musicbox:[['G',1],['E',1],['D',1],['C',1],['D',1],['E',2],['G',1],['E',1],['D',1],['C',2],
+  ['E',1],['G',1],['A',1],['G',1],['E',1],['D',2],['C',3]],
+ meng:[['A',1],['G',1],['E',2],['D',1],['E',1],['G',2],['A',1],['C6',1],['A',2],['G',1],['E',3]]};
+const BGM_MAP={chuxue:'musicbox',christmas:'musicbox',merry:'xindong',birthday:'musicbox',guofeng:'meng',gongxi:'xindong',xinnianhao:'musicbox'};
+
+const BURST_COLS=['#e07a5f','#f2cc8f','#fff3e2','#c2543f','#ff9eb8'];
+const ENV_OPEN_TEXT='信封拆开啦。<br>进邮局看看，要寄出的信长什么样。';
+const HINT_TEXT='按顺序来：先点「盖邮戳」';
+const GIFTS_DONE_HINT='礼物都拆完啦，把情书寄出去吧';
+const POL_EMOJIS=['📮','💌','🌹'];
+const POL_TEXT='这张拍立得夹在信封里，\n是寄信那天的小小纪念。';
+const GIFTS=[
+ {e:'💮',t:'一枚心动邮票',x:'面值是「想你」，\n贴上它，信就不会迷路。'},
+ {e:'🌆',t:'一张明信片',x:'正面是晚霞，背面只有一句话：\n今天也想和你一起回家。'},
+ {e:'🎟️',t:'回信兑换券',x:''}];
+
+const q=new URLSearchParams(location.search);
+const name=(q.get('name')||'你').slice(0,12), from=(q.get('from')||'').slice(0,12);
+const msg=q.get('msg')||'', wish=q.get('wish')||'';
+const $=id=>document.getElementById(id);
+$('toName').textContent=name;
+$('envDear').textContent='Dear '+name;
+['c1','c2','c3'].forEach((k,i)=>{const v=q.get(k);if(v)$('cap'+(i+1)).textContent=v.slice(0,10)});
+try{[1,2,3].forEach(i=>{const v=localStorage.getItem('cardP'+i);
+ if(v){const ph=document.querySelector('#pol'+i+' .ph');ph.innerHTML='';const im=document.createElement('img');im.src=v;im.alt='';ph.appendChild(im);ph.style.padding='0'}})}catch(e){}
+const openAt=q.get('open');
+if(openAt){const t=new Date(openAt+'T00:00:00');
+ if(!isNaN(t)&&Date.now()<t.getTime()){
+  const label=LOCK_LABELS[openAt.slice(5)]||openAt;
+  const days=Math.ceil((t-Date.now())/864e5);
+  $('startText').innerHTML='寄信的人说，<b>'+label+'</b> 才能打开。<br>先把这封信收好，别偷看。';
+  $('startBtn').style.display='none';window.__locked=true;
+  const ln=$('lockNote');ln.style.display='inline-block';
+  ln.textContent='🔒 '+label+'打开 · 还有 '+days+' 天';
+ }}
+let actx=null,musicOn=false,musicTimer=null;
+const N={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99,A:880,B:987.77,C6:1046.5,D6:1174.66,E6:1318.51,G5:783.99};
+function tone(freq,when,dur,vol){const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=freq;
+ g.gain.setValueAtTime(0,when);g.gain.linearRampToValueAtTime(vol,when+.015);g.gain.exponentialRampToValueAtTime(.0001,when+dur);
+ o.connect(g).connect(actx.destination);o.start(when);o.stop(when+dur+.05);
+ const o2=actx.createOscillator(),g2=actx.createGain();o2.type='sine';o2.frequency.value=freq*3;
+ g2.gain.setValueAtTime(vol*.25,when);g2.gain.exponentialRampToValueAtTime(.0001,when+dur*.5);
+ o2.connect(g2).connect(actx.destination);o2.start(when);o2.stop(when+dur*.5+.05)}
+function chime(f){if(!actx)return;tone(f,actx.currentTime,.7,.12)}
+let curSong=Object.keys(SONGS)[0];
+if(q.get('bgm')&&SONGS[q.get('bgm')])curSong=q.get('bgm');
+else if(q.get('bgm')&&BGM_MAP[q.get('bgm')])curSong=BGM_MAP[q.get('bgm')];
+function playMelody(){if(!musicOn)return;const beat=BEAT;let t=actx.currentTime+.06;
+ const roots=ROOTS;let bar=0,acc=0;
+ SONGS[curSong].forEach(([n,d])=>{tone(N[n],t,Math.max(.6,d*beat*1.6),.15);
+  tone(N[n]*2,t,Math.max(.4,d*beat),.035);
+  if(acc%4===0){const r=roots[bar++%roots.length];tone(r,t,1.6,.09);tone(r*1.5,t+beat,1.2,.05);tone(r*2,t+beat*2,1,.045)}
+  acc+=d;t+=d*beat});
+ musicTimer=setTimeout(playMelody,(t-actx.currentTime)*1000+900)}
+function setMusic(on){musicOn=on;$('musicBtn').textContent=on?'♪ 开':'♪ 关';
+ if(on){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();actx.resume();clearTimeout(musicTimer);playMelody()}
+ else clearTimeout(musicTimer)}
+$('musicBtn').onclick=()=>setMusic(!musicOn);
+function burst(n,cols){cols=cols||BURST_COLS;
+ for(let i=0;i<(n||60);i++){const c=document.createElement('div');c.className='confetti';
+  c.style.left=Math.random()*100+'vw';c.style.top=(-4-Math.random()*18)+'vh';
+  c.style.width=(6+Math.random()*7)+'px';c.style.height=(8+Math.random()*9)+'px';
+  c.style.background=cols[i%cols.length];c.style.animationDuration=(2.2+Math.random()*2)+'s';
+  document.body.appendChild(c);setTimeout(()=>c.remove(),4600)}}
+function popWord(x,y,words,col){const w=document.createElement('div');w.className='floatWord';
+ w.textContent=words[Math.floor(Math.random()*words.length)];
+ w.style.left=(x-24)+'px';w.style.top=(y-14)+'px';w.style.fontSize=(17+Math.random()*9)+'px';w.style.color=col;
+ document.body.appendChild(w);setTimeout(()=>w.remove(),1650)}
+const fx=$('fx'),fctx=fx.getContext('2d');let parts=[];
+function sizeFx(){fx.width=innerWidth;fx.height=innerHeight}sizeFx();addEventListener('resize',sizeFx);
+function firework(x,y,cols){cols=cols||BURST_COLS;
+ for(let i=0;i<70;i++){const a=Math.random()*6.29,sp=1.5+Math.random()*4.5;
+  parts.push({x:x,y:y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-1.2,life:95+Math.random()*55,c:cols[i%cols.length]})}}
+(function fxLoop(){fctx.clearRect(0,0,fx.width,fx.height);
+ parts=parts.filter(p=>p.life>0);
+ parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.045;p.life--;
+  fctx.globalAlpha=Math.max(0,p.life/90);fctx.fillStyle=p.c;
+  fctx.beginPath();fctx.arc(p.x,p.y,3.1,0,6.29);fctx.fill()});
+ fctx.globalAlpha=1;requestAnimationFrame(fxLoop)})();
+function heartRain(){
+ for(let i=0;i<42;i++){
+  const h=document.createElement('div');h.className='heartRain';
+  h.textContent=['💗','💖','💕','💓'][i%4];
+  h.style.left=Math.random()*96+'vw';
+  h.style.fontSize=(20+Math.random()*26)+'px';
+  h.style.animationDuration=(2.4+Math.random()*2)+'s';
+  h.style.animationDelay=(Math.random()*.9)+'s';
+  document.body.appendChild(h);setTimeout(()=>h.remove(),5600);
+ }
+}
+function chimeLadder(){[880,1108,1318,1568,2093].forEach((f,i)=>setTimeout(()=>chime(f),i*140))}
+let started=false,envOpened=false;
+$('waxBtn').onclick=()=>{
+ if(window.__locked)return;
+ if(envOpened)return;envOpened=true;
+ $('env').classList.add('open');document.body.classList.add('env-open');
+ if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();
+ chime(740);setTimeout(()=>chime(988),160);burst(34);
+ $('startText').innerHTML=ENV_OPEN_TEXT;
+};
+$('startBtn').onclick=()=>{
+ $('startOverlay').classList.add('gone');
+ document.body.classList.add('started');started=true;
+ $('hint').textContent=HINT_TEXT;
+ if(q.get('bgm')!=='none')setMusic(true);
+ burst(70);firework(innerWidth*.5,innerHeight*.25);
+};
+let opened=0;
+document.querySelectorAll('.gift').forEach(g=>g.onclick=()=>{
+ if(!started)return;
+ const i=+g.dataset.gift;
+ if(!g.classList.contains('open')){g.classList.add('open');opened++;burst(36);chime(880+i*160)}
+ const d=GIFTS[i];
+ $('giftEmoji').textContent=d.e;$('giftTitle').textContent=d.t;$('giftText').textContent=d.x;
+ $('giftModal').classList.add('show');
+ if(opened>=3)$('hint').textContent=GIFTS_DONE_HINT;
+});
+$('giftClose').onclick=()=>$('giftModal').classList.remove('show');
+$('giftModal').addEventListener('click',e=>{if(e.target.id==='giftModal')e.target.classList.remove('show')});
+[['pol1',POL_EMOJIS[0]],['pol2',POL_EMOJIS[1]],['pol3',POL_EMOJIS[2]]].forEach(([id,em],i)=>{
+ $(id).onclick=()=>{if(!started)return;
+  $('giftEmoji').textContent=em;
+  $('giftTitle').textContent=$('cap'+(i+1)).textContent;
+  $('giftText').textContent=POL_TEXT;
+  $('giftModal').classList.add('show');chime(880+i*140)}});
+document.addEventListener('click',e=>{
+ if(!started)return;
+ if(e.target.closest('button')||e.target.closest('.modal')||e.target.closest('.overlay')||e.target.closest('input')||e.target.closest('canvas'))return;
+ firework(e.clientX,e.clientY);chime(1200+Math.random()*600);
+});
+$('posterBtn').onclick=()=>{drawPoster();burst(40)};
+
+GIFTS[2].x=msg||'凭这张券，\n可以兑换一封手写回信，或者一次见面。';
+$('startTitle').textContent='给 '+name+' 的一封信';
+if(from&&!window.__locked)$('startText').innerHTML='情书邮局来信啦。点一下火漆印，<br>拆开 <b>'+from.replace(/</g,'&lt;')+'</b> 寄给你的信。';
+$('pcTo').textContent='收件人：'+name;
+$('pcFrom').textContent='寄件人：'+(from||'一个想你的人');
+(function(){const d=new Date();
+ $('markDate').textContent=d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')})();
+const STEP_HINTS=['按顺序来：先点「盖邮戳」','邮戳盖好啦，接着点「贴邮票」','邮票贴好啦，最后点「投进邮筒」','寄出啦！点下面把祝福送到'];
+const STEP_WORDS=[['盖好啦','邮戳+1'],['贴上啦','邮票+1'],['投递成功','出发啦']];
+let step=0,autoBusy=false;
+function refreshSteps(){
+ [1,2,3].forEach(i=>{const b=$('step'+i);
+  b.className='stepBtn '+(i<=step?'done':i===step+1?'todo':'wait');
+  b.textContent=(i<=step?'✓ ':'')+['🖋️ 盖邮戳','💮 贴邮票','📮 投进邮筒'][i-1]});
+ $('meterFill').style.width=(step/3*100)+'%';
+ $('meterNum').textContent='寄信进度 '+step+'/3';
+ $('hint').textContent=STEP_HINTS[step];
+}
+function doStep(i,ev){
+ if(!started)return false;
+ if(autoBusy&&!ev)return false;
+ if(i!==step+1){
+  if(i>step+1&&!autoBusy){const b=$('step'+i);b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');
+   $('hint').textContent='别急，先'+['盖邮戳','贴邮票','投进邮筒'][step]+'哦';chime(520)}
+  return false;
+ }
+ step=i;
+ const r=$('postcard').getBoundingClientRect();
+ const cx=ev?ev.clientX:r.left+r.width/2, cy=ev?ev.clientY:r.top+r.height/2;
+ if(i===1){
+  $('postmark').classList.add('on');$('waves').classList.add('on');
+  chime(660);setTimeout(()=>chime(880),130);burst(16);
+ }
+ if(i===2){
+  const s=$('stampSlot');s.classList.add('filled');
+  s.innerHTML='<span class="em">💌</span><span>想你 · 520</span>';
+  chime(880);setTimeout(()=>chime(1174),130);burst(16);
+ }
+ if(i===3){
+  const mb=$('mailbox').getBoundingClientRect();
+  const fly=document.createElement('div');fly.className='flyLetter';fly.textContent='💌';
+  fly.style.left=(r.left+r.width/2-22)+'px';fly.style.top=(r.top+r.height/2-22)+'px';
+  document.body.appendChild(fly);
+  const dx=mb.left+mb.width/2-(r.left+r.width/2), dy=mb.top+mb.height/2-(r.top+r.height/2);
+  fly.animate([
+   {transform:'translate(0,0) rotate(0deg) scale(1)',opacity:1},
+   {transform:'translate('+(dx*.55)+'px,'+(dy-90)+'px) rotate(-14deg) scale(.85)',opacity:1,offset:.55},
+   {transform:'translate('+dx+'px,'+dy+'px) rotate(8deg) scale(.3)',opacity:.2}
+  ],{duration:950,easing:'cubic-bezier(.3,.7,.3,1)'}).onfinish=()=>{
+   fly.remove();
+   $('mailbox').classList.remove('bounce');void $('mailbox').offsetWidth;$('mailbox').classList.add('bounce');
+   $('sentTag').classList.add('on');
+   burst(70);chimeLadder();
+   firework(innerWidth*.5,innerHeight*.3);
+  };
+  chime(1046);
+ }
+ popWord(cx,cy,STEP_WORDS[i-1],'#c2543f');
+ refreshSteps();
+ return true;
+}
+[1,2,3].forEach(i=>$('step'+i).onclick=e=>{if(!autoBusy)doStep(i,e)});
+const REPLIES=['回信：收到啦，我也想你。','回信：下次见面，抱久一点。','回信：你的信，我看了三遍。','回信：邮票很好看，人也是。'];
+$('scratchReply').textContent=REPLIES[Math.floor(Math.random()*REPLIES.length)];
+(function(){
+ const cv=$('scratchCv'),g=cv.getContext('2d');
+ const grad=g.createLinearGradient(0,0,640,132);grad.addColorStop(0,'#e8b07e');grad.addColorStop(1,'#d98a5f');
+ g.fillStyle=grad;g.fillRect(0,0,640,132);
+ g.fillStyle='rgba(255,255,255,.85)';g.font='900 34px "PingFang SC",sans-serif';g.textAlign='center';
+ g.fillText('🎫 刮一刮，看看回信',320,80);
+ let down=false,done=false,moves=0;
+ function scratchAt(e){
+  if(done||!started)return;
+  const r=cv.getBoundingClientRect();
+  const x=(e.clientX-r.left)/r.width*640, y=(e.clientY-r.top)/r.height*132;
+  g.globalCompositeOperation='destination-out';
+  g.beginPath();g.arc(x,y,42,0,6.29);g.fill();
+  if(++moves%6===0)chime(1400+Math.random()*500);
+  if(moves>26&&!done){
+   done=true;cv.style.opacity='0';setTimeout(()=>cv.remove(),650);
+   burst(30);chime(1318);setTimeout(()=>chime(1568),140);
+   popWord(e.clientX,e.clientY,['刮出回信啦','是回信！'],'#b03a2e');
+  }
+ }
+ cv.addEventListener('pointerdown',e=>{down=true;scratchAt(e)});
+ cv.addEventListener('pointermove',e=>{if(down)scratchAt(e)});
+ addEventListener('pointerup',()=>down=false);
+})();
+function showFinal(){
+ burst(90);heartRain();chimeLadder();
+ firework(innerWidth*.3,innerHeight*.26);
+ setTimeout(()=>firework(innerWidth*.72,innerHeight*.2),260);
+ setTimeout(()=>{
+  $('finalTitle').textContent=name+'，信寄到啦';
+  $('finalText').textContent=wish||'这封信绕了很远的路，\n最后还是落进了你手里。\n往后的日子，\n我想一封一封写给你。';
+  $('finalSign').textContent=from?('—— '+from):'—— 情书邮局';
+  $('finalModal').classList.add('show');
+ },680);
+}
+$('wishBtn').onclick=()=>{
+ if(!started||autoBusy)return;
+ if(step>=3){showFinal();return}
+ autoBusy=true;
+ $('hint').textContent='邮局小哥帮你补齐步骤…';
+ const next=()=>{
+  if(step>=3){autoBusy=false;setTimeout(showFinal,1050);return}
+  const i=step+1;
+  const b=$('step'+i).getBoundingClientRect();
+  doStep(i,{clientX:b.left+b.width/2,clientY:b.top});
+  setTimeout(next,780);
+ };
+ next();
+};
+$('againBtn').onclick=()=>$('finalModal').classList.remove('show');
+$('finalPosterBtn').onclick=()=>{drawPoster();burst(40)};
+function drawPoster(){
+ const c=document.createElement('canvas');c.width=1080;c.height=1440;const g=c.getContext('2d');
+ const grad=g.createLinearGradient(0,0,0,1440);grad.addColorStop(0,'#fdf6e9');grad.addColorStop(.7,'#fdeedd');grad.addColorStop(1,'#f6d3b8');
+ g.fillStyle=grad;g.fillRect(0,0,1080,1440);
+ g.fillStyle='#fffdf4';
+ for(let x=14;x<1080;x+=30){[14,1426].forEach(y=>{g.beginPath();g.arc(x,y,9,0,6.29);g.fill()})}
+ for(let y=14;y<1440;y+=30){[14,1066].forEach(x=>{g.beginPath();g.arc(x,y,9,0,6.29);g.fill()})}
+ g.fillStyle='rgba(201,120,80,.4)';
+ for(let i=0;i<160;i++){g.beginPath();g.arc(Math.random()*1080,Math.random()*1100,2+Math.random()*3.2,0,6.29);g.fill()}
+ g.textAlign='center';g.font='300px serif';g.fillText('📮',540,600);
+ g.font='84px serif';g.fillText('💌 🌹 💌',540,250);
+ g.strokeStyle='rgba(91,127,149,.8)';g.lineWidth=5;
+ g.beginPath();g.arc(820,430,105,0,6.29);g.stroke();
+ g.beginPath();g.arc(820,430,86,0,6.29);g.stroke();
+ g.fillStyle='rgba(91,127,149,.95)';g.font='900 40px "PingFang SC",sans-serif';
+ g.fillText('情书邮局',820,425);g.font='700 34px Georgia,serif';g.fillText('寄往心里',820,478);
+ g.fillStyle='#c2543f';g.font='700 58px Georgia,serif';g.fillText('Love Post Office',540,880);
+ g.fillStyle='#8a4b2a';g.font='900 84px "PingFang SC",sans-serif';
+ g.fillText(name+'，有你的信',540,1020);
+ if(from){g.font='42px "PingFang SC",sans-serif';g.fillStyle='#a5795c';g.fillText('—— '+from,540,1130)}
+ const a=document.createElement('a');a.download='情书邮局贺卡-'+name+'.png';
+ a.href=c.toDataURL('image/png');a.click();
+}
+
+</script></body></html>

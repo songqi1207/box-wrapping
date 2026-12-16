@@ -183,7 +183,7 @@ body.started .fu{animation:fuPulse 2.4s ease-in-out infinite}
 
 <script>
 
-const LOCK_LABELS={'02-16':'除夕','02-17':'大年初一','01-01':'元旦'};
+const LOCK_LABELS={'02-05':'除夕','02-06':'大年初一','01-25':'除夕','01-26':'大年初一','02-16':'除夕','02-17':'大年初一','01-01':'元旦'};
 const BURST_COLS=['#ffd166','#e05252','#fff3d6','#f2a93b','#ff8a5c'];
 const BEAT=.30, ROOTS=[130.81,174.61,196,130.81];
 const SONGS={
@@ -313,9 +313,11 @@ $('posterBtn').onclick=()=>{drawPoster();burst(40)};
 GIFTS[2].x=msg||'凭这张券，\n可以兑换一顿年夜饭，或者一个大红包。';
 $('startTitle').textContent='给 '+name+' 的拜年红包';
 if(from)$('startText').innerHTML='新年快乐。点一下福字封口，<br>拆开 <b>'+from.replace(/</g,'&lt;')+'</b> 给你的红包。';
-(function(){const now=new Date();let cny=new Date(now.getFullYear(),1,17);
- if(now>new Date(now.getFullYear(),1,18))cny=new Date(now.getFullYear()+1,1,17);
- const d=Math.ceil((cny-now)/864e5);
+(function(){const now=new Date();
+ const CNY=['2026-02-17','2027-02-06','2028-01-26'];
+ let cny=null;for(const s of CNY){const t=new Date(s+'T00:00:00');if(now<new Date(t.getTime()+864e5)){cny=t;break}}
+ if(!cny){$('countChip').textContent='🧧 春节快乐';return}
+ const d=Math.max(0,Math.ceil((cny-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5));
  $('countChip').textContent=d===0?'🧧 今天就是大年初一':d===1?'🧧 明天就是大年初一':'🧧 距春节 · '+d+' 天';})();
 const fuWords=['福到了','平安','喜乐','暴富','大吉大利','心想事成','年年有余','顺顺利利'];
 $('fuBtn').onclick=e=>{if(!started)return;popWord(e.clientX,e.clientY,fuWords,'#ffd166');
