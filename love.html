@@ -1045,4 +1045,15 @@ refreshRow();
    const im=document.createElement('img');im.src=u;im.alt='';ph.appendChild(im);ph.style.padding='0'}});
 })();
 </script>
+<script>
+// voice message from link
+(()=>{const v=new URLSearchParams(location.search).get('voice');if(!v)return;
+ const b=document.createElement('button');b.textContent='🎙️ 听听 TA 说的话';
+ b.style.cssText='position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:30;background:#e05252;color:#fff;border:0;font-size:14px;font-weight:800;padding:12px 22px;border-radius:99px;box-shadow:0 10px 26px rgba(224,82,82,.45);cursor:pointer';
+ let a=null;
+ b.onclick=()=>{if(a&&!a.paused){a.pause();b.textContent='🎙️ 听听 TA 说的话';return}
+  a=new Audio(v);a.play();b.textContent='⏸️ 播放中…点我暂停';
+  a.onended=()=>b.textContent='🎙️ 再听一遍'};
+ document.body.appendChild(b)})();
+</script>
 </body></html>

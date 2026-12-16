@@ -141,6 +141,11 @@ body[data-step="2"] .steps,body[data-step="3"] .steps{margin:8px 0 12px}
 <input type="file" id="photoUp" accept="image/*" hidden>
 <button class="opt" id="photoDel" style="display:none">取下照片</button></div>
 <p class="note" id="photoNote" style="text-align:left;margin-top:6px;display:none">照片已挂上预览。发给 TA 的链接里带不了照片文件，照片版私信定制。</p></div>
+<div id="voiceRow"><label>语音留言 <small>· 可选，录一段话藏卡里，TA 玩到最后能听</small></label>
+<div class="opts"><button class="opt" id="recBtn">🎙️ 开始录音</button>
+<button class="opt" id="recPlay" style="display:none">▶️ 试听</button>
+<button class="opt" id="recDel" style="display:none">删除</button></div>
+<p class="note" id="recNote" style="text-align:left;margin-top:8px"></p></div>
 <div id="bgmRow"><label>背景音乐 <small>· 点一下试听，再点同一个停</small></label>
 <div class="opts" id="bgms"></div></div>
 <p class="note" id="bgmNote" style="text-align:left;margin-top:6px;display:none"></p>
@@ -355,6 +360,7 @@ function buildParams(forPreview){
    q.set('open',dt.getFullYear()+'-'+timing)}}
  if(forPreview)q.set('photo','1');
  if(window._imgUrl)q.set('img',window._imgUrl);
+ if(window._voiceUrl)q.set('voice',window._voiceUrl);
  [1,2,3].forEach(i=>{if(window['_p'+i+'Url'])q.set('p'+i,window['_p'+i+'Url'])});
  return q;
 }
@@ -459,4 +465,26 @@ $('openPv').onclick=e=>{if(isMobile()&&step>1){setStep(step-1);return}_open(e)};
 gallery.addEventListener('click',()=>{if(isMobile())setTimeout(()=>setStep(2),60)});
 addEventListener('resize',()=>{if(!isMobile()){$('gen').textContent='💌 生成链接发给 TA';$('openPv').textContent='全屏预览'}});
 if(isMobile())setStep(1);
+
+// voice message record + upload
+(()=>{let mr,chunks=[],blob=null;
+ const btn=$('recBtn'),note=$('recNote');
+ btn.onclick=async()=>{
+  if(mr&&mr.state==='recording'){mr.stop();return}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});
+   mr=new MediaRecorder(st);chunks=[];
+   mr.ondataavailable=e=>chunks.push(e.data);
+   mr.onstop=()=>{st.getTracks().forEach(t=>t.stop());
+    blob=new Blob(chunks,{type:mr.mimeType||'audio/webm'});
+    btn.textContent='🎙️ 重新录';note.textContent='上传中…';
+    fetch('https://card-photo.douyinmain-coze-web-tests.workers.dev/upload?t=audio',{method:'POST',body:blob}).then(r=>r.json()).then(j=>{
+     window._voiceUrl=j.url;note.textContent='✅ 录好了，链接里带着，TA 能听到';
+     $('recPlay').style.display='';$('recDel').style.display=''}).catch(()=>note.textContent='上传失败，再试一次')};
+   mr.start();btn.textContent='⏹️ 停止录音';note.textContent='录音中…说完点停止（最长 60 秒）';
+   setTimeout(()=>{if(mr.state==='recording')mr.stop()},60000);
+  }catch(e){note.textContent='没拿到麦克风权限，检查浏览器设置'}};
+ $('recPlay').onclick=()=>{if(blob)new Audio(URL.createObjectURL(blob)).play()};
+ $('recDel').onclick=()=>{window._voiceUrl=null;blob=null;btn.textContent='🎙️ 开始录音';
+  note.textContent='';$('recPlay').style.display='none';$('recDel').style.display='none'};
+})();
 </script></body></html>
