@@ -118,12 +118,16 @@ body[data-step="2"] .steps,body[data-step="3"] .steps{margin:8px 0 12px}
 <div id="wishRow"><label>结尾的话 <small>· 许愿/翻到最后出现</small></label>
 <textarea id="wish" maxlength="80" placeholder="最后一句，收个尾"></textarea>
 <div class="chips" id="wishChips"></div></div>
-<div id="capRow"><label>拍立得小字 <small>· 三张照片下面的字</small></label>
-<div class="grid3">
-<input id="c1" maxlength="10" placeholder="第一张">
-<input id="c2" maxlength="10" placeholder="第二张">
-<input id="c3" maxlength="10" placeholder="第三张">
-</div></div>
+<div id="capRow"><label>拍立得 <small>· 传照片 + 写下面的字</small></label><div style="display:flex;gap:9px;margin-bottom:9px">
+<input id="c1" maxlength="10" placeholder="第1张下面的字" style="flex:1">
+<label class="opt" for="polUp1" style="display:inline-flex;align-items:center;white-space:nowrap">📷 传第1张</label>
+<input type="file" id="polUp1" accept="image/*" hidden></div><div style="display:flex;gap:9px;margin-bottom:9px">
+<input id="c2" maxlength="10" placeholder="第2张下面的字" style="flex:1">
+<label class="opt" for="polUp2" style="display:inline-flex;align-items:center;white-space:nowrap">📷 传第2张</label>
+<input type="file" id="polUp2" accept="image/*" hidden></div><div style="display:flex;gap:9px;margin-bottom:9px">
+<input id="c3" maxlength="10" placeholder="第3张下面的字" style="flex:1">
+<label class="opt" for="polUp3" style="display:inline-flex;align-items:center;white-space:nowrap">📷 传第3张</label>
+<input type="file" id="polUp3" accept="image/*" hidden></div></div>
 <div id="themeRow" style="display:none"><label>翻书款节日主题</label>
 <div class="opts" id="themes">
 <button class="opt on" data-theme="birthday">🎂 生日</button>
@@ -372,6 +376,13 @@ $('photoUp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)retur
 $('photoDel').onclick=()=>{localStorage.removeItem('cardPhoto');
  $('photoDel').style.display='none';$('photoNote').style.display='none';updatePreview(true)};
 if(localStorage.getItem('cardPhoto')){$('photoDel').style.display='';$('photoNote').style.display=''}
+[1,2,3].forEach(i=>{$('polUp'+i).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+  const sc=Math.min(1,520/Math.max(img.width,img.height));
+  c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  try{localStorage.setItem('cardP'+i,c.toDataURL('image/jpeg',.82))}catch(_){}
+  toast('第'+i+'张拍立得已传上');updatePreview(true)};
+ img.src=URL.createObjectURL(f)})});
 // mobile wizard: 1 pick (product thumbnails) -> 2 preview -> 3 write
 let step=1;const isMobile=()=>innerWidth<=820;
 function setStep(n){step=n;document.body.dataset.step=n;
