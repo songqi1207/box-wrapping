@@ -132,13 +132,14 @@ body[data-step="2"] .steps,body[data-step="3"] .steps{margin:8px 0 12px}
 <button class="opt" data-theme="newyear">🧧 新年</button>
 <button class="opt" data-theme="thanks">🌷 感谢</button>
 </div></div>
-<label>你们的照片 <small>· 可选，挂到贺卡上</small></label>
+<div id="photoRow"><label>你们的照片 <small>· 可选，挂到贺卡上</small></label>
 <div class="opts"><label class="opt" for="photoUp" style="display:inline-block">📷 上传照片</label>
 <input type="file" id="photoUp" accept="image/*" hidden>
 <button class="opt" id="photoDel" style="display:none">取下照片</button></div>
-<p class="note" id="photoNote" style="text-align:left;margin-top:6px;display:none">照片已挂上预览。发给 TA 的链接里带不了照片文件，照片版私信定制。</p>
-<label>背景音乐 <small>· 点一下试听，再点停</small></label>
-<div class="opts" id="bgms"></div>
+<p class="note" id="photoNote" style="text-align:left;margin-top:6px;display:none">照片已挂上预览。发给 TA 的链接里带不了照片文件，照片版私信定制。</p></div>
+<div id="bgmRow"><label>背景音乐 <small>· 点一下试听，再点同一个停</small></label>
+<div class="opts" id="bgms"></div></div>
+<p class="note" id="bgmNote" style="text-align:left;margin-top:6px;display:none"></p>
 <div id="cakeRow" style="display:none">
 <label>🎂 先把蛋糕装饰好 <small>· 你装饰完再发，TA 打开就是成品</small></label>
 <div class="opts" id="cakeLayers">
@@ -238,7 +239,7 @@ function renderGallery(){gallery.innerHTML='';
  const b=document.createElement('button');b.className='tile'+(f===form?' on':'');
  b.innerHTML=(f.tag?'<span class="tag'+(f.tag==='新'?' new':'')+'">'+f.tag+'</span>':'')+
  '<div class="thumb"><iframe loading="lazy" src="'+f.id+'.html?name=%E5%B0%8F%E6%BB%A1"></iframe></div><div class="nm">'+f.e+' '+f.nm+'</div><div class="ds">'+f.ds+'</div>';
- b.onclick=()=>{form=f;timing='now';bgm=BGMS[f.cat][0][0];
+ b.onclick=()=>{form=f;timing='now';bgm=BGMS[f.cat][0][0];try{stopBgm()}catch(_){}
   renderGallery();renderFormBits();updatePreview(true)};
  gallery.appendChild(b)});
  document.querySelectorAll('.thumb').forEach(t=>{const fr=t.querySelector('iframe');
@@ -256,18 +257,26 @@ function chips(el,arr,target){el.innerHTML='';arr.forEach(t=>{const c=document.c
  c.className='chip';c.textContent='💡 '+t;c.onclick=()=>{$(target).value=t;updatePreview()};el.appendChild(c)})}
 const NEEDS={wish:['christmas','newyear','love','year2027','particle','book','heart'],
 cap:['christmas','newyear','love','year2027','particle','book','collage'],
-time:['christmas','newyear','love','year2027','particle','book']};
+time:['christmas','newyear','love','year2027','particle','book'],
+photo:['christmas','newyear','year2027','love'],
+bgm:['christmas','heart','newyear','year2027','love']};
 function applyNeeds(){$('wishRow').style.display=NEEDS.wish.includes(form.id)?'':'none';
  $('capRow').style.display=NEEDS.cap.includes(form.id)?'':'none';
- $('timeRow').style.display=NEEDS.time.includes(form.id)?'':'none'}
+ $('timeRow').style.display=NEEDS.time.includes(form.id)?'':'none';
+ $('photoRow').style.display=NEEDS.photo.includes(form.id)?'':'none';
+ const bgmOk=NEEDS.bgm.includes(form.id);
+ $('bgmRow').style.display=bgmOk?'':'none';
+ const bn=$('bgmNote');bn.style.display=bgmOk?'none':'';
+ bn.textContent=['archive','collage'].includes(form.id)?'这款没有背景音乐，靠玩法本身。':'这款自带音乐，打开贺卡后在卡里播放。'}
+let bgmPlaying=false;
 function renderFormBits(){applyNeeds();
  $('pvName').textContent=form.nm;$('barForm').textContent=form.e+' '+form.nm;
  $('themeRow').style.display=form.id==='pink'?'block':'none';
  $('cakeRow').style.display=form.id==='heart'?'block':'none';
  const bg=$('bgms');bg.innerHTML='';
  BGMS[form.cat].forEach(([v,label])=>{const b=document.createElement('button');
-  b.className='opt'+(v===bgm?' on':'');b.textContent=label;
-  b.onclick=()=>{const same=bgm===v&&bgmPlaying;bgm=v;renderFormBits();updatePreview(true);same?stopBgm():playBgm(v)};bg.appendChild(b)});
+  b.className='opt'+(v===bgm?' on':'');b.textContent=(bgmPlaying&&v===bgm?'▶ 播放中 · ':'')+label;
+  b.onclick=()=>{const same=bgm===v&&bgmPlaying;bgm=v;renderFormBits();updatePreview(true);same?stopBgm():playBgm(v);renderFormBits()};bg.appendChild(b)});
  chips($('msgChips'),form.msg,'msg');chips($('wishChips'),form.wish,'wish');
  const tm=$('timings');tm.innerHTML='';
  form.timing.forEach(([v,label])=>{const b=document.createElement('button');
@@ -339,7 +348,7 @@ addEventListener('resize',fitPreview);
 $('ctext').addEventListener('input',()=>updatePreview());
 renderFormBits();updatePreview(true);fitPreview();setTimeout(fitPreview,300);
 // bgm preview: only plays after user picks
-let actx=null,bgmTimer=null,bgmPlaying=false;
+let actx=null,bgmTimer=null;
 const TUNES={chuxue:[659,587,523,587,659,784,659],christmas:[523,659,784,659,587,523],merry:[659,659,659,659,659,659],
 meng:[523,587,659,587,523,440],birthday:[392,392,440,392,523,494],guofeng:[523,587,659,784,880,784],
 gongxi:[523,523,659,784,659,523],xinnianhao:[659,784,880,784,659,587],xindong:[659,784,659,587,523,587],musicbox:[784,659,587,523,587,659]};
