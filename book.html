@@ -303,6 +303,6 @@ document.getElementById('genBtn').onclick=async()=>{
  try{await navigator.clipboard.writeText(url);toast('💌 链接已复制，发给 TA 吧')}
  catch(e){prompt('复制这个链接发给 TA：',url)}
  closeModal('sendModal');};
-</script><script>try{[1,2,3].forEach(i=>{const v=localStorage.getItem('cardP'+i);
+</script><script>try{[1,2,3].forEach(i=>{const v=(new URLSearchParams(location.search).get('photo')?localStorage.getItem('cardP'+i):null);
  if(v){const el=document.querySelector('#pol'+i+' .ph');
   if(el){el.innerHTML='<img src="'+v+'" style="width:100%;height:64px;object-fit:cover;display:block;border-radius:3px">';el.style.padding='0'}}})}catch(_){}</script></body></html>

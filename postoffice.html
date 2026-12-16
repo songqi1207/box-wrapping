@@ -266,7 +266,7 @@ const $=id=>document.getElementById(id);
 $('toName').textContent=name;
 $('envDear').textContent='Dear '+name;
 ['c1','c2','c3'].forEach((k,i)=>{const v=q.get(k);if(v)$('cap'+(i+1)).textContent=v.slice(0,10)});
-try{[1,2,3].forEach(i=>{const v=localStorage.getItem('cardP'+i);
+try{[1,2,3].forEach(i=>{const v=(new URLSearchParams(location.search).get('photo')?localStorage.getItem('cardP'+i):null);
  if(v){const ph=document.querySelector('#pol'+i+' .ph');ph.innerHTML='';const im=document.createElement('img');im.src=v;im.alt='';ph.appendChild(im);ph.style.padding='0'}})}catch(e){}
 const openAt=q.get('open');
 if(openAt){const t=new Date(openAt+'T00:00:00');
@@ -514,4 +514,18 @@ function drawPoster(){
  a.href=c.toDataURL('image/png');a.click();
 }
 
-</script></body></html>
+</script><script>
+// polaroids: draggable, tap still opens
+document.querySelectorAll('.polaroid').forEach(el=>{
+ let sx,sy,ox,oy,moved;
+ el.style.touchAction='none';el.style.cursor='grab';
+ el.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;const r=el.getBoundingClientRect();ox=r.left;oy=r.top;moved=false;el.setPointerCapture(e.pointerId);el.style.animation='none'});
+ el.addEventListener('pointermove',e=>{if(sx===undefined)return;const dx=e.clientX-sx,dy=e.clientY-sy;
+  if(Math.abs(dx)+Math.abs(dy)>6)moved=true;
+  if(moved){el.style.left=Math.max(0,Math.min(innerWidth-el.offsetWidth,ox+dx))+'px';
+   el.style.top=Math.max(0,Math.min(innerHeight-el.offsetHeight,oy+dy))+'px';el.style.right='auto'}});
+ el.addEventListener('pointerup',()=>{sx=undefined;if(moved){el.dataset.dragged='1';setTimeout(()=>delete el.dataset.dragged,50)}});
+ el.addEventListener('click',e=>{if(el.dataset.dragged){e.stopImmediatePropagation();e.preventDefault()}},true);
+});
+</script>
+</body></html>

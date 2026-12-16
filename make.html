@@ -358,6 +358,7 @@ function buildParams(forPreview){
    let dt=new Date(y,m-1,d);
    if(dt<today)dt=new Date(y+1,m-1,d);
    q.set('open',dt.getFullYear()+'-'+timing)}}
+ if(forPreview)q.set('photo','1');
  return q;
 }
 function cardUrl(forPreview){
