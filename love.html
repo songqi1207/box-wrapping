@@ -16,7 +16,7 @@ background:linear-gradient(180deg,#0d2f33 0%,#123f3a 46%,#1a4d3e 72%,#e9f2e4 72.
 .wrap{position:relative;z-index:10;max-width:430px;margin:auto;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:18px 16px 20px}
 .topbar{width:100%;display:flex;justify-content:space-between;align-items:center;gap:10px}
 .chip{background:rgba(255,248,236,.14);border:1px solid rgba(255,248,236,.35);backdrop-filter:blur(6px);color:#fff3d6;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:700}
-.pillbtn{background:#fff8ec;color:#17573c;border:0;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);font-family:inherit}
+.pillbtn{background:#fff8ec;color:#17573c;border:0;border-radius:999px;padding:10px 16px;font-size:14px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.25);font-family:inherit;white-space:nowrap;font-size:12.5px}
 .pillbtn:active{transform:scale(.96)}
 h1{margin:14px 0 2px;font-size:34px;letter-spacing:.06em;text-align:center;text-shadow:0 3px 18px rgba(0,0,0,.35)}
 h1 .gold{color:#ffd166}
@@ -139,7 +139,7 @@ body.started .polaroid{opacity:1;pointer-events:auto;animation:swing 4.5s ease-i
 body{background:#f7efdd;background-image:radial-gradient(rgba(201,162,90,.16) 1.3px,transparent 1.4px),radial-gradient(ellipse at 50% 30%,#fffaf0 0%,#f7efdd 58%,#efe0c4 100%);background-size:24px 24px,100% 100%;color:#5b3a22}
 .moon,.stars{display:none}
 .hills{opacity:.5}
-.chip{background:rgba(255,255,255,.75);border-color:#e3c491;color:#17573c}
+.chip{background:rgba(255,255,255,.75);border-color:#e3c491;color:#17573c;white-space:nowrap;font-size:12px;padding:7px 11px}
 .pillbtn{border:1.5px solid #e3c491;box-shadow:0 8px 20px rgba(150,113,76,.22)}
 h1{color:#17573c;text-shadow:none;font-family:"Songti SC","STSong","SimSun",serif;letter-spacing:.1em}
 h1 .gold{color:#c63d3d}
@@ -180,7 +180,7 @@ body.light-steady .bulbDot{animation:none;opacity:1}
   <span class="chip" id="countChip">💗 心动信</span>
   <span style="display:flex;gap:8px">
    <button class="pillbtn" id="musicBtn">♪ 音乐</button>
-   <button class="pillbtn" id="dressBtn">💗 装扮爱心树</button>
+   <button class="pillbtn" id="dressBtn">💗 装扮</button>
   </span>
  </div>
  <h1><span id="toName">你</span>，<span class="gold">我有话对你说</span></h1>
@@ -249,7 +249,7 @@ body.light-steady .bulbDot{animation:none;opacity:1}
   </div>
 </div></div>
 <div class="panel" id="panel">
- <h3>💗 装扮这棵爱心树</h3>
+ <h3>💗 装扮</h3>
  <p class="psub">换颜色、换挂饰、写一句话，还能把照片挂上树。</p>
  <div class="optLabel">树色</div>
  <div class="opts" data-group="tree"><button class="opt" data-v="green">🌲 深绿</button><button class="opt" data-v="cream">🤍 奶油白</button><button class="opt on" data-v="pink">🌸 雾粉</button></div>
@@ -380,7 +380,7 @@ if(q.get('bgm')&&bgmMap[q.get('bgm')])curSong=bgmMap[q.get('bgm')];
 function playMelody(){if(!musicOn)return;const beat=.34;let t=actx.currentTime+.06;
  songs[curSong].forEach(([n,d])=>{tone(N[n],t,Math.max(.5,d*beat*1.4),.16);t+=d*beat});
  musicTimer=setTimeout(playMelody,(t-actx.currentTime)*1000+900)}
-function setMusic(on){musicOn=on;document.getElementById('musicBtn').textContent=on?'♪ 音乐开':'♪ 音乐关';
+function setMusic(on){musicOn=on;document.getElementById('musicBtn').textContent=on?'♪ 开':'♪ 关';
  if(on){if(!actx)actx=new(window.AudioContext||window.webkitAudioContext)();actx.resume();clearTimeout(musicTimer);playMelody()}
  else clearTimeout(musicTimer)}
 document.getElementById('musicBtn').onclick=()=>setMusic(!musicOn);
