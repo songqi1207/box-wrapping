@@ -305,4 +305,11 @@ document.getElementById('genBtn').onclick=async()=>{
  closeModal('sendModal');};
 </script><script>try{[1,2,3].forEach(i=>{const v=(new URLSearchParams(location.search).get('photo')?localStorage.getItem('cardP'+i):null);
  if(v){const el=document.querySelector('#pol'+i+' .ph');
-  if(el){el.innerHTML='<img src="'+v+'" style="width:100%;height:64px;object-fit:cover;display:block;border-radius:3px">';el.style.padding='0'}}})}catch(_){}</script></body></html>
+  if(el){el.innerHTML='<img src="'+v+'" style="width:100%;height:64px;object-fit:cover;display:block;border-radius:3px">';el.style.padding='0'}}})}catch(_){}</script><script>
+// signature: always visible when from is set
+(()=>{const f=new URLSearchParams(location.search).get('from');if(!f)return;
+ const el=document.createElement('div');el.textContent='💌 '+f.slice(0,12)+' 寄';
+ el.style.cssText='position:fixed;top:12px;right:12px;z-index:30;background:rgba(255,255,255,.82);color:#7a4a2b;font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none;backdrop-filter:blur(4px)';
+ document.body.appendChild(el)})();
+</script>
+</body></html>

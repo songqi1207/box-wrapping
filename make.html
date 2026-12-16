@@ -157,9 +157,6 @@ body[data-step="2"] .steps,body[data-step="3"] .steps{margin:8px 0 12px}
 <button class="opt" data-v="5">5 根</button><button class="opt" data-v="0">不要</button></div>
 <label>写在蛋糕上的字</label><input id="ctext" maxlength="12" placeholder="比如：生日快乐">
 </div>
-<div id="timeRow"><label>什么时候能打开</label>
-<div class="opts" id="timings"></div>
-<p class="note" style="text-align:left;margin-top:10px">选了节日当天，TA 提前点开只会看到倒计时，到日子才解锁。</p></div>
 </div>
 <p class="note">想换你们的合照、加专属音乐、改成你们的故事？私信「贺卡」定制，照片只在你手机里处理。</p>
 </div>
@@ -310,7 +307,6 @@ photo:['christmas','newyear','year2027','love','spring','valentine','mother','gr
 bgm:['christmas','heart','newyear','year2027','love','spring','valentine','mother','graduation','wedding','santa','ginger','wishpool','balloon','blindbox','firework','reunion','postoffice','starlove','gacha']};
 function applyNeeds(){$('wishRow').style.display=NEEDS.wish.includes(form.id)?'':'none';
  $('capRow').style.display=NEEDS.cap.includes(form.id)?'':'none';
- $('timeRow').style.display=NEEDS.time.includes(form.id)?'':'none';
  $('photoRow').style.display=NEEDS.photo.includes(form.id)?'':'none';
  const bgmOk=NEEDS.bgm.includes(form.id);
  $('bgmRow').style.display=bgmOk?'':'none';

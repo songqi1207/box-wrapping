@@ -441,4 +441,11 @@ document.querySelectorAll('.polaroid').forEach(el=>{
  el.addEventListener('click',e=>{if(el.dataset.dragged){e.stopImmediatePropagation();e.preventDefault()}},true);
 });
 </script>
+<script>
+// signature: always visible when from is set
+(()=>{const f=new URLSearchParams(location.search).get('from');if(!f)return;
+ const el=document.createElement('div');el.textContent='💌 '+f.slice(0,12)+' 寄';
+ el.style.cssText='position:fixed;top:12px;right:12px;z-index:30;background:rgba(255,255,255,.82);color:#7a4a2b;font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none;backdrop-filter:blur(4px)';
+ document.body.appendChild(el)})();
+</script>
 </body></html>
