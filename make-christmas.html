@@ -1,0 +1,466 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>圣诞电子贺卡 · 定制你的圣诞卡</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+body{min-height:100svh;background:#f3e7cf;background-image:radial-gradient(rgba(176,138,79,.14) 1px,transparent 1.4px);background-size:22px 22px;
+font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;color:#4a2f18}
+.wrap{max-width:1080px;margin:auto;padding:22px 16px 120px}
+.top{text-align:center}
+.top .en{letter-spacing:.35em;font-size:11px;color:#b08a4f}
+.top h1{font-family:Georgia,"Songti SC",serif;font-size:clamp(28px,6vw,40px);margin:5px 0 4px}
+.top h1 b{color:#a63d2a}
+.top p{color:#8a6a3b;font-size:14.5px}
+.steps{display:flex;justify-content:center;gap:8px;margin:16px 0 20px;flex-wrap:wrap}
+.steps span{background:rgba(255,253,246,.85);border:1.5px solid #e3cf9f;border-radius:99px;padding:6px 15px;font-size:13.5px;color:#8a6a3b}
+.steps b{color:#a63d2a}
+.layout{display:grid;grid-template-columns:1fr 340px;gap:22px;align-items:start}
+.panel{background:linear-gradient(160deg,#fffdf6,#fbf2dd);border:1.5px solid #e3cf9f;border-radius:22px;
+padding:22px 20px;margin-bottom:18px;box-shadow:0 14px 32px rgba(90,55,20,.1)}
+.panel h2{font-family:Georgia,"Songti SC",serif;font-size:21px;display:flex;align-items:center;gap:10px}
+.panel h2 i{font-style:normal;background:#a63d2a;color:#fff;width:26px;height:26px;border-radius:50%;
+display:inline-flex;align-items:center;justify-content:center;font-size:14px;flex:none}
+.panel .sub{font-size:13.5px;color:#8a6a3b;margin:8px 0 16px;line-height:1.7}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{position:relative;background:#fff;border:2px solid #ecd9ac;border-radius:16px;padding:10px 9px 11px;
+cursor:pointer;text-align:center;font-family:inherit;color:#4a2f18;transition:.18s}
+.tile:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(90,55,20,.14)}
+.tile.on{border-color:#a63d2a;box-shadow:0 10px 24px rgba(166,61,42,.22)}
+.tile.on::after{content:"✓";position:absolute;top:7px;right:7px;background:#a63d2a;color:#fff;width:21px;height:21px;
+border-radius:50%;font-size:12px;display:flex;align-items:center;justify-content:center;z-index:2}
+.thumb{position:relative;height:168px;border-radius:11px;overflow:hidden;background:#f9efdb;margin-bottom:8px;pointer-events:none}
+.thumb iframe{position:absolute;left:0;top:0;width:390px;height:700px;border:0;transform-origin:top left;pointer-events:none}
+.tile .nm{font-weight:800;font-size:14.5px}
+.tile .ds{font-size:12px;color:#8a6a3b;line-height:1.55;margin-top:3px;min-height:37px}
+.tile .tag{position:absolute;top:7px;left:7px;background:#a63d2a;color:#fff;font-size:11px;font-weight:800;
+padding:3px 9px;border-radius:99px;z-index:2}
+.tile .tag.new{background:#3e7d4e}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{background:#fff;border:1.5px solid #e3cf9f;color:#6b4a24;padding:9px 15px;border-radius:999px;
+font-size:13.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:.15s}
+.opt.on{background:#a63d2a;border-color:#a63d2a;color:#fff}
+label{display:block;font-size:13.5px;font-weight:800;margin:16px 0 8px}
+label small{font-weight:400;color:#b08a4f}
+input,textarea{width:100%;background:#fff;border:1.5px solid #e3cf9f;border-radius:13px;padding:12px 14px;
+font-size:15px;font-family:inherit;color:#4a2f18;outline:none}
+input:focus,textarea:focus{border-color:#a63d2a}
+textarea{resize:vertical;min-height:62px;line-height:1.65}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.chip{background:#fdf6e3;border:1.5px dashed #d9bd85;color:#6b4a24;padding:8px 13px;border-radius:999px;
+font-size:12.5px;cursor:pointer;font-family:inherit;text-align:left}
+.chip:active{background:#f7ead0}
+.previewCol{position:sticky;top:18px}
+@media(max-width:820px){
+.layout{display:block}
+.layout>div:first-child{display:contents}
+#panelPick,#panelWrite{padding:18px 15px}
+.previewCol{text-align:center;background:linear-gradient(160deg,#fffdf6,#f9efdb);
+border:1.5px solid #e3cf9f;border-radius:22px;padding:18px 14px 14px;margin-bottom:18px;
+box-shadow:0 16px 36px rgba(90,55,20,.13)}
+.previewCol .phone{width:min(320px,86vw);margin:0 auto}
+.gallery{grid-template-columns:1fr 1fr;gap:11px}
+.thumb{height:190px}
+.grid2,.grid3{grid-template-columns:1fr}
+body[data-step="1"] #panelWrite,body[data-step="1"] .previewCol,body[data-step="1"] .layout .note{display:none}
+body[data-step="2"] #panelPick,body[data-step="2"] #panelWrite,body[data-step="2"] .layout .note{display:none}
+body[data-step="3"] #panelPick,body[data-step="3"] .previewCol{display:none}
+body[data-step="2"] .top p,body[data-step="3"] .top p{display:none}
+body[data-step="2"] .top h1,body[data-step="3"] .top h1{font-size:24px}
+body[data-step="2"] .steps,body[data-step="3"] .steps{margin:8px 0 12px}
+.bar .info{display:none}
+.barIn{justify-content:space-between}
+.btn{padding:14px 18px;font-size:15px}
+.wrap{padding-bottom:104px}
+}
+.phone{width:min(320px,86vw);margin:auto;background:#2b1c10;border-radius:38px;padding:11px;box-shadow:0 26px 54px rgba(60,38,14,.38)}
+.phone .scr{border-radius:29px;overflow:hidden;background:#f9efdb;height:560px;position:relative}
+.phone iframe{position:absolute;left:0;top:0;width:390px;height:844px;transform-origin:top left}
+.phone iframe{border:0;display:block}
+.pvLabel{text-align:center;font-size:13px;color:#8a6a3b;margin-top:11px}
+.pvLabel b{color:#a63d2a}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;background:rgba(253,246,227,.94);backdrop-filter:blur(8px);border-top:1.5px solid #e3cf9f;padding:13px 16px calc(13px + env(safe-area-inset-bottom))}
+.barIn{max-width:1080px;margin:auto;display:flex;gap:11px;align-items:center}
+.bar .info{flex:1;font-size:13.5px;color:#8a6a3b;line-height:1.5}
+.bar .info b{color:#4a2f18;font-size:15px}
+.btn{background:#a63d2a;color:#fff;border:0;padding:15px 26px;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;box-shadow:0 9px 20px rgba(166,61,42,.4);font-family:inherit;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn.ghost{background:#fff;color:#a63d2a;border:1.5px solid #d9bd85;box-shadow:none}
+.modal{position:fixed;inset:0;z-index:30;display:none;align-items:center;justify-content:center;background:rgba(60,38,14,.52);padding:20px}
+.modal.show{display:flex}
+.card{background:linear-gradient(160deg,#fffdf6,#f9efdb);border-radius:24px;padding:28px 24px;max-width:400px;width:100%;text-align:center;box-shadow:0 26px 60px rgba(60,38,14,.42);animation:pop .35s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.85) translateY(18px);opacity:0}}
+.card .big{font-size:46px}.card h3{font-family:Georgia,"Songti SC",serif;font-size:24px;margin:8px 0 6px}
+.card p{font-size:14px;color:#8a6a3b;line-height:1.8}
+.linkBox{background:#fff;border:1.5px dashed #d9bd85;border-radius:13px;padding:13px;margin:15px 0;word-break:break-all;font-size:13.5px;line-height:1.65;text-align:left}
+.card .btn{width:100%;margin-top:9px}
+.note{font-size:13px;color:#b08a4f;line-height:1.85;text-align:center;margin-top:16px}
+#toast{position:fixed;top:20px;left:50%;transform:translateX(-50%) translateY(-80px);background:#4a2f18;color:#ffe9b0;padding:10px 20px;border-radius:99px;font-size:14px;z-index:50;transition:transform .35s}
+#toast.show{transform:translateX(-50%)}
+</style></head><body><div class="wrap">
+<div class="top"><div class="en">HANDMADE E-CARDS</div>
+<h1>定制你的<b>电子贺卡</b></h1>
+<p>选一款，写上名字和祝福，生成链接发给 TA —— 点开就能玩，不用下载、不用注册。</p></div>
+
+<div class="layout"><div>
+<div class="panel" id="panelPick"><h2><i>1</i> 选一款贺卡</h2><p class="sub">点任意一款，右边手机里就是 TA 打开的样子，可以直接点着玩。</p>
+<div class="opts" id="catTabs" style="display:none"></div><div class="gallery" id="gallery"></div><p class="note" id="catNote" style="text-align:left"></p></div>
+
+<div class="panel" id="panelWrite"><h2><i>2</i> 写上你的祝福</h2><p class="sub">填什么，预览里立刻变什么。不填也有默认祝福，不会开天窗。</p>
+<div class="grid2">
+<div><label>送给谁</label><input id="name" maxlength="12" placeholder="比如：小满"></div>
+<div><label>你的署名</label><input id="from" maxlength="12" placeholder="比如：阿哲"></div>
+</div>
+<label>祝福语 <small>· 藏在礼物/信里，TA 拆开才看到</small></label>
+<textarea id="msg" maxlength="80" placeholder="写一句只对 TA 说的话"></textarea>
+<div class="chips" id="msgChips"></div>
+<div id="wishRow"><label>结尾的话 <small>· 许愿/翻到最后出现</small></label>
+<textarea id="wish" maxlength="80" placeholder="最后一句，收个尾"></textarea>
+<div class="chips" id="wishChips"></div></div>
+<div id="capRow"><label>拍立得 <small>· 传照片 + 写下面的字</small></label><div style="display:flex;gap:9px;margin-bottom:9px">
+<input id="c1" maxlength="10" placeholder="第1张下面的字" style="flex:1">
+<label class="opt" for="polUp1" style="display:inline-flex;align-items:center;white-space:nowrap">📷 传第1张</label>
+<input type="file" id="polUp1" accept="image/*" hidden></div><div style="display:flex;gap:9px;margin-bottom:9px">
+<input id="c2" maxlength="10" placeholder="第2张下面的字" style="flex:1">
+<label class="opt" for="polUp2" style="display:inline-flex;align-items:center;white-space:nowrap">📷 传第2张</label>
+<input type="file" id="polUp2" accept="image/*" hidden></div><div style="display:flex;gap:9px;margin-bottom:9px">
+<input id="c3" maxlength="10" placeholder="第3张下面的字" style="flex:1">
+<label class="opt" for="polUp3" style="display:inline-flex;align-items:center;white-space:nowrap">📷 传第3张</label>
+<input type="file" id="polUp3" accept="image/*" hidden></div></div>
+<div id="themeRow" style="display:none"><label>翻书款节日主题</label>
+<div class="opts" id="themes">
+<button class="opt on" data-theme="birthday">🎂 生日</button>
+<button class="opt" data-theme="christmas">🎄 圣诞</button>
+<button class="opt" data-theme="love">💗 表白</button>
+<button class="opt" data-theme="newyear">🧧 新年</button>
+<button class="opt" data-theme="thanks">🌷 感谢</button>
+</div></div>
+<div id="photoRow"><label>你们的照片 <small>· 可选，挂到贺卡上</small></label>
+<div class="opts"><label class="opt" for="photoUp" style="display:inline-block">📷 上传照片</label>
+<input type="file" id="photoUp" accept="image/*" hidden>
+<button class="opt" id="photoDel" style="display:none">取下照片</button></div>
+<p class="note" id="photoNote" style="text-align:left;margin-top:6px;display:none">照片已挂上预览。发给 TA 的链接里带不了照片文件，照片版私信定制。</p></div>
+<div id="bgmRow"><label>背景音乐 <small>· 点一下试听，再点同一个停</small></label>
+<div class="opts" id="bgms"></div></div>
+<p class="note" id="bgmNote" style="text-align:left;margin-top:6px;display:none"></p>
+<div id="cakeRow" style="display:none">
+<label>🎂 先把蛋糕装饰好 <small>· 你装饰完再发，TA 打开就是成品</small></label>
+<div class="opts" id="cakeLayers">
+<button class="opt" data-v="1">1 层</button><button class="opt on" data-v="2">2 层</button><button class="opt" data-v="3">3 层</button></div>
+<label>蛋糕颜色</label><div class="opts" id="cakeColors"></div>
+<label>装饰</label><div class="opts" id="cakeDecos">
+<button class="opt on" data-v="🍓🍒🍓🍒🍓">草莓樱桃</button><button class="opt" data-v="🌸🌼🌸🌼🌸">小花</button>
+<button class="opt" data-v="⭐✨⭐✨⭐">星星</button><button class="opt" data-v="🍫🍪🍫🍪🍫">巧克力</button><button class="opt" data-v="">无</button></div>
+<label>蜡烛</label><div class="opts" id="cakeCandles">
+<button class="opt" data-v="1">1 根大蜡烛</button><button class="opt on" data-v="3">3 根</button>
+<button class="opt" data-v="5">5 根</button><button class="opt" data-v="0">不要</button></div>
+<label>写在蛋糕上的字</label><input id="ctext" maxlength="12" placeholder="比如：生日快乐">
+</div>
+<div id="timeRow"><label>什么时候能打开</label>
+<div class="opts" id="timings"></div>
+<p class="note" style="text-align:left;margin-top:10px">选了节日当天，TA 提前点开只会看到倒计时，到日子才解锁。</p></div>
+</div>
+<p class="note">想换你们的合照、加专属音乐、改成你们的故事？私信「贺卡」定制，照片只在你手机里处理。</p>
+</div>
+
+<div class="previewCol">
+<div class="phone"><div class="scr"><iframe id="pv" title="贺卡预览"></iframe></div></div>
+<p class="pvLabel">👆 这就是 TA 打开的样子 · <b id="pvName"></b><br>可以直接在里面点着玩</p>
+</div>
+</div></div>
+
+<div class="bar"><div class="barIn">
+<div class="info">已选 <b id="barForm"></b><br><span id="barTo">填上名字，就是专属的了</span></div>
+<button class="btn ghost" id="openPv">全屏预览</button>
+<button class="btn" id="gen">💌 生成链接发给 TA</button>
+</div></div>
+
+<div class="modal" id="doneModal"><div class="card">
+<div class="big">💌</div><h3>贺卡做好啦</h3>
+<p>复制链接发给 TA，TA 点开就能拆、能玩、能许愿。</p>
+<a class="btn" id="openCard" target="_blank" rel="noopener" style="display:block;text-decoration:none">👀 打开贺卡看看</a>
+<button class="btn" id="copyAgain">📋 复制链接</button>
+<button class="btn ghost" id="copyWords">复制发给 TA 的话</button>
+<button class="btn ghost" onclick="document.getElementById('doneModal').classList.remove('show')">继续改一改</button>
+</div></div>
+<div id="toast"></div>
+
+<script>
+const FORMS=[
+ {id:'christmas',e:'🎄',nm:'圣诞点灯树',ds:'拆火漆信封，点亮纸雕圣诞树',tag:'热门',bg:'linear-gradient(160deg,#fdf0d5,#f3ddba)',
+  msg:['圣诞快乐，今年也想和你一起过冬。','凭这张券，可以兑换一个抱抱，或者一顿好吃的。'],
+  wish:['愿你这个冬天有人陪、有热可可喝，想见的人都在身边。'],
+  timing:[['now','✨ 立即打开'],['12-24','🎄 平安夜打开'],['12-25','🎅 圣诞节打开']]},
+ {id:'particle',e:'⭐',nm:'星光粒子树',ds:'深蓝夜空，粒子树能拖着转',tag:'新',bg:'linear-gradient(160deg,#16245c,#0a1233)',
+  msg:['星星都为你亮起来了，圣诞快乐。'],wish:['愿你的愿望，像星星一样一个个实现。'],
+  timing:[['now','✨ 立即打开'],['12-24','🎄 平安夜打开'],['12-25','🎅 圣诞节打开']]},
+ {id:'book',e:'📖',nm:'纸雕圣诞书',ds:'烫金翻页，刮刮乐藏祝福',tag:'新',bg:'linear-gradient(160deg,#fdf6e3,#f3e2bc)',
+  msg:['这本书里藏了一棵树，和一句没说出口的话。'],wish:['愿你这个冬天有人陪，有热可可喝。'],
+  timing:[['now','✨ 立即打开'],['12-24','🎄 平安夜打开'],['12-25','🎅 圣诞节打开']]},
+ {id:'heart',e:'💗',nm:'弹窗拼爱心',ds:'弹窗拼成爱心，再组装蛋糕',tag:'热门',bg:'linear-gradient(160deg,#ffe3ec,#ffd0dc)',
+  msg:['生日快乐，蛋糕我亲手组装的。'],wish:['愿望收到啦，今年一定实现。'],
+  timing:[['now','✨ 立即打开']]},
+ {id:'newyear',e:'🧧',nm:'新年摇钱树',ds:'拆福字红包，摇下好运',tag:'',bg:'linear-gradient(160deg,#fde8d5,#f7cf9f)',
+  msg:['恭喜发财，红包拿来。新的一年钱包鼓鼓。'],wish:['愿你新的一年有钱有闲、有人陪。'],
+  timing:[['now','✨ 立即打开'],['01-01','🎆 元旦打开'],['02-06','🧨 春节打开']]},
+ {id:'year2027',e:'🎆',nm:'2027 跨年树',ds:'倒计时迎 2027，写愿望清单',tag:'新',bg:'linear-gradient(160deg,#fdf0d5,#f3ddba)',
+  msg:['2027 的第一天，有人陪你过。'],wish:['2026 的遗憾留在 2026，2027 见。'],
+  timing:[['now','✨ 立即打开'],['01-01','🎆 2027 元旦零点']]},
+ {id:'love',e:'💌',nm:'表白爱心树',ds:'心动信，结尾等 TA 点愿意',tag:'',bg:'linear-gradient(160deg,#ffe3ec,#f8c8d8)',
+  msg:['凭这张券，可以兑换一次约会，地点你挑。'],wish:['不是一时兴起，是想了很久才敢说。'],
+  timing:[['now','✨ 立即打开']]},
+ {id:'spring',e:'🧨',nm:'春节拜年红包',ds:'拆红包抢好运，摇一摇抽签',tag:'新',bg:'linear-gradient(160deg,#fde8d5,#f7cf9f)',
+  msg:['新年快乐，红包我备好了，福气你收好。'],wish:['愿你新的一年，福气满满，钱包鼓鼓。'],
+  timing:[['now','✨ 立即打开'],['cny-eve','🧨 除夕打开'],['cny-day','🧧 大年初一打开']]},
+ {id:'valentine',e:'🌹',nm:'情人节告白信',ds:'收集心动值，结尾等 TA 点愿意',tag:'新',bg:'linear-gradient(160deg,#ffe3ec,#f8c8d8)',
+  msg:['这封信写了很久，终于敢寄给你。'],wish:['不是一时兴起，是想了很久才敢说。'],
+  timing:[['now','✨ 立即打开'],['02-14','🌹 情人节打开'],['05-20','💗 520 打开']]},
+ {id:'mother',e:'🌸',nm:'母亲节康乃馨',ds:'点开七朵花，藏一句谢谢',tag:'新',bg:'linear-gradient(160deg,#ffe3ec,#f8c8d8)',
+  msg:['妈妈，谢谢你把最好的都给了我。'],wish:['愿你身体健康，笑口常开，少操心。'],
+  timing:[['now','✨ 立即打开']]},
+ {id:'graduation',e:'🎓',nm:'毕业季青春册',ds:'点亮教室窗，抛起学士帽',tag:'新',bg:'linear-gradient(160deg,#e3ecfd,#c3d6f7)',
+  msg:['毕业快乐，前程似锦，江湖再见。'],wish:['愿你走出半生，归来仍是少年。'],
+  timing:[['now','✨ 立即打开']]},
+ {id:'wedding',e:'💒',nm:'婚礼邀请函',ds:'火漆请柬，点爱心送祝福',tag:'新',bg:'linear-gradient(160deg,#fdf0d5,#f0d9b5)',
+  msg:['诚邀您出席我们的婚礼，2027年5月20日，幸福酒店三楼宴会厅。'],wish:['愿执子之手，与子偕老。'],
+  timing:[['now','✨ 立即打开']]},
+ {id:'santa',e:'🎅',nm:'圣诞老人送信',ds:'雪橇投递，点亮六户人家',tag:'新',bg:'linear-gradient(160deg,#16245c,#0a1233)',
+  msg:['圣诞老人说，这份礼物只送给你。'],wish:['愿你这个冬天，有人陪、有热可可。'],
+  timing:[['now','✨ 立即打开'],['12-24','🎄 平安夜打开'],['12-25','🎅 圣诞节打开']]},
+ {id:'ginger',e:'🍪',nm:'姜饼屋装扮',ds:'贴糖果装扮姜饼屋',tag:'新',bg:'linear-gradient(160deg,#fdf0d5,#f3ddba)',
+  msg:['姜饼屋盖好了，就差你来住。'],wish:['愿你的日子，像姜饼一样甜。'],
+  timing:[['now','✨ 立即打开'],['12-24','🎄 平安夜打开'],['12-25','🎅 圣诞节打开']]},
+ {id:'wishpool',e:'⛲',nm:'生日许愿池',ds:'投硬币许愿，涟漪藏祝福',tag:'新',bg:'linear-gradient(160deg,#e3f2fd,#bbdefb)',
+  msg:['生日快乐，愿望都投进池里啦。'],wish:['愿望收到啦，今年一定实现。'],
+  timing:[['now','✨ 立即打开']]},
+ {id:'balloon',e:'🎈',nm:'生日气球派对',ds:'戳破气球，爆出祝福',tag:'新',bg:'linear-gradient(160deg,#fff3e0,#ffe0b2)',
+  msg:['生日快乐，气球里藏了话。'],wish:['愿你新的一岁，轻盈又快乐。'],
+  timing:[['now','✨ 立即打开']]},
+ {id:'blindbox',e:'🎁',nm:'生日盲盒',ds:'拆盲盒抽隐藏款礼物',tag:'新',bg:'linear-gradient(160deg,#f3e5f5,#e1bee7)',
+  msg:['生日快乐，盲盒里有惊喜。'],wish:['愿你抽到的，都是想要的。'],
+  timing:[['now','✨ 立即打开']]},
+ {id:'firework',e:'🎆',nm:'跨年烟花许愿',ds:'点夜空放烟花，飘愿望词',tag:'新',bg:'linear-gradient(160deg,#16245c,#0a1233)',
+  msg:['跨年快乐，烟花为你放的。'],wish:['新的一年，愿望都实现。'],
+  timing:[['now','✨ 立即打开'],['01-01','🎆 元旦打开']]},
+ {id:'reunion',e:'🍲',nm:'年夜饭团圆',ds:'点菜上桌，团团圆圆',tag:'新',bg:'linear-gradient(160deg,#fde8d5,#f7cf9f)',
+  msg:['年夜饭备好了，就等你回家。'],wish:['愿一家人，团团圆圆，平安喜乐。'],
+  timing:[['now','✨ 立即打开'],['cny-eve','🧨 除夕打开']]},
+ {id:'postoffice',e:'📮',nm:'情书邮局',ds:'盖邮戳贴邮票，寄出情书',tag:'新',bg:'linear-gradient(160deg,#ffe3ec,#f8c8d8)',
+  msg:['这封情书，寄了很久才敢寄。'],wish:['不是一时兴起，是想了很久。'],
+  timing:[['now','✨ 立即打开'],['02-14','🌹 情人节打开'],['05-20','💗 520 打开']]},
+ {id:'starlove',e:'✨',nm:'星空告白',ds:'连星星成爱心星座',tag:'新',bg:'linear-gradient(160deg,#1a237e,#0d1240)',
+  msg:['星星连起来，是我想说的话。'],wish:['愿你抬头时，能想起我。'],
+  timing:[['now','✨ 立即打开'],['02-14','🌹 情人节打开'],['05-20','💗 520 打开']]},
+ {id:'gacha',e:'🎰',nm:'恋爱扭蛋',ds:'扭蛋抽心动小事，集图鉴',tag:'新',bg:'linear-gradient(160deg,#ffe3ec,#f8c8d8)',
+  msg:['扭一颗蛋，看看今天的心动。'],wish:['集齐心动小事，就在一起吧。'],
+  timing:[['now','✨ 立即打开'],['02-14','🌹 情人节打开'],['05-20','💗 520 打开']]},
+ {id:'paper',e:'✉️',nm:'纸质翻页卡',ds:'火漆信封，抽出雪夜卡片',tag:'',bg:'linear-gradient(160deg,#eef2fb,#dbe4f5)',
+  msg:['雪落下来的时候，第一个想到你。'],wish:['愿你被这个冬天温柔以待。'],
+  timing:[['now','✨ 立即打开']]},
+ {id:'archive',e:'🗂️',nm:'档案闯关',ds:'输密码答题，解锁礼物柜',tag:'',bg:'linear-gradient(160deg,#e8e2d5,#d8cdb4)',
+  msg:['这份档案，只对你一个人开放。'],wish:['通关奖励：一个大大的拥抱。'],
+  timing:[['now','✨ 立即打开']]},
+ {id:'collage',e:'🧩',nm:'奶油拼贴',ds:'手账拼贴，拍立得和气泡',tag:'',bg:'linear-gradient(160deg,#fdf3e0,#f7e3c0)',
+  msg:['把这一年的小事，都贴进这一页。'],wish:['明年也一起，把日子过成手账。'],
+  timing:[['now','✨ 立即打开']]},
+ {id:'desktop',e:'🖥️',nm:'复古桌面',ds:'开机进桌面，窗口随便拖',tag:'',bg:'linear-gradient(160deg,#d8ecdf,#b8dcc8)',
+  msg:['你的专属桌面，文件都给你留好了。'],wish:['新的一岁，系统升级，好运常驻。'],
+  timing:[['now','✨ 立即打开']]},
+ {id:'pink',e:'🎂',nm:'双页翻书',ds:'刮刮乐拍立得吹蜡烛，五主题',tag:'常年',bg:'linear-gradient(160deg,#ffe3ec,#ffd0dc)',
+  msg:['愿你新的一岁，被爱包围，好运常在。'],wish:['愿望收到啦，今年一定实现。'],
+  timing:[['now','✨ 立即打开']]},
+];
+const CATS={christmas:'圣诞',particle:'圣诞',book:'圣诞',newyear:'新年',year2027:'新年',
+heart:'生日',pink:'生日',love:'表白',spring:'新年',valentine:'表白',paper:'通用',archive:'通用',collage:'通用',desktop:'通用',mother:'通用',graduation:'通用',wedding:'通用',santa:'圣诞',ginger:'圣诞',wishpool:'生日',balloon:'生日',blindbox:'生日',firework:'新年',reunion:'新年',postoffice:'表白',starlove:'表白',gacha:'表白'};
+FORMS.forEach(f=>f.cat=CATS[f.id]);
+const BGMS={'圣诞':[['chuxue','🎄 祝你圣诞快乐'],['christmas','🎀 装饰大厅'],['merry','🔔 铃儿响叮当']],
+'生日':[['meng','🎂 Make A Wish · 音乐盒版'],['birthday','🍰 Another Piece of the Cake · 音乐盒版'],['guofeng','🏮 国风祝寿 · 音乐盒版']],
+'新年':[['gongxi','🧧 恭喜发财'],['xinnianhao','🎶 新年好']],
+'表白':[['xindong','💗 心动旋律'],['musicbox','🎵 音乐盒']],
+'通用':[['musicbox','🎵 音乐盒'],['none','🔇 无音乐']]};
+let form=FORMS[0],theme='birthday',timing='now',bgm='chuxue',cat='圣诞';
+let cake={layers:'2',color:'1',deco:'🍓🍒🍓🍒🍓',candles:'3'};
+const $=id=>document.getElementById(id);
+const gallery=$('gallery');
+function renderGallery(){gallery.innerHTML='';
+ FORMS.filter(f=>cat==='全部'||f.cat===cat).forEach(f=>{
+ const b=document.createElement('button');b.className='tile'+(f===form?' on':'');
+ b.innerHTML=(f.tag?'<span class="tag'+(f.tag==='新'?' new':'')+'">'+f.tag+'</span>':'')+
+ '<div class="thumb"><iframe loading="lazy" src="'+f.id+'.html?name=%E5%B0%8F%E6%BB%A1"></iframe></div><div class="nm">'+f.e+' '+f.nm+'</div><div class="ds">'+f.ds+'</div>';
+ b.onclick=()=>{form=f;timing='now';bgm=BGMS[f.cat][0][0];try{stopBgm()}catch(_){}
+  renderGallery();renderFormBits();updatePreview(true)};
+ gallery.appendChild(b)});
+ document.querySelectorAll('.thumb').forEach(t=>{const fr=t.querySelector('iframe');
+  fr.style.transform='scale('+(t.clientWidth/390)+')'});
+ $('catNote').textContent=cat==='通用'?'通用款不绑节日：换祝福语和拍立得小字，生日、表白、感谢、纪念日都能用。':
+  cat==='全部'?'按专题挑：圣诞 / 新年 / 生日 / 表白，通用款换文案就能跨节日用。':''}
+['全部','圣诞','新年','生日','表白','通用'].forEach(c=>{
+ const b=document.createElement('button');b.className='opt'+(c===cat?' on':'');
+ b.textContent={'全部':'全部','圣诞':'🎄 圣诞','新年':'🧧 新年','生日':'🎂 生日','表白':'💗 表白','通用':'✨ 通用'}[c];
+ b.onclick=()=>{cat=c;document.querySelectorAll('#catTabs .opt').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');renderGallery()};
+ $('catTabs').appendChild(b)});
+renderGallery();
+function chips(el,arr,target){el.innerHTML='';arr.forEach(t=>{const c=document.createElement('button');
+ c.className='chip';c.textContent='💡 '+t;c.onclick=()=>{$(target).value=t;updatePreview()};el.appendChild(c)})}
+const NEEDS={wish:['christmas','newyear','love','year2027','particle','book','heart','spring','valentine','mother','graduation','wedding','santa','ginger','wishpool','balloon','blindbox','firework','reunion','postoffice','starlove','gacha'],
+cap:['christmas','newyear','love','year2027','particle','book','collage','spring','valentine','mother','graduation','wedding','santa','ginger','wishpool','balloon','blindbox','firework','reunion','postoffice','starlove','gacha'],
+time:['christmas','newyear','love','year2027','particle','book','spring','valentine','mother','graduation','wedding','santa','ginger','wishpool','balloon','blindbox','firework','reunion','postoffice','starlove','gacha'],
+photo:['christmas','newyear','year2027','love','spring','valentine','mother','graduation','wedding','santa','ginger','wishpool','balloon','blindbox','firework','reunion','postoffice','starlove','gacha'],
+bgm:['christmas','heart','newyear','year2027','love','spring','valentine','mother','graduation','wedding','santa','ginger','wishpool','balloon','blindbox','firework','reunion','postoffice','starlove','gacha']};
+function applyNeeds(){$('wishRow').style.display=NEEDS.wish.includes(form.id)?'':'none';
+ $('capRow').style.display=NEEDS.cap.includes(form.id)?'':'none';
+ $('timeRow').style.display=NEEDS.time.includes(form.id)?'':'none';
+ $('photoRow').style.display=NEEDS.photo.includes(form.id)?'':'none';
+ const bgmOk=NEEDS.bgm.includes(form.id);
+ $('bgmRow').style.display=bgmOk?'':'none';
+ const bn=$('bgmNote');bn.style.display=bgmOk?'none':'';
+ bn.textContent=['archive','collage'].includes(form.id)?'这款没有背景音乐，靠玩法本身。':'这款自带音乐，打开贺卡后在卡里播放。'}
+let bgmPlaying=false;
+function renderFormBits(){applyNeeds();
+ $('pvName').textContent=form.nm;$('barForm').textContent=form.e+' '+form.nm;
+ $('themeRow').style.display=form.id==='pink'?'block':'none';
+ $('cakeRow').style.display=form.id==='heart'?'block':'none';
+ const bg=$('bgms');bg.innerHTML='';
+ BGMS[form.cat].forEach(([v,label])=>{const b=document.createElement('button');
+  b.className='opt'+(v===bgm?' on':'');b.textContent=(bgmPlaying&&v===bgm?'▶ 播放中 · ':'')+label;
+  b.onclick=()=>{const same=bgm===v&&bgmPlaying;bgm=v;renderFormBits();updatePreview(true);same?stopBgm():playBgm(v);renderFormBits()};bg.appendChild(b)});
+ chips($('msgChips'),form.msg,'msg');chips($('wishChips'),form.wish,'wish');
+ const tm=$('timings');tm.innerHTML='';
+ form.timing.forEach(([v,label])=>{const b=document.createElement('button');
+  b.className='opt'+(v===timing?' on':'');b.textContent=label;
+  b.onclick=()=>{timing=v;renderFormBits()};tm.appendChild(b)});
+}
+document.querySelectorAll('#themes .opt').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#themes .opt').forEach(x=>x.classList.remove('on'));
+ b.classList.add('on');theme=b.dataset.theme;updatePreview()});
+function buildParams(forPreview){
+ const q=new URLSearchParams();
+ if(form.id==='pink')q.set('theme',theme);
+ q.set('bgm',bgm);
+ if(form.id==='heart'){q.set('layers',cake.layers);q.set('color',cake.color);
+  if(cake.deco)q.set('deco',cake.deco);q.set('candles',cake.candles);
+  const ct=$('ctext').value.trim();if(ct)q.set('ctext',ct)}
+ for(const id of['name','from','msg','wish','c1','c2','c3']){
+  const v=$(id).value.trim();if(v)q.set(id,v)}
+ if(!q.get('name'))q.set('name',forPreview?'小满':'你');
+ if(timing!=='now'&&!forPreview){
+  const now=new Date();const today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+  if(timing==='cny-eve'||timing==='cny-day'){
+   const pairs=[['2027-02-05','2027-02-06'],['2028-01-25','2028-01-26']];
+   const idx=timing==='cny-eve'?0:1;
+   const hit=pairs.map(p=>p[idx]).find(s=>new Date(s+'T00:00:00')>=today);
+   if(hit)q.set('open',hit);
+  }else{
+   let y=now.getFullYear();
+   const [m,d]=timing.split('-').map(Number);
+   let dt=new Date(y,m-1,d);
+   if(dt<today)dt=new Date(y+1,m-1,d);
+   q.set('open',dt.getFullYear()+'-'+timing)}}
+ return q;
+}
+function cardUrl(forPreview){
+ return location.origin+location.pathname.replace(/make(-christmas)?(\.html)?$/,form.id+'.html')+'?'+buildParams(forPreview)}
+let pvTimer=null,lastPv='';
+function updatePreview(now){
+ clearTimeout(pvTimer);
+ const go=()=>{const u=cardUrl(true);if(u!==lastPv){lastPv=u;$('pv').src=u}
+  const n=$('name').value.trim();
+  $('barTo').textContent=n?('送给 '+n+'，专属链接一键生成'):'填上名字，就是专属的了'};
+ if(now)go();else pvTimer=setTimeout(go,650);
+}
+['name','from','msg','wish','c1','c2','c3'].forEach(id=>$(id).addEventListener('input',()=>updatePreview()));
+$('openPv').onclick=()=>window.open(cardUrl(true),'_blank');
+let toastT;function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');
+ clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2200)}
+$('gen').onclick=async()=>{
+ const url=cardUrl(false);
+ $('openCard').href=url;
+ $('doneModal').classList.add('show');
+ try{await navigator.clipboard.writeText(url);toast('💌 链接已复制')}catch(e){}
+ $('copyAgain').onclick=async()=>{try{await navigator.clipboard.writeText(url);
+  $('copyAgain').textContent='已复制 ✓ 发给 TA 吧'}catch(e){prompt('复制这个链接：',url)}};
+ $('copyWords').onclick=async()=>{
+  const n=$('name').value.trim()||'你';
+  const words=n+'，给你寄了一张贺卡，点开慢慢玩 💌 '+url;
+  try{await navigator.clipboard.writeText(words);toast('💬 话术已复制')}catch(e){prompt('复制这句话：',words)}};
+};
+$('doneModal').addEventListener('click',e=>{if(e.target.id==='doneModal')e.target.classList.remove('show')});
+function fitPreview(){const scr=document.querySelector('.phone .scr'),fr=$('pv');
+ const scale=scr.clientWidth/390;fr.style.transform='scale('+scale+')';
+ scr.style.height=Math.round(844*scale)+'px'}
+addEventListener('resize',fitPreview);
+[['cakeLayers','layers'],['cakeDecos','deco'],['cakeCandles','candles']].forEach(([id,key])=>{
+ document.querySelectorAll('#'+id+' .opt').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('#'+id+' .opt').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');cake[key]=b.dataset.v;updatePreview(true)})});
+['星河','草莓','樱桃红','宝宝蓝','奶油白','薄荷绿','香芋紫','巧克力'].forEach((n,i)=>{
+ const b=document.createElement('button');b.className='opt'+(String(i)===cake.color?' on':'');b.textContent=n;
+ b.onclick=()=>{cake.color=String(i);
+  document.querySelectorAll('#cakeColors .opt').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');updatePreview(true)};
+ $('cakeColors').appendChild(b)});
+$('ctext').addEventListener('input',()=>updatePreview());
+renderFormBits();updatePreview(true);fitPreview();setTimeout(fitPreview,300);
+// bgm preview: only plays after user picks
+let actx=null,bgmTimer=null;
+const F={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99,A:880,B:987.77,C6:1046.5,G4:392,A4:440,B4:493.88};
+const seq=a=>a.map(([n,d])=>[F[n],d]);
+const TUNES={chuxue:seq([['G',1],['C',1],['C',.5],['D',.5],['C',.5],['B',.5],['A',1],['A',1],['D',1],['D',.5],['E',.5],['D',.5],['C',.5],['B',1],['B',1],['E',1],['E',.5],['F',.5],['E',.5],['D',.5],['C',1],['A',1],['G',.5],['G',.5],['A',1],['D',1],['B',1],['C',2]]),
+christmas:seq([['G',1],['F',.5],['E',.5],['D',1],['E',1],['F',1],['D',1],['E',1],['F',.5],['E',.5],['D',1],['C',1],['B',1],['C',1],['D',1],['G',2]]),
+merry:seq([['E',1],['E',1],['E',2],['E',1],['E',1],['E',2],['E',1],['G',1],['C',1.5],['D',.5],['E',4],['F',1],['F',1],['F',1.5],['F',.5],['F',1],['E',1],['E',.5],['E',.5],['E',1],['D',1],['D',1],['E',1],['D',2],['G',2]]),
+meng:seq([['E',1],['G',1],['A',2],['G',1],['E',1],['D',2],['C',1],['D',1],['E',3]]),
+birthday:seq([['G4',.75],['G4',.25],['A4',1],['G4',1],['C',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D',1],['C',2]]),
+guofeng:seq([['C',.5],['D',.5],['E',.5],['G',.5],['A',1],['G',.5],['E',.5],['D',.5],['C',1],['D',.5],['E',.5],['D',.5],['C',2]]),
+gongxi:seq([['C',1],['C',1],['E',1],['G',1],['E',1],['C',2],['D',1],['E',1],['G',1],['E',1],['D',2]]),
+xinnianhao:seq([['E',1],['G',1],['A',1],['G',1],['E',1],['D',1],['C',2],['D',1],['E',1],['D',1],['C',2]]),
+xindong:seq([['E',1],['G',1],['E',1],['D',1],['C',1],['D',2],['E',1],['G',1],['A',1],['G',1],['E',2]]),
+musicbox:seq([['G',1],['E',1],['D',1],['C',1],['D',1],['E',2],['G',1],['E',1],['D',1],['C',2]])};
+function stopBgm(){bgmPlaying=false;clearInterval(bgmTimer)}
+function playBgm(id){stopBgm();if(id==='none'||!TUNES[id])return;
+ actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();
+ const notes=TUNES[id];let i=0;bgmPlaying=true;
+ const roots=[130.81,174.61,196,130.81];
+ const tone=(f,vol,dur,delay)=>{const o=actx.createOscillator(),g=actx.createGain(),t0=actx.currentTime+(delay||0);
+  o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(vol,t0);
+  g.gain.exponentialRampToValueAtTime(.001,t0+dur);
+  o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+dur+.05)};
+ const tick=()=>{if(!bgmPlaying)return;const [f,beats]=notes[i%notes.length];
+  tone(f,.15,.7);tone(f*2,.035,.45);tone(f*3,.015,.3);
+  if(i%4===0){const r=roots[(i/4)%4];tone(r,.09,1.7);tone(r*1.5,.05,1.3,.42);tone(r*2,.04,1.1,.84)}
+  i++};
+ const step=()=>{if(!bgmPlaying)return;tick();bgmTimer=setTimeout(step,notes[(i-1+notes.length)%notes.length][1]*340)};step()}
+// photo upload: compress, keep in this browser, cards pick it up
+$('photoUp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+  const sc=Math.min(1,520/Math.max(img.width,img.height));
+  c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  try{localStorage.setItem('cardPhoto',c.toDataURL('image/jpeg',.82))}catch(_){}
+  $('photoDel').style.display='';$('photoNote').style.display='';updatePreview(true)};
+ img.src=URL.createObjectURL(f)});
+$('photoDel').onclick=()=>{localStorage.removeItem('cardPhoto');
+ $('photoDel').style.display='none';$('photoNote').style.display='none';updatePreview(true)};
+if(localStorage.getItem('cardPhoto')){$('photoDel').style.display='';$('photoNote').style.display=''}
+[1,2,3].forEach(i=>{$('polUp'+i).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+  const sc=Math.min(1,520/Math.max(img.width,img.height));
+  c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  try{localStorage.setItem('cardP'+i,c.toDataURL('image/jpeg',.82))}catch(_){}
+  toast('第'+i+'张拍立得已传上');updatePreview(true)};
+ img.src=URL.createObjectURL(f)})});
+// mobile wizard: 1 pick (product thumbnails) -> 2 preview -> 3 write
+let step=1;const isMobile=()=>innerWidth<=820;
+function setStep(n){step=n;document.body.dataset.step=n;
+ if(isMobile()){window.scrollTo({top:0});
+  $('openPv').textContent=n===1?'全屏预览':'← 上一步';
+  $('gen').textContent=n===1?'选好了，看预览 →':n===2?'就这款，去填写 →':'💌 生成链接发给 TA';
+  if(n===2){fitPreview();updatePreview(true)}}}
+document.body.dataset.step=1;
+const _gen=$('gen').onclick,_open=$('openPv').onclick;
+$('gen').onclick=e=>{if(isMobile()&&step<3){setStep(step+1);return}_gen(e)};
+$('openPv').onclick=e=>{if(isMobile()&&step>1){setStep(step-1);return}_open(e)};
+gallery.addEventListener('click',()=>{if(isMobile())setTimeout(()=>setStep(2),60)});
+addEventListener('resize',()=>{if(!isMobile()){$('gen').textContent='💌 生成链接发给 TA';$('openPv').textContent='全屏预览'}});
+if(isMobile())setStep(1);
+</script></body></html>
