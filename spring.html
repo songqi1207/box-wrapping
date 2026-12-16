@@ -420,4 +420,463 @@ document.querySelectorAll('.polaroid').forEach(el=>{
  el.style.cssText='position:fixed;top:12px;right:12px;z-index:30;background:rgba(255,255,255,.82);color:#7a4a2b;font-size:12px;font-weight:700;padding:6px 12px;border-radius:99px;box-shadow:0 4px 14px rgba(0,0,0,.18);pointer-events:none;backdrop-filter:blur(4px)';
  document.body.appendChild(el)})();
 </script>
+<!-- quest-mini-games -->
+<style>
+/* quest mini-games (injected) + slower transitions */
+.overlay{transition:opacity 1s ease!important}
+.modal{transition:opacity .9s ease!important}
+.modal .card{transition:transform .95s cubic-bezier(.3,1.15,.4,1)!important}
+.envFlap{transition:transform 1.1s cubic-bezier(.3,.7,.3,1)!important}
+.envCard{transition:transform 1.1s cubic-bezier(.3,.9,.3,1)!important}
+.gift .lid{transition:transform .9s cubic-bezier(.3,1.4,.4,1)!important}
+.gift .bow{transition:all .9s cubic-bezier(.3,1.4,.4,1)!important}
+.panel{transition:transform .95s cubic-bezier(.3,.9,.3,1)!important}
+body:not(.started) .qrow{display:none}
+.qrow{position:relative;z-index:13;width:min(360px,92vw);margin-top:10px;text-align:center;font-family:inherit}
+.qhead{font-size:13px;font-weight:800;opacity:.92;margin-bottom:6px}
+.qhead .qprog{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;background:var(--qa);color:#fff;font-size:12px}
+.qbtns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.qbtn{flex:1 1 0;min-width:96px;max-width:116px;min-height:44px;border:0;border-radius:16px;padding:8px 4px;background:var(--qcard);color:var(--qink);font-family:inherit;font-size:13px;font-weight:800;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.22);line-height:1.35}
+.qbtn:active{transform:scale(.96)}
+.qbtn.done{background:var(--qa);color:#fff}
+.qbtn small{display:block;font-size:11px;font-weight:700;opacity:.75}
+#wishBtn.q-locked{filter:saturate(.55);opacity:.82}
+#wishBtn.q-ready{animation:qpulse 1.6s ease-in-out infinite}
+@keyframes qpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+.qback{position:fixed;inset:0;z-index:28;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(20,10,10,.5);opacity:0;pointer-events:none;transition:opacity .9s ease}
+.qback.show{opacity:1;pointer-events:auto}
+.qpanel{position:relative;width:min(360px,94vw);max-height:92svh;overflow:auto;background:var(--qcard);color:var(--qink);border-radius:24px;padding:20px 18px 18px;box-shadow:0 24px 60px rgba(0,0,0,.4);transform:translateY(20px) scale(.97);transition:transform .95s cubic-bezier(.3,1.15,.4,1);font-family:inherit;text-align:center}
+.qback.show .qpanel{transform:none}
+.qpanel h3{margin:0 28px 4px;font-size:21px}
+.qdesc{margin:0 0 12px;font-size:13.5px;line-height:1.6;opacity:.82}
+.qclose{position:absolute;top:10px;right:10px;width:38px;height:38px;border:0;border-radius:50%;background:rgba(0,0,0,.08);color:inherit;font-size:17px;font-weight:900;cursor:pointer}
+.qbar{height:10px;border-radius:999px;background:rgba(0,0,0,.12);overflow:hidden;margin:0 2px 12px}
+.qbar i{display:block;height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--qa),var(--qa2));transition:width .5s ease}
+.qarena{position:relative;height:300px;border-radius:18px;background:var(--qarena);overflow:hidden}
+.qmsg{min-height:22px;margin:10px 0 2px;font-size:14px;font-weight:800}
+.qgo{display:none;margin:10px auto 2px;border:0;border-radius:999px;padding:13px 30px;background:var(--qa);color:#fff;font-family:inherit;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.qgo.show{display:block}
+.qfall{position:absolute;top:-56px;width:52px;height:52px;border:0;background:none;font-size:38px;cursor:pointer;padding:0;animation:qfall linear forwards;touch-action:manipulation}
+@keyframes qfall{to{transform:translateY(380px) rotate(24deg)}}
+.qgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px;height:100%;box-sizing:border-box;align-content:center}
+.qcell{min-height:64px;border:0;border-radius:16px;background:rgba(255,255,255,.88);color:#5b3a22;font-family:inherit;font-size:26px;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.14);padding:6px 2px}
+.qcell small{display:block;font-size:11px;font-weight:800;opacity:.7}
+.qcell.got{background:var(--qa);color:#fff;opacity:.55}
+.qcell.shake{animation:qshake .4s}
+@keyframes qshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.qchips{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;padding:12px 8px 0}
+.qchip{min-width:30px;padding:4px 7px;border-radius:999px;background:rgba(255,255,255,.75);color:#5b3a22;font-size:14px;font-weight:900}
+.qchip.now{background:var(--qa);color:#fff;transform:scale(1.14)}
+.qchip.ok{opacity:.45;text-decoration:line-through}
+.qstar{position:absolute;width:52px;height:52px;margin:-26px 0 0 -26px;border:0;background:none;font-size:32px;cursor:pointer;padding:0;color:#8a6d3b}
+.qstar small{position:absolute;right:2px;bottom:0;font-size:12px;font-weight:900;background:#fff;border-radius:50%;width:18px;height:18px;line-height:18px;color:#a83a5e}
+.qstar.got{filter:drop-shadow(0 0 10px #ffd166);transform:scale(1.2)}
+.qslots{display:flex;gap:10px;justify-content:center;padding:18px 10px 0}
+.qslot{width:84px;height:84px;border:2.5px dashed var(--qa);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;background:rgba(255,255,255,.55);color:var(--qink);box-sizing:border-box;padding:4px}
+.qslot.filled{border-style:solid;background:rgba(255,255,255,.9)}
+.qpiece{position:absolute;width:76px;height:76px;border:0;border-radius:16px;background:#fff;color:#5b3a22;font-family:inherit;font-size:32px;cursor:grab;box-shadow:0 10px 22px rgba(0,0,0,.22);touch-action:none;padding:4px;z-index:3}
+.qpiece small{display:block;font-size:12px;font-weight:900}
+.qpiece.locked{cursor:default;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+.qpads{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:22px;height:100%;box-sizing:border-box}
+.qpad{border:0;border-radius:20px;font-size:44px;cursor:pointer;opacity:.82;transition:transform .18s,opacity .18s,filter .18s;font-family:inherit}
+.qpad.flash{opacity:1;transform:scale(1.07);filter:brightness(1.35)}
+.qchargeWrap{padding:34px 22px 0}
+.qmeter{position:relative;height:30px;border-radius:999px;background:rgba(0,0,0,.16);overflow:hidden}
+.qzone{position:absolute;top:0;bottom:0;background:rgba(255,209,102,.85)}
+.qfill{position:absolute;left:0;top:0;bottom:0;width:0;background:linear-gradient(90deg,var(--qa),var(--qa2))}
+.qhold{margin-top:30px;border:0;border-radius:999px;padding:18px 34px;background:var(--qa);color:#fff;font-family:inherit;font-size:18px;font-weight:900;cursor:pointer;touch-action:none;user-select:none;-webkit-user-select:none}
+.qhold:active{transform:scale(.97)}
+.qbig{margin-top:26px;width:150px;height:150px;border:0;border-radius:50%;background:rgba(255,255,255,.92);font-size:76px;cursor:pointer;box-shadow:0 16px 34px rgba(0,0,0,.2);font-family:inherit;touch-action:manipulation}
+.qcard2{min-height:78px;border:0;border-radius:16px;background:var(--qa);color:#fff;font-family:inherit;font-size:15px;font-weight:900;cursor:pointer;box-shadow:0 6px 16px rgba(0,0,0,.16)}
+.qcard2.up{background:#fff;color:#5b3a22;font-size:36px}
+.qcard2.matched{background:#ffe9a8;color:#5b3a22;font-size:36px;opacity:.85}
+.qscratch{position:relative;width:min(300px,84vw);height:170px;margin:34px auto 0;border-radius:16px;overflow:hidden;background:#fff8ec;color:#a83a5e}
+.qscratch .qword{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.qscratch .qword b{font-size:30px}
+.qscratch .qword span{font-size:13px;font-weight:700;opacity:.75}
+.qscratch canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+.qdoneBig{font-size:72px;line-height:1.2;padding-top:56px}
+.qdoneTxt{font-size:16px;font-weight:800;line-height:1.8;padding:0 14px;white-space:pre-line}
+body.started .wrap{padding-top:10px;padding-bottom:10px}
+body.started .actions{margin-top:12px!important}
+body.started .hint{margin-top:8px!important}
+@media (max-height:760px){
+ body.started .scene{transform:scale(.9);margin-top:-6px;margin-bottom:-16px}
+ body.started .treeBox{width:min(258px,72vw)}
+ .qbtn{min-height:42px}
+}
+
+</style>
+
+<script>
+/* quest mini-games: 3 extra playable nodes before the final button */
+(function(){
+var CFG={"accent": "#c22a20", "accent2": "#f2a93b", "card": "#fff8ec", "ink": "#6b2d08", "arena": "#fff0d2", "finalHint": "小玩法都玩完啦，点「摇一摇抽好运签」吧", "games": [{"type": "catch", "icon": "🥟", "title": "接住年货", "desc": "年货从天上掉下来啦，点一点接住 8 样，别让它们落地。", "items": ["🥟", "🍊", "🧧", "🍬", "🏮"], "need": 8, "doneText": "年货接满啦，\n今年的餐桌一定热热闹闹。"}, {"type": "order", "icon": "🧧", "title": "好字排队", "desc": "按上面亮起来的顺序点，六个好字排好队，好运就进门。", "items": [{"t": "福", "label": "福"}, {"t": "禄", "label": "禄"}, {"t": "寿", "label": "寿"}, {"t": "喜", "label": "喜"}, {"t": "财", "label": "财"}, {"t": "安", "label": "安"}], "doneText": "福禄寿喜财安，\n六个好字都站齐啦。"}, {"type": "drag", "icon": "🏮", "title": "贴春联", "desc": "把上联、横批、下联拖到对的框框里，贴好就过年。", "pieces": [{"e": "🧧", "label": "上联"}, {"e": "🏮", "label": "横批"}, {"e": "🧧", "label": "下联"}], "doneText": "春联贴好啦，\n红红火火迎新年。"}]};
+var done=CFG.games.map(function(){return false});
+var timers=[],cur=-1;
+function $(id){return document.getElementById(id)}
+function later(fn,ms){var t=setTimeout(fn,ms);timers.push(t);return t}
+function every(fn,ms){var t=setInterval(fn,ms);timers.push(t);return t}
+function clearTimers(){timers.forEach(function(t){clearTimeout(t);clearInterval(t)});timers=[]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function snd(f){try{if(typeof chime==='function')chime(f)}catch(e){}}
+function boom(n){try{if(typeof burst==='function')burst(n||50)}catch(e){}}
+function fw(x,y){try{if(typeof firework==='function')firework(x,y)}catch(e){}}
+
+/* quest row above the action buttons (in flow, never covers them) */
+var row=document.createElement('div');row.className='qrow';
+row.style.setProperty('--qa',CFG.accent);row.style.setProperty('--qa2',CFG.accent2);
+row.style.setProperty('--qcard',CFG.card);row.style.setProperty('--qink',CFG.ink);
+row.innerHTML='<div class="qhead">✨ 先玩三个小玩法<span class="qprog" id="qProg">0/3</span></div><div class="qbtns"></div>';
+var actions=document.querySelector('.actions');
+actions.parentNode.insertBefore(row,actions);
+var btnsBox=row.querySelector('.qbtns');
+var qbtns=CFG.games.map(function(g,i){
+  var b=document.createElement('button');b.className='qbtn';b.type='button';
+  b.innerHTML=g.icon+' '+g.title+'<small>点我玩</small>';
+  b.onclick=function(){if(document.body.classList.contains('started'))openGame(i)};
+  btnsBox.appendChild(b);return b;
+});
+
+/* game panel */
+var back=document.createElement('div');back.className='qback';
+back.style.setProperty('--qa',CFG.accent);back.style.setProperty('--qa2',CFG.accent2);
+back.style.setProperty('--qcard',CFG.card);back.style.setProperty('--qink',CFG.ink);
+back.style.setProperty('--qarena',CFG.arena);
+back.innerHTML='<div class="qpanel"><button class="qclose" type="button" aria-label="关掉">✕</button>'
+ +'<h3 id="qTitle"></h3><p class="qdesc" id="qDesc"></p>'
+ +'<div class="qbar"><i id="qFill"></i></div><div class="qarena" id="qArena"></div>'
+ +'<p class="qmsg" id="qMsg"></p><button class="qgo" id="qGo" type="button">继续 →</button></div>';
+document.body.appendChild(back);
+var arena=$('qArena'),msg=$('qMsg'),fill=$('qFill'),goBtn=$('qGo');
+back.querySelector('.qpanel').addEventListener('click',function(e){e.stopPropagation()});
+back.addEventListener('click',function(e){if(e.target===back)closeGame()});
+back.querySelector('.qclose').onclick=closeGame;
+goBtn.onclick=closeGame;
+function setProg(p){fill.style.width=Math.round(Math.min(1,p)*100)+'%'}
+function closeGame(){clearTimers();back.classList.remove('show');cur=-1}
+function allDone(){return done.every(Boolean)}
+function refreshRow(){
+  var n=done.filter(Boolean).length;
+  $('qProg').textContent=n+'/3';
+  qbtns.forEach(function(b,i){
+    b.classList.toggle('done',done[i]);
+    b.innerHTML=(done[i]?'✓ ':CFG.games[i].icon+' ')+CFG.games[i].title+'<small>'+(done[i]?'玩好啦 · 可再玩':'点我玩')+'</small>';
+  });
+  var w=$('wishBtn');
+  if(w){w.classList.toggle('q-locked',!allDone());w.classList.toggle('q-ready',allDone())}
+}
+function complete(i){
+  clearTimers();done[i]=true;refreshRow();setProg(1);
+  var g=CFG.games[i];
+  arena.innerHTML='<div class="qdoneBig">'+g.icon+'</div><div class="qdoneTxt">'+g.doneText+'</div>';
+  msg.textContent=allDone()?CFG.finalHint:'还剩 '+(3-done.filter(Boolean).length)+' 个小玩法，接着玩吧';
+  goBtn.textContent=allDone()?'好啦，去看最后的惊喜 →':'继续 →';
+  goBtn.classList.add('show');
+  boom(70);fw(innerWidth*.5,innerHeight*.24);
+  [1046,1318,1568].forEach(function(f,j){later(function(){snd(f)},j*140)});
+  var hint=$('hint');if(hint)hint.textContent=allDone()?CFG.finalHint:'小玩法 '+(done.filter(Boolean).length)+'/3，继续加油';
+}
+function openGame(i){
+  clearTimers();cur=i;var g=CFG.games[i];
+  $('qTitle').textContent=g.icon+' '+g.title;
+  $('qDesc').textContent=g.desc;
+  msg.textContent='';goBtn.classList.remove('show');setProg(0);arena.innerHTML='';
+  back.classList.add('show');
+  BUILD[g.type](g,i);
+}
+
+/* final button waits until the three mini-games are done */
+document.addEventListener('click',function(e){
+  if(!document.body.classList.contains('started')||allDone())return;
+  var t=e.target.closest?e.target.closest('#wishBtn,#topperStar'):null;
+  if(!t)return;
+  e.preventDefault();e.stopPropagation();
+  var next=done.indexOf(false);
+  var hint=$('hint');if(hint)hint.textContent='先把三个小玩法玩完，最后的惊喜马上就来';
+  snd(880);openGame(next);
+},true);
+
+var BUILD={
+catch:function(g,i){
+  var caught=0;
+  msg.textContent='接住 0/'+g.need;
+  every(function(){
+    if(caught>=g.need)return;
+    var b=document.createElement('button');b.type='button';b.className='qfall';
+    b.textContent=g.items[Math.floor(Math.random()*g.items.length)];
+    b.style.left=(3+Math.random()*82)+'%';
+    b.style.animationDuration=(2.5+Math.random()*.9)+'s';
+    b.onclick=function(){
+      caught++;b.remove();snd(900+caught*70);boom(12);setProg(caught/g.need);
+      msg.textContent='接住 '+caught+'/'+g.need+(caught>=g.need?'':'，继续接');
+      if(caught>=g.need)complete(i);
+    };
+    b.addEventListener('animationend',function(){b.remove()});
+    arena.appendChild(b);
+  },620);
+},
+collect:function(g,i){
+  var got=0,cells=shuffle([0,1,2,3,4,5,6,7,8]).slice(0,g.need);
+  msg.textContent='点亮 0/'+g.need;
+  cells.forEach(function(c,k){
+    var b=document.createElement('button');b.type='button';b.className='qstar';
+    b.textContent=g.items[k%g.items.length];
+    b.style.left=(18+(c%3)*32)+'%';b.style.top=(20+Math.floor(c/3)*30)+'%';
+    b.style.fontSize=(30+Math.random()*10)+'px';
+    b.onclick=function(){
+      if(b.classList.contains('got'))return;
+      b.classList.add('got');b.textContent='✨';got++;snd(980+got*60);boom(10);
+      setProg(got/g.need);msg.textContent='点亮 '+got+'/'+g.need;
+      if(got>=g.need)later(function(){complete(i)},450);
+    };
+    arena.appendChild(b);
+  });
+},
+order:function(g,i){
+  var idx=0;
+  var chips=document.createElement('div');chips.className='qchips';
+  g.items.forEach(function(it){var s=document.createElement('span');s.className='qchip';s.textContent=it.label;chips.appendChild(s)});
+  arena.appendChild(chips);
+  function paintChips(){Array.prototype.forEach.call(chips.children,function(s,k){
+    s.className='qchip'+(k<idx?' ok':k===idx?' now':'')})}
+  paintChips();msg.textContent='按上面的顺序点';
+  var svg=null,lastPt=null;
+  if(g.lines){
+    svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+    svg.setAttribute('style','position:absolute;inset:0;width:100%;height:100%;pointer-events:none');
+    arena.appendChild(svg);
+  }
+  var pos=g.lines?[[16,30],[38,22],[60,34],[82,24],[68,66],[30,70]]:null;
+  var order=shuffle(g.items.map(function(_,k){return k}));
+  var grid=null;
+  if(!g.lines){grid=document.createElement('div');grid.className='qgrid';grid.style.height='calc(100% - 52px)';arena.appendChild(grid)}
+  order.forEach(function(k){
+    var it=g.items[k],b=document.createElement('button');b.type='button';
+    if(g.lines){
+      b.className='qstar';b.innerHTML=it.t+'<small>'+it.label+'</small>';
+      b.style.left=pos[k][0]+'%';b.style.top=pos[k][1]+'%';
+    }else{
+      b.className='qcell';b.innerHTML=it.t+(it.sub?'<small>'+it.sub+'</small>':'');
+    }
+    b.onclick=function(){
+      if(k!==idx){b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');snd(520);
+        msg.textContent='顺序不对哦，看上面亮起来的那个';return}
+      idx++;snd(900+idx*90);setProg(idx/g.items.length);paintChips();
+      if(g.lines){
+        b.classList.add('got');
+        var r=arena.getBoundingClientRect(),br=b.getBoundingClientRect();
+        var pt={x:br.left-r.left+br.width/2,y:br.top-r.top+br.height/2};
+        if(lastPt&&svg){
+          var ln=document.createElementNS('http://www.w3.org/2000/svg','line');
+          ln.setAttribute('x1',lastPt.x);ln.setAttribute('y1',lastPt.y);
+          ln.setAttribute('x2',pt.x);ln.setAttribute('y2',pt.y);
+          ln.setAttribute('stroke','#e0527e');ln.setAttribute('stroke-width','3');
+          ln.setAttribute('stroke-linecap','round');svg.appendChild(ln);
+        }
+        lastPt=pt;
+      }else b.classList.add('got');
+      msg.textContent=idx>=g.items.length?'排好啦':'对啦，接着点下一个';
+      if(idx>=g.items.length)later(function(){complete(i)},500);
+    };
+    (grid||arena).appendChild(b);
+  });
+},
+drag:function(g,i){
+  var placed=0;
+  msg.textContent='把下面的拖到对的位置上';
+  var slotsBox=document.createElement('div');slotsBox.className='qslots';arena.appendChild(slotsBox);
+  var slots=g.pieces.map(function(p){
+    var s=document.createElement('div');s.className='qslot';s.textContent=p.label;slotsBox.appendChild(s);return s;
+  });
+  var W=arena.clientWidth||324;
+  shuffle(g.pieces.map(function(_,k){return k})).forEach(function(k,di){
+    var p=g.pieces[k],b=document.createElement('button');b.type='button';b.className='qpiece';
+    b.innerHTML=p.e+'<small>'+p.label+'</small>';
+    var homeX=14+di*((W-28-76)/2),homeY=196;
+    b.style.left=homeX+'px';b.style.top=homeY+'px';
+    arena.appendChild(b);
+    var sx,sy,ox,oy,dragging=false,locked=false;
+    b.addEventListener('pointerdown',function(e){
+      if(locked)return;dragging=true;sx=e.clientX;sy=e.clientY;
+      ox=b.offsetLeft;oy=b.offsetTop;b.style.transition='none';b.style.zIndex=6;
+      try{b.setPointerCapture(e.pointerId)}catch(err){}
+    });
+    b.addEventListener('pointermove',function(e){
+      if(!dragging)return;
+      b.style.left=Math.max(0,Math.min(W-76,ox+e.clientX-sx))+'px';
+      b.style.top=Math.max(0,Math.min(224,oy+e.clientY-sy))+'px';
+    });
+    b.addEventListener('pointerup',function(){
+      if(!dragging)return;dragging=false;
+      var ar=arena.getBoundingClientRect(),sr=slots[k].getBoundingClientRect();
+      var cx=b.offsetLeft+38,cy=b.offsetTop+38;
+      var tx=sr.left-ar.left+sr.width/2,ty=sr.top-ar.top+sr.height/2;
+      b.style.transition='left .4s ease,top .4s ease';
+      if(Math.hypot(cx-tx,cy-ty)<64){
+        locked=true;b.classList.add('locked');
+        b.style.left=(tx-38)+'px';b.style.top=(ty-38)+'px';
+        slots[k].classList.add('filled');placed++;snd(960+placed*120);boom(14);
+        setProg(placed/g.pieces.length);
+        msg.textContent='放好 '+placed+'/'+g.pieces.length;
+        if(placed>=g.pieces.length)later(function(){complete(i)},550);
+      }else{
+        b.style.left=homeX+'px';b.style.top=homeY+'px';snd(540);
+        msg.textContent='这个位置不对，再试试别的框框';
+      }
+    });
+  });
+},
+sequence:function(g,i){
+  var seq=[],input=0,playing=false;
+  for(var k=0;k<g.len;k++)seq.push(Math.floor(Math.random()*g.pads.length));
+  var box=document.createElement('div');box.className='qpads';arena.appendChild(box);
+  var pads=g.pads.map(function(p,pi){
+    var b=document.createElement('button');b.type='button';b.className='qpad';
+    b.textContent=p.e;b.style.background=p.c;
+    b.onclick=function(){
+      if(playing)return;
+      flash(pi);
+      if(pi===seq[input]){
+        input++;setProg(input/seq.length);
+        msg.textContent='对啦 '+input+'/'+seq.length;
+        if(input>=seq.length)later(function(){complete(i)},500);
+      }else{
+        input=0;setProg(0);snd(480);
+        msg.textContent='记混啦，再看一遍顺序';
+        later(play,800);
+      }
+    };
+    box.appendChild(b);return b;
+  });
+  function flash(pi){
+    pads[pi].classList.add('flash');snd(720+pi*180);
+    later(function(){pads[pi].classList.remove('flash')},380);
+  }
+  function play(){
+    playing=true;input=0;msg.textContent='看好亮起来的顺序…';
+    seq.forEach(function(pi,k){later(function(){flash(pi)},500+k*620)});
+    later(function(){playing=false;msg.textContent='轮到你啦，按刚才的顺序点'},500+seq.length*620);
+  }
+  play();
+},
+charge:function(g,i){
+  var round=0,zones=[[66,88],[72,90]],val=0,holding=false,raf=null,startT=0;
+  var wrap=document.createElement('div');wrap.className='qchargeWrap';
+  wrap.innerHTML='<div class="qmeter"><div class="qzone"></div><div class="qfill"></div></div>'
+    +'<div style="font-size:44px;margin-top:22px">'+g.icon+'</div>'
+    +'<button class="qhold" type="button">按住蓄力，松手放炮</button>';
+  arena.appendChild(wrap);
+  var zone=wrap.querySelector('.qzone'),fillEl=wrap.querySelector('.qfill'),hold=wrap.querySelector('.qhold');
+  function paintZone(){zone.style.left=zones[round][0]+'%';zone.style.width=(zones[round][1]-zones[round][0])+'%'}
+  paintZone();msg.textContent='在金色区域里松手，成功 '+g.need+' 次';
+  function step(t){
+    if(!holding)return;
+    val=Math.min(100,(t-startT)/15);
+    fillEl.style.width=val+'%';
+    if(val>=100){holding=false;fail('蓄太满啦，提前一点松手');return}
+    raf=requestAnimationFrame(step);
+  }
+  function fail(t){val=0;fillEl.style.width='0%';snd(500);msg.textContent=t}
+  hold.addEventListener('pointerdown',function(e){
+    e.preventDefault();if(holding)return;holding=true;val=0;startT=performance.now();
+    try{hold.setPointerCapture(e.pointerId)}catch(err){}
+    raf=requestAnimationFrame(step);
+  });
+  hold.addEventListener('pointerup',function(){
+    if(!holding)return;holding=false;cancelAnimationFrame(raf);
+    if(val>=zones[round][0]&&val<=zones[round][1]){
+      round++;snd(1100);boom(40);fw(innerWidth*.5,innerHeight*.22);setProg(round/g.need);
+      fillEl.style.width='0%';val=0;
+      if(round>=g.need){later(function(){complete(i)},600)}
+      else{paintZone();msg.textContent='放响啦！再来一次，金色区域变窄了'}
+    }else fail(val<zones[round][0]?'松早啦，再多按一会儿':'过头啦，提前一点松手');
+  });
+},
+mash:function(g,i){
+  var n=0;
+  var wrap=document.createElement('div');wrap.style.textAlign='center';
+  wrap.innerHTML='<button class="qbig" type="button">'+g.stages[0]+'</button>'
+    +'<div style="font-weight:900;margin-top:14px" class="qstage">'+g.stageTexts[0]+'</div>';
+  arena.appendChild(wrap);
+  var big=wrap.querySelector('.qbig'),stage=wrap.querySelector('.qstage');
+  msg.textContent='点它 '+g.need+' 下';
+  big.onclick=function(){
+    n++;snd(760+n*45);setProg(n/g.need);
+    var si=Math.min(g.stages.length-1,Math.floor(n/g.need*g.stages.length));
+    big.textContent=g.stages[si];stage.textContent=g.stageTexts[si];
+    big.animate([{transform:'scale(1)'},{transform:'scale(1.14) rotate(-3deg)'},{transform:'scale(1)'}],{duration:260,easing:'ease-out'});
+    msg.textContent='捏了 '+n+'/'+g.need+' 下';
+    if(n>=g.need)later(function(){complete(i)},500);
+  };
+},
+match:function(g,i){
+  var deck=shuffle(g.items.concat(g.items)),first=null,lock=false,pairs=0;
+  var grid=document.createElement('div');grid.className='qgrid';arena.appendChild(grid);
+  msg.textContent='翻开两张，找一样的';
+  deck.forEach(function(em){
+    var b=document.createElement('button');b.type='button';b.className='qcard2';b.textContent='？';
+    b.onclick=function(){
+      if(lock||b.classList.contains('up')||b.classList.contains('matched'))return;
+      b.classList.add('up');b.textContent=em;snd(880);
+      if(!first){first={b:b,em:em};return}
+      if(first.em===em){
+        first.b.classList.add('matched');b.classList.add('matched');
+        first=null;pairs++;boom(16);snd(1250);setProg(pairs/g.items.length);
+        msg.textContent='配对成功 '+pairs+'/'+g.items.length;
+        if(pairs>=g.items.length)later(function(){complete(i)},550);
+      }else{
+        lock=true;var f=first;first=null;snd(520);
+        msg.textContent='不一样哦，记住它们的位置';
+        later(function(){f.b.classList.remove('up');f.b.textContent='？';
+          b.classList.remove('up');b.textContent='？';lock=false},750);
+      }
+    };
+    grid.appendChild(b);
+  });
+},
+scratch:function(g,i){
+  var wrap=document.createElement('div');wrap.className='qscratch';
+  wrap.innerHTML='<div class="qword"><b>'+g.word+'</b><span>'+g.sub+'</span></div><canvas width="300" height="170"></canvas>';
+  arena.appendChild(wrap);
+  msg.textContent='用手指刮开银色的地方';
+  var cv=wrap.querySelector('canvas'),ctx=cv.getContext('2d',{willReadFrequently:true});
+  var grad=ctx.createLinearGradient(0,0,300,170);
+  grad.addColorStop(0,'#f6c9d8');grad.addColorStop(.5,'#e58bb0');grad.addColorStop(1,'#f6c9d8');
+  ctx.fillStyle=grad;ctx.fillRect(0,0,300,170);
+  ctx.fillStyle='#8a2c52';ctx.font='900 24px sans-serif';ctx.textAlign='center';
+  ctx.fillText('🪙 刮 一 刮',150,92);
+  var down=false,doneScratch=false;
+  function pos(e){var r=cv.getBoundingClientRect();
+    return{x:(e.clientX-r.left)*300/r.width,y:(e.clientY-r.top)*170/r.height}}
+  function erase(e){var p=pos(e);ctx.globalCompositeOperation='destination-out';
+    ctx.beginPath();ctx.arc(p.x,p.y,27,0,6.29);ctx.fill()}
+  function check(){
+    if(doneScratch)return;
+    try{var d=ctx.getImageData(0,0,300,170).data,clear=0,total=0;
+      for(var k=3;k<d.length;k+=64){total++;if(d[k]===0)clear++}
+      setProg(Math.min(1,clear/total/.42));
+      if(clear/total>.42){doneScratch=true;later(function(){complete(i)},600)}
+    }catch(err){}
+  }
+  cv.addEventListener('pointerdown',function(e){down=true;try{cv.setPointerCapture(e.pointerId)}catch(err){}erase(e)});
+  cv.addEventListener('pointermove',function(e){if(down)erase(e)});
+  cv.addEventListener('pointerup',function(){down=false;check()});
+}
+};
+refreshRow();
+})();
+</script>
+
+<script>
+// photo from link params (uploaded to R2)
+(()=>{const q=new URLSearchParams(location.search);
+ const img=q.get('img');
+ if(img){const pi=document.getElementById('photoImg');if(pi){pi.setAttribute('href',img);
+  const orn=document.getElementById('photoOrn');if(orn)orn.style.display=''}}
+ [1,2,3].forEach(i=>{const u=q.get('p'+i);if(!u)return;
+  const ph=document.querySelector('#pol'+i+' .ph');if(ph){ph.innerHTML='';
+   const im=document.createElement('img');im.src=u;im.alt='';ph.appendChild(im);ph.style.padding='0'}});
+})();
+</script>
 </body></html>

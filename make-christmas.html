@@ -354,6 +354,8 @@ function buildParams(forPreview){
    if(dt<today)dt=new Date(y+1,m-1,d);
    q.set('open',dt.getFullYear()+'-'+timing)}}
  if(forPreview)q.set('photo','1');
+ if(window._imgUrl)q.set('img',window._imgUrl);
+ [1,2,3].forEach(i=>{if(window['_p'+i+'Url'])q.set('p'+i,window['_p'+i+'Url'])});
  return q;
 }
 function cardUrl(forPreview){
@@ -429,9 +431,10 @@ $('photoUp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)retur
   const sc=Math.min(1,520/Math.max(img.width,img.height));
   c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
   try{localStorage.setItem('cardPhoto',c.toDataURL('image/jpeg',.82))}catch(_){}
+  c.toBlob(b=>fetch('https://card-photo.douyinmain-coze-web-tests.workers.dev/upload',{method:'POST',body:b}).then(r=>r.json()).then(j=>{window._imgUrl=j.url;toast('📷 照片已上传，链接里能看到')}).catch(()=>toast('照片上传失败，链接不带照片')),'image/jpeg',.82);
   $('photoDel').style.display='';$('photoNote').style.display='';updatePreview(true)};
  img.src=URL.createObjectURL(f)});
-$('photoDel').onclick=()=>{localStorage.removeItem('cardPhoto');
+$('photoDel').onclick=()=>{window._imgUrl=null;localStorage.removeItem('cardPhoto');
  $('photoDel').style.display='none';$('photoNote').style.display='none';updatePreview(true)};
 if(localStorage.getItem('cardPhoto')){$('photoDel').style.display='';$('photoNote').style.display=''}
 [1,2,3].forEach(i=>{$('polUp'+i).addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
@@ -439,6 +442,7 @@ if(localStorage.getItem('cardPhoto')){$('photoDel').style.display='';$('photoNot
   const sc=Math.min(1,520/Math.max(img.width,img.height));
   c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
   try{localStorage.setItem('cardP'+i,c.toDataURL('image/jpeg',.82))}catch(_){}
+  c.toBlob(b=>fetch('https://card-photo.douyinmain-coze-web-tests.workers.dev/upload',{method:'POST',body:b}).then(r=>r.json()).then(j=>{window['_p'+i+'Url']=j.url}).catch(()=>{}),'image/jpeg',.82);
   toast('第'+i+'张拍立得已传上');updatePreview(true)};
  img.src=URL.createObjectURL(f)})});
 // mobile wizard: 1 pick (product thumbnails) -> 2 preview -> 3 write
