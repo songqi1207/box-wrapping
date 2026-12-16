@@ -22,6 +22,8 @@ border:1.5px solid #e3cf9f;overflow:hidden}
 .flip{position:absolute;top:0;right:0;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;
 transition:transform 1.05s cubic-bezier(.35,.1,.25,1);z-index:8}
 .flip.turned{transform:rotateY(-180deg)}
+.flip.turned .face.front{pointer-events:none}
+.flip:not(.turned) .face.back{pointer-events:none}
 .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;
 background:linear-gradient(160deg,#fffdf6,#f9efdb);border:1.5px solid #e3cf9f}
 .face.front{border-radius:4px 14px 14px 4px;border-left:none}
@@ -126,9 +128,9 @@ transition:transform .25s}
      <div class="en">MEMORIES</div>
      <div class="dear" style="font-size:24px">这个冬天的纪念</div>
      <div class="pols">
-       <div class="pol" data-e="🎄"><div class="ph">🎄</div><div id="cap1">圣诞快乐</div></div>
-       <div class="pol" data-e="⛄"><div class="ph">⛄</div><div id="cap2">一起过冬</div></div>
-       <div class="pol" data-e="🦌"><div class="ph">🦌</div><div id="cap3">好运常在</div></div>
+       <div class="pol" id="pol1" data-e="🎄"><div class="ph">🎄</div><div id="cap1">圣诞快乐</div></div>
+       <div class="pol" id="pol2" data-e="⛄"><div class="ph">⛄</div><div id="cap2">一起过冬</div></div>
+       <div class="pol" id="pol3" data-e="🦌"><div class="ph">🦌</div><div id="cap3">好运常在</div></div>
      </div>
      <div style="font-size:12.5px;color:#8a6a3b;margin-top:14px">点拍立得看看 · 再翻一页有惊喜</div>
    </div></div>
