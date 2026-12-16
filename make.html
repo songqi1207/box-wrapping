@@ -216,6 +216,15 @@ const FORMS=[
  {id:'valentine',e:'🌹',nm:'情人节告白信',ds:'收集心动值，结尾等 TA 点愿意',tag:'新',bg:'linear-gradient(160deg,#ffe3ec,#f8c8d8)',
   msg:['这封信写了很久，终于敢寄给你。'],wish:['不是一时兴起，是想了很久才敢说。'],
   timing:[['now','✨ 立即打开'],['02-14','🌹 情人节打开'],['05-20','💗 520 打开']]},
+ {id:'mother',e:'🌸',nm:'母亲节康乃馨',ds:'点开七朵花，藏一句谢谢',tag:'新',bg:'linear-gradient(160deg,#ffe3ec,#f8c8d8)',
+  msg:['妈妈，谢谢你把最好的都给了我。'],wish:['愿你身体健康，笑口常开，少操心。'],
+  timing:[['now','✨ 立即打开']]},
+ {id:'graduation',e:'🎓',nm:'毕业季青春册',ds:'点亮教室窗，抛起学士帽',tag:'新',bg:'linear-gradient(160deg,#e3ecfd,#c3d6f7)',
+  msg:['毕业快乐，前程似锦，江湖再见。'],wish:['愿你走出半生，归来仍是少年。'],
+  timing:[['now','✨ 立即打开']]},
+ {id:'wedding',e:'💒',nm:'婚礼邀请函',ds:'火漆请柬，点爱心送祝福',tag:'新',bg:'linear-gradient(160deg,#fdf0d5,#f0d9b5)',
+  msg:['诚邀您出席我们的婚礼，2027年5月20日，幸福酒店三楼宴会厅。'],wish:['愿执子之手，与子偕老。'],
+  timing:[['now','✨ 立即打开']]},
  {id:'paper',e:'✉️',nm:'纸质翻页卡',ds:'火漆信封，抽出雪夜卡片',tag:'',bg:'linear-gradient(160deg,#eef2fb,#dbe4f5)',
   msg:['雪落下来的时候，第一个想到你。'],wish:['愿你被这个冬天温柔以待。'],
   timing:[['now','✨ 立即打开']]},
@@ -233,7 +242,7 @@ const FORMS=[
   timing:[['now','✨ 立即打开']]},
 ];
 const CATS={christmas:'圣诞',particle:'圣诞',book:'圣诞',newyear:'新年',year2027:'新年',
-heart:'生日',pink:'生日',love:'表白',spring:'新年',valentine:'表白',paper:'通用',archive:'通用',collage:'通用',desktop:'通用'};
+heart:'生日',pink:'生日',love:'表白',spring:'新年',valentine:'表白',paper:'通用',archive:'通用',collage:'通用',desktop:'通用',mother:'通用',graduation:'通用',wedding:'通用'};
 FORMS.forEach(f=>f.cat=CATS[f.id]);
 const BGMS={'圣诞':[['chuxue','🎄 祝你圣诞快乐'],['christmas','🎀 装饰大厅'],['merry','🔔 铃儿响叮当']],
 '生日':[['meng','🎂 Make A Wish · 音乐盒版'],['birthday','🍰 Another Piece of the Cake · 音乐盒版'],['guofeng','🏮 国风祝寿 · 音乐盒版']],
@@ -265,11 +274,11 @@ function renderGallery(){gallery.innerHTML='';
 renderGallery();
 function chips(el,arr,target){el.innerHTML='';arr.forEach(t=>{const c=document.createElement('button');
  c.className='chip';c.textContent='💡 '+t;c.onclick=()=>{$(target).value=t;updatePreview()};el.appendChild(c)})}
-const NEEDS={wish:['christmas','newyear','love','year2027','particle','book','heart','spring','valentine'],
-cap:['christmas','newyear','love','year2027','particle','book','collage','spring','valentine'],
-time:['christmas','newyear','love','year2027','particle','book','spring','valentine'],
-photo:['christmas','newyear','year2027','love','spring','valentine'],
-bgm:['christmas','heart','newyear','year2027','love','spring','valentine']};
+const NEEDS={wish:['christmas','newyear','love','year2027','particle','book','heart','spring','valentine','mother','graduation','wedding'],
+cap:['christmas','newyear','love','year2027','particle','book','collage','spring','valentine','mother','graduation','wedding'],
+time:['christmas','newyear','love','year2027','particle','book','spring','valentine','mother','graduation','wedding'],
+photo:['christmas','newyear','year2027','love','spring','valentine','mother','graduation','wedding'],
+bgm:['christmas','heart','newyear','year2027','love','spring','valentine','mother','graduation','wedding']};
 function applyNeeds(){$('wishRow').style.display=NEEDS.wish.includes(form.id)?'':'none';
  $('capRow').style.display=NEEDS.cap.includes(form.id)?'':'none';
  $('timeRow').style.display=NEEDS.time.includes(form.id)?'':'none';
