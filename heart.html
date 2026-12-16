@@ -293,7 +293,7 @@ document.getElementById('blowBtn').onclick=function(){
 function buildCylinders(){
  document.querySelectorAll('.gLayer').forEach(layer=>{
   layer.querySelectorAll('.panel3d,.top3d').forEach(e=>e.remove());
-  const w=layer.offsetWidth||250,r=w/2,N=16,pw=2*Math.PI*r/N+2;
+  const w=layer.classList.contains('gl3')?144:layer.classList.contains('gl2')?196:250,r=w/2,N=16,pw=2*Math.PI*r/N+2;
   const top=document.createElement('div');top.className='top3d';
   top.style.width=w+'px';top.style.height=w+'px';
   top.style.transform=`translate(-50%,-50%) rotateX(90deg)`;
