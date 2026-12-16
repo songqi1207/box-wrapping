@@ -457,6 +457,8 @@ document.getElementById('photoInput').addEventListener('change',e=>{
  const r=new FileReader();r.onload=()=>{document.getElementById('photoImg').setAttribute('href',r.result);
   document.getElementById('photoOrn').style.display='';
   document.getElementById('photoRemove').style.display=''};r.readAsDataURL(f)});
+try{const _ph=localStorage.getItem('cardPhoto');if(_ph){document.getElementById('photoImg').setAttribute('href',_ph);
+ document.getElementById('photoOrn').style.display=''}}catch(_){}
 document.getElementById('photoRemove').onclick=()=>{
  document.getElementById('photoOrn').style.display='none';
  document.getElementById('photoRemove').style.display='none';

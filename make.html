@@ -102,7 +102,6 @@ body[data-step="2"] .steps,body[data-step="3"] .steps{margin:8px 0 12px}
 <div class="top"><div class="en">HANDMADE E-CARDS</div>
 <h1>定制你的<b>电子贺卡</b></h1>
 <p>选一款，写上名字和祝福，生成链接发给 TA —— 点开就能玩，不用下载、不用注册。</p></div>
-<div class="steps"><span><b>1</b> 选款式</span><span><b>2</b> 看预览</span><span><b>3</b> 填写发链接</span></div>
 
 <div class="layout"><div>
 <div class="panel" id="panelPick"><h2><i>1</i> 选一款贺卡</h2><p class="sub">点任意一款，右边手机里就是 TA 打开的样子，可以直接点着玩。</p>
@@ -116,15 +115,15 @@ body[data-step="2"] .steps,body[data-step="3"] .steps{margin:8px 0 12px}
 <label>祝福语 <small>· 藏在礼物/信里，TA 拆开才看到</small></label>
 <textarea id="msg" maxlength="80" placeholder="写一句只对 TA 说的话"></textarea>
 <div class="chips" id="msgChips"></div>
-<label>结尾的话 <small>· 许愿/翻到最后出现</small></label>
+<div id="wishRow"><label>结尾的话 <small>· 许愿/翻到最后出现</small></label>
 <textarea id="wish" maxlength="80" placeholder="最后一句，收个尾"></textarea>
-<div class="chips" id="wishChips"></div>
-<label>拍立得小字 <small>· 三张照片下面的字</small></label>
+<div class="chips" id="wishChips"></div></div>
+<div id="capRow"><label>拍立得小字 <small>· 三张照片下面的字</small></label>
 <div class="grid3">
 <input id="c1" maxlength="10" placeholder="第一张">
 <input id="c2" maxlength="10" placeholder="第二张">
 <input id="c3" maxlength="10" placeholder="第三张">
-</div>
+</div></div>
 <div id="themeRow" style="display:none"><label>翻书款节日主题</label>
 <div class="opts" id="themes">
 <button class="opt on" data-theme="birthday">🎂 生日</button>
@@ -133,7 +132,12 @@ body[data-step="2"] .steps,body[data-step="3"] .steps{margin:8px 0 12px}
 <button class="opt" data-theme="newyear">🧧 新年</button>
 <button class="opt" data-theme="thanks">🌷 感谢</button>
 </div></div>
-<label>背景音乐 <small>· 抖音热门款，音乐盒版</small></label>
+<label>你们的照片 <small>· 可选，挂到贺卡上</small></label>
+<div class="opts"><label class="opt" for="photoUp" style="display:inline-block">📷 上传照片</label>
+<input type="file" id="photoUp" accept="image/*" hidden>
+<button class="opt" id="photoDel" style="display:none">取下照片</button></div>
+<p class="note" id="photoNote" style="text-align:left;margin-top:6px;display:none">照片已挂上预览。发给 TA 的链接里带不了照片文件，照片版私信定制。</p>
+<label>背景音乐 <small>· 点一下试听，再点停</small></label>
 <div class="opts" id="bgms"></div>
 <div id="cakeRow" style="display:none">
 <label>🎂 先把蛋糕装饰好 <small>· 你装饰完再发，TA 打开就是成品</small></label>
@@ -148,9 +152,9 @@ body[data-step="2"] .steps,body[data-step="3"] .steps{margin:8px 0 12px}
 <button class="opt" data-v="5">5 根</button><button class="opt" data-v="0">不要</button></div>
 <label>写在蛋糕上的字</label><input id="ctext" maxlength="12" placeholder="比如：生日快乐">
 </div>
-<label>什么时候能打开</label>
+<div id="timeRow"><label>什么时候能打开</label>
 <div class="opts" id="timings"></div>
-<p class="note" style="text-align:left;margin-top:10px">选了节日当天，TA 提前点开只会看到倒计时，到日子才解锁。</p>
+<p class="note" style="text-align:left;margin-top:10px">选了节日当天，TA 提前点开只会看到倒计时，到日子才解锁。</p></div>
 </div>
 <p class="note">想换你们的合照、加专属音乐、改成你们的故事？私信「贺卡」定制，照片只在你手机里处理。</p>
 </div>
@@ -250,14 +254,20 @@ function renderGallery(){gallery.innerHTML='';
 renderGallery();
 function chips(el,arr,target){el.innerHTML='';arr.forEach(t=>{const c=document.createElement('button');
  c.className='chip';c.textContent='💡 '+t;c.onclick=()=>{$(target).value=t;updatePreview()};el.appendChild(c)})}
-function renderFormBits(){
+const NEEDS={wish:['christmas','newyear','love','year2027','particle','book','heart'],
+cap:['christmas','newyear','love','year2027','particle','book','collage'],
+time:['christmas','newyear','love','year2027','particle','book']};
+function applyNeeds(){$('wishRow').style.display=NEEDS.wish.includes(form.id)?'':'none';
+ $('capRow').style.display=NEEDS.cap.includes(form.id)?'':'none';
+ $('timeRow').style.display=NEEDS.time.includes(form.id)?'':'none'}
+function renderFormBits(){applyNeeds();
  $('pvName').textContent=form.nm;$('barForm').textContent=form.e+' '+form.nm;
  $('themeRow').style.display=form.id==='pink'?'block':'none';
  $('cakeRow').style.display=form.id==='heart'?'block':'none';
  const bg=$('bgms');bg.innerHTML='';
  BGMS[form.cat].forEach(([v,label])=>{const b=document.createElement('button');
   b.className='opt'+(v===bgm?' on':'');b.textContent=label;
-  b.onclick=()=>{bgm=v;renderFormBits();updatePreview(true)};bg.appendChild(b)});
+  b.onclick=()=>{const same=bgm===v&&bgmPlaying;bgm=v;renderFormBits();updatePreview(true);same?stopBgm():playBgm(v)};bg.appendChild(b)});
  chips($('msgChips'),form.msg,'msg');chips($('wishChips'),form.wish,'wish');
  const tm=$('timings');tm.innerHTML='';
  form.timing.forEach(([v,label])=>{const b=document.createElement('button');
@@ -328,6 +338,31 @@ addEventListener('resize',fitPreview);
  $('cakeColors').appendChild(b)});
 $('ctext').addEventListener('input',()=>updatePreview());
 renderFormBits();updatePreview(true);fitPreview();setTimeout(fitPreview,300);
+// bgm preview: only plays after user picks
+let actx=null,bgmTimer=null,bgmPlaying=false;
+const TUNES={chuxue:[659,587,523,587,659,784,659],christmas:[523,659,784,659,587,523],merry:[659,659,659,659,659,659],
+meng:[523,587,659,587,523,440],birthday:[392,392,440,392,523,494],guofeng:[523,587,659,784,880,784],
+gongxi:[523,523,659,784,659,523],xinnianhao:[659,784,880,784,659,587],xindong:[659,784,659,587,523,587],musicbox:[784,659,587,523,587,659]};
+function stopBgm(){bgmPlaying=false;clearInterval(bgmTimer)}
+function playBgm(id){stopBgm();if(id==='none'||!TUNES[id])return;
+ actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();
+ const notes=TUNES[id];let i=0;bgmPlaying=true;
+ const tick=()=>{if(!bgmPlaying)return;const o=actx.createOscillator(),g=actx.createGain();
+  o.type='sine';o.frequency.value=notes[i%notes.length];i++;
+  g.gain.setValueAtTime(.16,actx.currentTime);g.gain.exponentialRampToValueAtTime(.001,actx.currentTime+.55);
+  o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.6)};
+ tick();bgmTimer=setInterval(tick,420)}
+// photo upload: compress, keep in this browser, cards pick it up
+$('photoUp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
+ const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
+  const sc=Math.min(1,520/Math.max(img.width,img.height));
+  c.width=img.width*sc;c.height=img.height*sc;c.getContext('2d').drawImage(img,0,0,c.width,c.height);
+  try{localStorage.setItem('cardPhoto',c.toDataURL('image/jpeg',.82))}catch(_){}
+  $('photoDel').style.display='';$('photoNote').style.display='';updatePreview(true)};
+ img.src=URL.createObjectURL(f)});
+$('photoDel').onclick=()=>{localStorage.removeItem('cardPhoto');
+ $('photoDel').style.display='none';$('photoNote').style.display='none';updatePreview(true)};
+if(localStorage.getItem('cardPhoto')){$('photoDel').style.display='';$('photoNote').style.display=''}
 // mobile wizard: 1 pick (product thumbnails) -> 2 preview -> 3 write
 let step=1;const isMobile=()=>innerWidth<=820;
 function setStep(n){step=n;document.body.dataset.step=n;
