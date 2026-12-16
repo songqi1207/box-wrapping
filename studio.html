@@ -22,7 +22,8 @@ h1{font-size:28px;line-height:1.35;margin-bottom:10px}
 .age{font-size:64px;font-weight:900;color:#e0526e;line-height:1}
 .polaroid{position:relative;width:260px;background:#fff;padding:14px 14px 46px;border-radius:6px;box-shadow:0 16px 36px rgba(150,80,60,.3);transform:rotate(-2deg);margin-top:18px}
 .polaroid .ph{height:260px;background:linear-gradient(160deg,#ffe3ec,#cfe4ff);display:flex;align-items:center;justify-content:center;font-size:100px;overflow:hidden;border-radius:3px;position:relative}
-.polaroid .ph img{width:100%;height:100%;object-fit:cover}
+.polaroid .ph img{width:100%;height:100%;object-fit:cover;pointer-events:none}
+.polaroid .ph{touch-action:manipulation;cursor:pointer}
 .polaroid .cap{position:absolute;left:0;right:0;bottom:12px;font-size:15px;font-weight:800}
 .sticker{position:absolute;font-size:44px;transform:translate(-50%,-50%);cursor:grab;touch-action:none;z-index:3;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
 .tray{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px;max-width:340px}
@@ -150,11 +151,15 @@ let sel=null,placed=0;const tray=document.getElementById('tray'),polPh=document.
 STICKERS.forEach(s=>{const b=document.createElement('button');b.textContent=s;
  b.onclick=()=>{sel=s;[...tray.children].forEach(x=>x.classList.remove('sel'));b.classList.add('sel')};
  tray.appendChild(b)});
-polPh.onclick=e=>{if(!sel||e.target.classList.contains('sticker'))return;
+function placeSticker(x,y){if(!sel)return;
  const r=polPh.getBoundingClientRect(),st=document.createElement('div');
  st.className='sticker';st.textContent=sel;
- st.style.left=(e.clientX-r.left)+'px';st.style.top=(e.clientY-r.top)+'px';
- polPh.appendChild(st);placed++;updateStickerBtn();dragSticker(st)};
+ st.style.left=Math.max(24,Math.min(r.width-24,x-r.left))+'px';
+ st.style.top=Math.max(24,Math.min(r.height-24,y-r.top))+'px';
+ polPh.appendChild(st);placed++;updateStickerBtn();dragSticker(st)}
+polPh.addEventListener('pointerdown',e=>{
+ if(e.target.classList&&e.target.classList.contains('sticker'))return;
+ if(sel){e.preventDefault();placeSticker(e.clientX,e.clientY)}});
 function updateStickerBtn(){const b=document.getElementById('stickerDone');
  b.textContent=placed>=3?'贴好了，继续 →':'贴好了（'+placed+'/3）';b.disabled=placed<3}
 function dragSticker(st){let sx,sy,ox,oy;
@@ -222,4 +227,6 @@ document.getElementById('posterBtn').onclick=()=>{
  words.forEach((ch,i)=>{line+=ch;if(line.length>=16||i===words.length-1){g.fillText(line,540,y);y+=72;line=''}});
  if(from){g.fillStyle='#ffd98a';g.font='bold 46px "PingFang SC",sans-serif';g.fillText('—— '+from,540,y+60)}
  const a=document.createElement('a');a.download='生日海报.png';a.href=cv.toDataURL('image/png');a.click()};
-</script></body></html>
+</script>
+
+</body></html>
