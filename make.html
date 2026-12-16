@@ -180,7 +180,8 @@ body[data-step="2"] .steps,body[data-step="3"] .steps{margin:8px 0 12px}
 <div class="big">💌</div><h3>贺卡做好啦</h3>
 <p>链接已经复制好了，粘贴发给 TA 就行。<br>TA 点开就能拆、能玩、能许愿。</p>
 <div class="linkBox" id="linkBox"></div>
-<button class="btn" id="copyAgain">再复制一次链接</button>
+<a class="btn" id="openCard" target="_blank" rel="noopener" style="display:block;text-decoration:none">👀 打开贺卡看看</a>
+<button class="btn ghost" id="copyAgain">再复制一次链接</button>
 <button class="btn ghost" id="copyWords">复制发给 TA 的话</button>
 <button class="btn ghost" onclick="document.getElementById('doneModal').classList.remove('show')">继续改一改</button>
 </div></div>
@@ -229,7 +230,7 @@ const FORMS=[
 const CATS={christmas:'圣诞',particle:'圣诞',book:'圣诞',newyear:'新年',year2027:'新年',
 heart:'生日',pink:'生日',love:'表白',paper:'通用',archive:'通用',collage:'通用',desktop:'通用'};
 FORMS.forEach(f=>f.cat=CATS[f.id]);
-const BGMS={'圣诞':[['chuxue','❄️ 初雪'],['christmas','🎄 Christmas'],['merry','🔔 Merry Christmas']],
+const BGMS={'圣诞':[['chuxue','🎄 祝你圣诞快乐'],['christmas','🎀 装饰大厅'],['merry','🔔 铃儿响叮当']],
 '生日':[['meng','🎂 Make A Wish · 音乐盒版'],['birthday','🍰 Another Piece of the Cake · 音乐盒版'],['guofeng','🏮 国风祝寿 · 音乐盒版']],
 '新年':[['gongxi','🧧 恭喜发财'],['xinnianhao','🎶 新年好']],
 '表白':[['xindong','💗 心动旋律'],['musicbox','🎵 音乐盒']],
@@ -324,7 +325,7 @@ let toastT;function toast(s){const el=$('toast');el.textContent=s;el.classList.a
  clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2200)}
 $('gen').onclick=async()=>{
  const url=cardUrl(false);
- $('linkBox').textContent=url;
+ $('linkBox').textContent=url;$('openCard').href=url;
  $('doneModal').classList.add('show');
  try{await navigator.clipboard.writeText(url);toast('💌 链接已复制')}catch(e){}
  $('copyAgain').onclick=async()=>{try{await navigator.clipboard.writeText(url);
@@ -353,9 +354,18 @@ $('ctext').addEventListener('input',()=>updatePreview());
 renderFormBits();updatePreview(true);fitPreview();setTimeout(fitPreview,300);
 // bgm preview: only plays after user picks
 let actx=null,bgmTimer=null;
-const TUNES={chuxue:[659,587,523,587,659,784,659],christmas:[523,659,784,659,587,523],merry:[659,659,659,659,659,659],
-meng:[523,587,659,587,523,440],birthday:[392,392,440,392,523,494],guofeng:[523,587,659,784,880,784],
-gongxi:[523,523,659,784,659,523],xinnianhao:[659,784,880,784,659,587],xindong:[659,784,659,587,523,587],musicbox:[784,659,587,523,587,659]};
+const F={C:523.25,D:587.33,E:659.25,F:698.46,G:783.99,A:880,B:987.77,C6:1046.5,G4:392,A4:440,B4:493.88};
+const seq=a=>a.map(([n,d])=>[F[n],d]);
+const TUNES={chuxue:seq([['G',1],['C',1],['C',.5],['D',.5],['C',.5],['B',.5],['A',1],['A',1],['D',1],['D',.5],['E',.5],['D',.5],['C',.5],['B',1],['B',1],['E',1],['E',.5],['F',.5],['E',.5],['D',.5],['C',1],['A',1],['G',.5],['G',.5],['A',1],['D',1],['B',1],['C',2]]),
+christmas:seq([['G',1],['F',.5],['E',.5],['D',1],['E',1],['F',1],['D',1],['E',1],['F',.5],['E',.5],['D',1],['C',1],['B',1],['C',1],['D',1],['G',2]]),
+merry:seq([['E',1],['E',1],['E',2],['E',1],['E',1],['E',2],['E',1],['G',1],['C',1.5],['D',.5],['E',4],['F',1],['F',1],['F',1.5],['F',.5],['F',1],['E',1],['E',.5],['E',.5],['E',1],['D',1],['D',1],['E',1],['D',2],['G',2]]),
+meng:seq([['E',1],['G',1],['A',2],['G',1],['E',1],['D',2],['C',1],['D',1],['E',3]]),
+birthday:seq([['G4',.75],['G4',.25],['A4',1],['G4',1],['C',1],['B4',2],['G4',.75],['G4',.25],['A4',1],['G4',1],['D',1],['C',2]]),
+guofeng:seq([['C',.5],['D',.5],['E',.5],['G',.5],['A',1],['G',.5],['E',.5],['D',.5],['C',1],['D',.5],['E',.5],['D',.5],['C',2]]),
+gongxi:seq([['C',1],['C',1],['E',1],['G',1],['E',1],['C',2],['D',1],['E',1],['G',1],['E',1],['D',2]]),
+xinnianhao:seq([['E',1],['G',1],['A',1],['G',1],['E',1],['D',1],['C',2],['D',1],['E',1],['D',1],['C',2]]),
+xindong:seq([['E',1],['G',1],['E',1],['D',1],['C',1],['D',2],['E',1],['G',1],['A',1],['G',1],['E',2]]),
+musicbox:seq([['G',1],['E',1],['D',1],['C',1],['D',1],['E',2],['G',1],['E',1],['D',1],['C',2]])};
 function stopBgm(){bgmPlaying=false;clearInterval(bgmTimer)}
 function playBgm(id){stopBgm();if(id==='none'||!TUNES[id])return;
  actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume();
@@ -365,11 +375,11 @@ function playBgm(id){stopBgm();if(id==='none'||!TUNES[id])return;
   o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(vol,t0);
   g.gain.exponentialRampToValueAtTime(.001,t0+dur);
   o.connect(g).connect(actx.destination);o.start(t0);o.stop(t0+dur+.05)};
- const tick=()=>{if(!bgmPlaying)return;const f=notes[i%notes.length];
+ const tick=()=>{if(!bgmPlaying)return;const [f,beats]=notes[i%notes.length];
   tone(f,.15,.7);tone(f*2,.035,.45);tone(f*3,.015,.3);
   if(i%4===0){const r=roots[(i/4)%4];tone(r,.09,1.7);tone(r*1.5,.05,1.3,.42);tone(r*2,.04,1.1,.84)}
   i++};
- tick();bgmTimer=setInterval(tick,420)}
+ const step=()=>{if(!bgmPlaying)return;tick();bgmTimer=setTimeout(step,notes[(i-1+notes.length)%notes.length][1]*340)};step()}
 // photo upload: compress, keep in this browser, cards pick it up
 $('photoUp').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;
  const img=new Image();img.onload=()=>{const c=document.createElement('canvas');
