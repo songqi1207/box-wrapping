@@ -365,7 +365,7 @@ function cardUrl(forPreview){
 let pvTimer=null,lastPv='';
 function updatePreview(now){
  clearTimeout(pvTimer);
- const go=()=>{const u=cardUrl(true);if(u!==lastPv){lastPv=u;$('pv').src=u}
+ const go=()=>{const u=cardUrl(true);if(now||u!==lastPv){lastPv=u;$('pv').src=u+(u.includes('?')?'&':'?')+'_r='+Date.now()}
   const n=$('name').value.trim();
   $('barTo').textContent=n?('送给 '+n+'，专属链接一键生成'):'填上名字，就是专属的了'};
  if(now)go();else pvTimer=setTimeout(go,650);
