@@ -385,7 +385,8 @@ $('openPv').onclick=()=>window.open(cardUrl(true),'_blank');
 let toastT;function toast(s){const el=$('toast');el.textContent=s;el.classList.add('show');
  clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('show'),2200)}
 $('gen').onclick=async()=>{
- const url=cardUrl(false);
+ const raw=cardUrl(false);
+ const url='https://card-photo.douyinmain-coze-web-tests.workers.dev/s?u='+encodeURIComponent(raw)+'&n='+encodeURIComponent($('name').value.trim()||'你')+'&t='+encodeURIComponent(form.nm);
  $('openCard').href=url;
  $('doneModal').classList.add('show');
  try{await navigator.clipboard.writeText(url);toast('💌 链接已复制')}catch(e){}
