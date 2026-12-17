@@ -332,10 +332,10 @@ function renderFormBits(){applyNeeds();
   b.className='opt'+(v===bgm?' on':'');b.textContent=(bgmPlaying&&v===bgm?'▶ 播放中 · ':'')+label;
   b.onclick=()=>{const same=bgm===v&&bgmPlaying;bgm=v;renderFormBits();updatePreview(true);same?stopBgm():playBgm(v);renderFormBits()};bg.appendChild(b)});
  chips($('msgChips'),form.msg,'msg');chips($('wishChips'),form.wish,'wish');
- const tm=$('timings');tm.innerHTML='';
+ const tm=$('timings');if(tm){tm.innerHTML='';
  form.timing.forEach(([v,label])=>{const b=document.createElement('button');
   b.className='opt'+(v===timing?' on':'');b.textContent=label;
-  b.onclick=()=>{timing=v;renderFormBits()};tm.appendChild(b)});
+  b.onclick=()=>{timing=v;renderFormBits()};tm.appendChild(b)})}
 }
 document.querySelectorAll('#themes .opt').forEach(b=>b.onclick=()=>{
  document.querySelectorAll('#themes .opt').forEach(x=>x.classList.remove('on'));
@@ -460,21 +460,6 @@ if(localStorage.getItem('cardPhoto')){$('photoDel').style.display='';$('photoNot
   c.toBlob(b=>fetch('https://card-photo.douyinmain-coze-web-tests.workers.dev/upload',{method:'POST',body:b}).then(r=>r.json()).then(j=>{window['_p'+i+'Url']=j.url}).catch(()=>{}),'image/jpeg',.82);
   toast('第'+i+'张拍立得已传上');updatePreview(true)};
  img.src=URL.createObjectURL(f)})});
-// mobile wizard: 1 pick (product thumbnails) -> 2 preview -> 3 write
-let step=1;const isMobile=()=>innerWidth<=820;
-function setStep(n){step=n;document.body.dataset.step=n;
- if(isMobile()){window.scrollTo({top:0});
-  $('openPv').textContent=n===1?'全屏预览':'← 上一步';
-  $('gen').textContent=n===1?'选好了，看预览 →':n===2?'就这款，去填写 →':'💌 生成链接发给 TA';
-  if(n===2){fitPreview();updatePreview(true)}}}
-document.body.dataset.step=1;
-const _gen=$('gen').onclick,_open=$('openPv').onclick;
-$('gen').onclick=e=>{if(isMobile()&&step<3){setStep(step+1);return}_gen(e)};
-$('openPv').onclick=e=>{if(isMobile()&&step>1){setStep(step-1);return}_open(e)};
-gallery.addEventListener('click',()=>{if(isMobile())setTimeout(()=>setStep(2),60)});
-addEventListener('resize',()=>{if(!isMobile()){$('gen').textContent='💌 生成链接发给 TA';$('openPv').textContent='全屏预览'}});
-if(isMobile())setStep(1);
-
 // voice message record + upload
 (()=>{let mr,chunks=[],blob=null;
  const btn=$('recBtn'),note=$('recNote');
@@ -495,5 +480,51 @@ if(isMobile())setStep(1);
  $('recPlay').onclick=()=>{if(blob)new Audio(URL.createObjectURL(blob)).play()};
  $('recDel').onclick=()=>{window._voiceUrl=null;blob=null;btn.textContent='🎙️ 开始录音';
   note.textContent='';$('recPlay').style.display='none';$('recDel').style.display='none'};
+})();
+</script>
+<script>
+// mobile wizard (independent block: runs even if main script errors later)
+// 1 pick -> 2 preview -> 3 write; desktop keeps side-by-side layout
+(function(){
+ var gen=document.getElementById('gen'),back=document.getElementById('openPv'),
+     gallery=document.getElementById('gallery');
+ if(!gen||!back)return;
+ var step=1;
+ var isMobile=function(){return window.innerWidth<=820};
+ var origGen=gen.onclick,origOpen=back.onclick;
+ function setStep(n){
+  step=Math.max(1,Math.min(3,n));
+  document.body.dataset.step=step;
+  if(!isMobile())return;
+  window.scrollTo({top:0});
+  back.textContent='← 上一步';
+  back.disabled=(step===1);
+  back.style.opacity=step===1?'.45':'';
+  gen.textContent=step===1?'选好了，看预览 →':
+   step===2?'就这款，去填写 →':'💌 生成链接发给 TA';
+  if(step===2){try{fitPreview()}catch(_){}try{updatePreview(true)}catch(_){}}
+ }
+ function desktopLabels(){
+  back.disabled=false;back.style.opacity='';
+  back.textContent='全屏预览';
+  gen.textContent='💌 生成链接发给 TA';
+ }
+ gen.onclick=function(e){
+  if(isMobile()&&step<3){setStep(step+1);return}
+  if(origGen)return origGen.call(gen,e);
+ };
+ back.onclick=function(e){
+  if(isMobile()){if(step>1)setStep(step-1);return}
+  if(origOpen)return origOpen.call(back,e);
+ };
+ if(gallery)gallery.addEventListener('click',function(e){
+  if(isMobile()&&e.target.closest&&e.target.closest('.tile'))
+   setTimeout(function(){setStep(2)},60);
+ });
+ window.addEventListener('resize',function(){
+  if(isMobile())setStep(step);else desktopLabels();
+ });
+ document.body.dataset.step=1;
+ if(isMobile())setStep(1);else desktopLabels();
 })();
 </script></body></html>
