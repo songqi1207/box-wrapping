@@ -139,7 +139,7 @@ h1{color:#8a4b1d}h1 .gold{color:#c96a2e}
   <span class="chip" id="countChip">🍪 圣诞快乐</span>
   <span style="display:flex;gap:8px">
    <button class="pillbtn" id="musicBtn">♪ 音乐</button>
-   <button class="pillbtn" id="posterBtn">🖼️ 存图</button>
+   
   </span>
  </div>
  <h1><span id="toName">你</span>，<span class="gold">圣诞快乐</span></h1>
@@ -330,7 +330,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('button')||e.target.closest('.modal')||e.target.closest('.overlay')||e.target.closest('input'))return;
  firework(e.clientX,e.clientY);chime(1200+Math.random()*600);
 });
-$('posterBtn').onclick=()=>{drawPoster();burst(40)};
+const _pb2=$('posterBtn');if(_pb2)_pb2.onclick=()=>{drawPoster();burst(40)};
 // scratch card
 let scratchDone=false;
 $('scratchBtn').onclick=()=>{

@@ -149,7 +149,7 @@ body.started .fu{animation:fuPulse 2.4s ease-in-out infinite}
   <button class="gift g2" data-gift="1"><span class="bow">🍊</span><span class="lid"></span><span class="box"></span><span class="tag">还有我</span></button>
   <button class="gift g3" data-gift="2"><span class="bow">🧧</span><span class="lid"></span><span class="box"></span><span class="tag">别落下</span></button>
  </div>
- <div class="actions"><button class="bigbtn" id="wishBtn">🏮 摇一摇抽好运签</button><button class="pillbtn" id="posterBtn">🖼️ 存成图片</button></div>
+ <div class="actions"><button class="bigbtn" id="wishBtn">🏮 摇一摇抽好运签</button></div>
  <p class="hint" id="hint">拆开红包信封，过个热闹年</p>
 </div>
 <div class="overlay" id="startOverlay"><div class="card">
@@ -307,7 +307,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('button')||e.target.closest('.modal')||e.target.closest('.overlay')||e.target.closest('input'))return;
  firework(e.clientX,e.clientY);chime(1200+Math.random()*600);
 });
-$('posterBtn').onclick=()=>{drawPoster();burst(40)};
+const _pb2=$('posterBtn');if(_pb2)_pb2.onclick=()=>{drawPoster();burst(40)};
 
 
 GIFTS[2].x=msg||'凭这张券，\n可以兑换一顿年夜饭，或者一个大红包。';

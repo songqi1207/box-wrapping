@@ -179,7 +179,7 @@ h1{color:#8a4b2a}h1 .gold{color:#c2543f}
   <span class="chip" id="countChip">📮 情书邮局</span>
   <span style="display:flex;gap:8px">
    <button class="pillbtn" id="musicBtn">♪ 音乐</button>
-   <button class="pillbtn" id="posterBtn">🖼️ 存图</button>
+   
   </span>
  </div>
  <h1><span id="toName">你</span>，<span class="gold">有你的信</span></h1>
@@ -373,7 +373,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('button')||e.target.closest('.modal')||e.target.closest('.overlay')||e.target.closest('input')||e.target.closest('canvas'))return;
  firework(e.clientX,e.clientY);chime(1200+Math.random()*600);
 });
-$('posterBtn').onclick=()=>{drawPoster();burst(40)};
+const _pb2=$('posterBtn');if(_pb2)_pb2.onclick=()=>{drawPoster();burst(40)};
 
 GIFTS[2].x=msg||'凭这张券，\n可以兑换一封手写回信，或者一次见面。';
 $('startTitle').textContent='给 '+name+' 的一封信';

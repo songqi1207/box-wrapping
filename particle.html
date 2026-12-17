@@ -52,7 +52,7 @@ body{font-family:"PingFang SC","Microsoft YaHei",sans-serif;background:#060b1e;c
 <button class="giftBtn" data-i="0" style="left:27%">🎁</button><button class="giftBtn" data-i="1" style="left:50%">🎁</button><button class="giftBtn" data-i="2" style="left:73%">🎁</button>
 <div id="hint">拖一拖转动圣诞树 · 点天空放烟花 · 点树下礼物</div>
 <div class="dock">
-<button id="themeBtn">🎨 换个颜色</button><button id="wishBtn">🌟 许愿</button><button id="posterBtn">📸 存海报</button><button id="sendBtn">💌 我也寄一张</button>
+<button id="themeBtn">🎨 换个颜色</button><button id="wishBtn">🌟 许愿</button><button id="sendBtn">💌 我也寄一张</button>
 </div>
 <div id="start"><button id="starBtn">⭐</button><h2 id="startTitle">圣诞快乐</h2><p id="startText">有一棵星光圣诞树，<br>等你亲手点亮。</p><div class="tap">点 一 下 星 星</div></div>
 
@@ -207,7 +207,7 @@ document.getElementById('wishBtn').onclick=()=>{
   document.getElementById('giftTitle').textContent=document.getElementById('cap'+id.slice(3)).textContent;
   document.getElementById('giftText').textContent='这张拍立得挂在树上，\n是这个冬天的小小纪念。';
   openModal('giftModal')}});
-document.getElementById('posterBtn').onclick=()=>{
+const _pb=document.getElementById('posterBtn');if(_pb)_pb.onclick=()=>{
  const c=document.createElement('canvas');c.width=1080;c.height=1440;const g=c.getContext('2d');
  const gr=g.createLinearGradient(0,0,0,1440);gr.addColorStop(0,'#0a1233');gr.addColorStop(1,'#04061a');
  g.fillStyle=gr;g.fillRect(0,0,1080,1440);
@@ -271,4 +271,8 @@ document.getElementById('genBtn').onclick=async()=>{
 </script>
 
 
+<script>
+// no poster feature
+document.querySelectorAll('button,a').forEach(el=>{if(el.textContent.includes('存海报'))el.remove()});
+</script>
 </body></html>

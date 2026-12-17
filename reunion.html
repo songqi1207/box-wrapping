@@ -164,7 +164,7 @@ h1{color:#fff3d6;text-shadow:0 3px 18px rgba(40,5,0,.5)}h1 .gold{color:#ffbe5a}
  <div class="actions">
   <button class="bigbtn" id="wishBtn">🥢 开饭啦</button>
   <button class="pillbtn" id="scratchBtn">🪙 刮个福字</button>
-  <button class="pillbtn" id="posterBtn">🖼️ 存成图片</button>
+  
  </div>
  <p class="hint" id="hint">拆开信封，今晚一起吃年夜饭</p>
 </div>
@@ -326,7 +326,7 @@ document.addEventListener('click',e=>{
  if(e.target.closest('button')||e.target.closest('.modal')||e.target.closest('.overlay')||e.target.closest('input'))return;
  firework(e.clientX,e.clientY);chime(1200+Math.random()*600);
 });
-$('posterBtn').onclick=()=>{drawPoster();burst(40)};
+const _pb2=$('posterBtn');if(_pb2)_pb2.onclick=()=>{drawPoster();burst(40)};
 
 GIFTS[2].x=msg||'凭这张券，\n可以兑换一顿年夜饭，或者一个大红包。';
 $('startTitle').textContent='给 '+name+' 的团圆信';

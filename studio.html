@@ -245,7 +245,7 @@ h1{font-family:var(--hand);font-weight:400;font-size:clamp(26px,4.6dvh,34px);lin
  </div>
  <div class="finalBtns">
   <button class="btn voiceBtn" id="voiceBtn" style="display:none">🎙️ 听听 TA 说的话</button>
-  <button class="btn ghost" id="posterBtn">存成海报</button>
+  
  </div>
 </section>
 
@@ -507,7 +507,7 @@ if(voice){const b=$('voiceBtn');b.style.display='inline-block';
  b.onclick=()=>{if(a&&!a.paused){a.pause();b.textContent='🎙️ 听听 TA 说的话';return}
   a=new Audio(voice);a.play();b.textContent='播放中…点我暂停';
   a.onended=()=>b.textContent='🎙️ 再听一遍'}}
-$('posterBtn').onclick=()=>{
+const _pb2=$('posterBtn');if(_pb2)_pb2.onclick=()=>{
  const cv=document.createElement('canvas');cv.width=1080;cv.height=1440;
  const g=cv.getContext('2d');
  g.fillStyle='#1c3faa';g.fillRect(0,0,1080,1440);

@@ -222,7 +222,7 @@ body.light-steady .bulbDot{animation:none;opacity:1}
   <button class="gift g2" data-gift="1"><span class="bow">🎀</span><span class="lid"></span><span class="box"></span><span class="rib"></span><span class="tag">还有我</span></button>
   <button class="gift g3" data-gift="2"><span class="bow">🎀</span><span class="lid"></span><span class="box"></span><span class="rib"></span><span class="tag">别落下</span></button>
  </div>
- <div class="actions"><button class="bigbtn gold" id="wishBtn">🌟 写下 2027 的愿望</button><button class="pillbtn" id="posterBtn">🖼️ 存成图片</button></div>
+ <div class="actions"><button class="bigbtn gold" id="wishBtn">🌟 写下 2027 的愿望</button></div>
  <p class="hint" id="hint">先拆信，再点亮许愿树</p>
 </div>
 <div class="overlay" id="startOverlay"><div class="card">
@@ -539,7 +539,7 @@ document.getElementById('topperStar').addEventListener('click',makeWish);
   document.getElementById('giftTitle').textContent=document.getElementById('cap'+(i+1)).textContent;
   document.getElementById('giftText').textContent='这张拍立得挂在树上，\n是 2027 的小小纪念。';
   document.getElementById('giftModal').classList.add('show');chime(880+i*140)}});
-document.getElementById('posterBtn').onclick=()=>{
+const _pb=document.getElementById('posterBtn');if(_pb)_pb.onclick=()=>{
  const c=document.createElement('canvas');c.width=1080;c.height=1440;const g=c.getContext('2d');
  const grad=g.createLinearGradient(0,0,0,1440);grad.addColorStop(0,'#fffaf0');grad.addColorStop(.72,'#f7efdd');grad.addColorStop(1,'#efe0c4');
  g.fillStyle=grad;g.fillRect(0,0,1080,1440);

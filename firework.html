@@ -146,7 +146,7 @@ h1{color:#fff;text-shadow:0 3px 18px rgba(0,0,40,.6)}h1 .gold{color:#ffd682}
  <div class="actions">
   <button class="bigbtn" id="wishBtn">🎆 放一朵大的，写下愿望</button>
   <button class="pillbtn" id="scratchBtn">🪙 刮出愿望词</button>
-  <button class="pillbtn" id="posterBtn">🖼️ 存成图片</button>
+  
  </div>
  <p class="hint" id="hint">拆开信封，今晚的烟花为你放</p>
 </div>
@@ -313,7 +313,7 @@ $('giftModal').addEventListener('click',e=>{if(e.target.id==='giftModal')e.targe
   $('giftTitle').textContent=$('cap'+(i+1)).textContent;
   $('giftText').textContent=POL_TEXT;
   $('giftModal').classList.add('show');chime(880+i*140)}});
-$('posterBtn').onclick=()=>{drawPoster();burst(40)};
+const _pb2=$('posterBtn');if(_pb2)_pb2.onclick=()=>{drawPoster();burst(40)};
 
 GIFTS[2].x=msg||'凭这张券，\n可以兑换一次陪你跨年，或者一顿夜宵。';
 $('startTitle').textContent='给 '+name+' 的跨年信';
