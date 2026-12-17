@@ -177,7 +177,96 @@ body.started #bellBtn{opacity:1;pointer-events:auto}
 #sleigh.fly{animation:sleighFly 3.4s ease-in-out forwards}
 @keyframes sleighFly{0%{left:-180px;opacity:0;transform:translateY(10px)}12%{opacity:1}55%{transform:translateY(-16px)}100%{left:105vw;opacity:0;transform:translateY(-30px)}}
 #moonDisc{position:fixed;top:44px;right:20px;width:52px;height:52px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 34px 10px rgba(255,225,150,.55);z-index:1;pointer-events:none}
-</style></head><body>
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Ma+Shan+Zheng&display=swap" rel="stylesheet">
+<style id="gothic">
+:root{--wine:#2a0a12;--wine2:#4a0e1e;--gold:#d4af37;--gold2:#f3d27a;--cream:#f5e6c8}
+body{background:radial-gradient(ellipse at 50% 18%,#5c1226 0%,#38091a 45%,#16040c 100%)!important;color:var(--cream)}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:
+ radial-gradient(circle at 50% 34%,rgba(212,175,55,.20),transparent 42%),
+ repeating-linear-gradient(90deg,rgba(212,175,55,.05) 0 2px,transparent 2px 64px)}
+/* pointed arch stained glass */
+#arch{position:fixed;left:50%;top:4dvh;transform:translateX(-50%);width:min(360px,92vw);height:78dvh;z-index:0;pointer-events:none;
+ border:3px solid rgba(212,175,55,.75);border-radius:50% 50% 18px 18px/34% 34% 18px 18px;
+ background:conic-gradient(from 200deg at 50% 30%,rgba(122,16,44,.55),rgba(38,64,120,.45),rgba(212,175,55,.28),rgba(90,20,90,.45),rgba(122,16,44,.55));
+ box-shadow:inset 0 0 0 10px rgba(22,4,12,.65),inset 0 0 70px rgba(212,175,55,.35),0 0 60px rgba(122,16,44,.8);
+ animation:glassGlow 5s ease-in-out infinite}
+#arch::before,#arch::after{content:"";position:absolute;inset:14px;border:1.5px solid rgba(243,210,122,.55);border-radius:inherit}
+#arch::after{inset:26px;background:repeating-conic-gradient(from 0deg at 50% 32%,transparent 0 14deg,rgba(212,175,55,.16) 14deg 15deg)}
+@keyframes glassGlow{0%,100%{filter:brightness(.92)}50%{filter:brightness(1.14)}}
+#castle{position:fixed;left:0;right:0;bottom:0;height:22dvh;z-index:1;pointer-events:none;opacity:.9;transition:transform .3s ease-out}
+.hills{opacity:.25;filter:brightness(.35) sepia(.6)}
+/* lace curtains */
+.curtain{position:fixed;top:0;bottom:0;width:26vw;z-index:68;pointer-events:none;transition:transform 1.6s cubic-bezier(.6,.05,.3,1);
+ background:repeating-linear-gradient(90deg,#3d0716 0 14px,#5c1226 14px 28px,#2a0a12 28px 40px);
+ box-shadow:inset -18px 0 30px rgba(0,0,0,.6)}
+.curtain::after{content:"";position:absolute;top:0;bottom:0;width:34px;
+ background:radial-gradient(circle at 50% 12px,transparent 9px,rgba(243,210,122,.9) 10px,transparent 12px) 0 0/34px 34px repeat-y}
+#curL{left:0}#curR{right:0;transform:scaleX(-1)}
+#curL::after{right:-6px}#curR::after{right:-6px}
+body.env-open #curL{transform:translateX(-72%)}
+body.env-open #curR{transform:scaleX(-1) translateX(-72%)}
+body.started #curL{transform:translateX(-96%)}
+body.started #curR{transform:scaleX(-1) translateX(-96%)}
+#valance{position:fixed;top:0;left:0;right:0;height:54px;z-index:69;pointer-events:none;
+ background:radial-gradient(circle at 26px -8px,#5c1226 34px,#2a0a12 36px) 0 0/52px 54px repeat-x;
+ border-bottom:2px solid rgba(212,175,55,.7);filter:drop-shadow(0 8px 12px rgba(0,0,0,.6))}
+/* candles */
+.candle{position:fixed;bottom:9dvh;z-index:9;pointer-events:none;text-align:center;transition:transform .3s ease-out}
+.candle .flame{width:16px;height:30px;margin:auto;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;
+ background:radial-gradient(circle at 50% 78%,#fff6c8,#ffb347 55%,#e25822);transform-origin:50% 100%;
+ animation:flick 1.15s ease-in-out infinite;box-shadow:0 0 34px 14px rgba(255,170,60,.45)}
+.candle .stick{width:22px;height:74px;margin:2px auto 0;background:linear-gradient(90deg,#d9c39a,#fff3d6 45%,#b89a6a);border-radius:5px 5px 3px 3px}
+.candle .holder{width:52px;height:14px;margin:auto;background:linear-gradient(180deg,var(--gold2),#8a6d1f);border-radius:50%}
+@keyframes flick{0%,100%{transform:rotate(-3deg) scaleY(1)}30%{transform:rotate(4deg) scaleY(1.12)}60%{transform:rotate(-5deg) scaleY(.92)}}
+#candL{left:10px}#candR{right:10px}
+#candR .flame{animation-delay:.5s}
+/* vines */
+.vine{position:fixed;top:44px;z-index:8;width:88px;pointer-events:none;opacity:.95}
+#vineL{left:-8px}#vineR{right:-8px;transform:scaleX(-1)}
+/* typography & surfaces */
+h1,#startOverlay h2{font-family:"Cinzel Decorative","Ma Shan Zheng",serif!important;color:var(--cream)!important;text-shadow:0 0 24px rgba(212,175,55,.55),0 4px 18px rgba(0,0,0,.8)!important}
+h1 .gold{color:var(--gold2)!important}
+.sub,.hint{color:#e8cf9a!important}
+.chip,.pillbtn{background:rgba(42,10,18,.78)!important;border:1.5px solid var(--gold)!important;color:var(--gold2)!important;box-shadow:0 0 16px rgba(212,175,55,.25)}
+.bigbtn{background:linear-gradient(135deg,#7a102c,#4a0e1e)!important;border:1.5px solid var(--gold);color:var(--cream)!important;box-shadow:0 10px 28px rgba(0,0,0,.6),inset 0 0 18px rgba(212,175,55,.25);transition:transform .18s,box-shadow .18s}
+.bigbtn:hover,.pillbtn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 0 26px rgba(212,175,55,.65)}
+.bigbtn.gold{background:linear-gradient(135deg,var(--gold2),#b8860b)!important;color:#3a2403!important}
+#startOverlay{background:linear-gradient(180deg,rgba(22,4,12,0) 34%,rgba(22,4,12,.9) 100%)!important}
+#startOverlay p{color:#e8cf9a!important}#startOverlay .en{color:var(--gold2)!important;font-family:"Cinzel Decorative",serif}
+.envBody{background:linear-gradient(160deg,#5c1226,#2a0a12)!important;border:2px solid var(--gold)}
+.envFlap{background:linear-gradient(180deg,#7a102c,#38091a)!important;border-bottom:2px solid var(--gold)}
+.envCard{background:linear-gradient(180deg,#fdf3d8,#ecd9ae)!important;border:2px solid var(--gold)!important}
+.envDear{font-family:"Ma Shan Zheng",serif!important;color:#5c1226!important}
+.wax{background:radial-gradient(circle at 35% 30%,#c2274b,#5c0a20 72%)!important;border-color:var(--gold2)!important;box-shadow:0 0 0 4px rgba(212,175,55,.35),0 12px 28px rgba(0,0,0,.7)}
+.card{background:linear-gradient(180deg,#fdf3d8,#f0dcb2)!important;border:2px solid var(--gold);border-radius:14px!important;box-shadow:0 30px 70px rgba(0,0,0,.75),inset 0 0 0 6px rgba(212,175,55,.18)}
+.card::before{border-color:#b8860b!important}
+.card h2,.card h3{font-family:"Ma Shan Zheng",serif;color:#5c1226!important}
+.modal{background:rgba(10,2,6,.72)!important}
+.panel{background:linear-gradient(180deg,#fdf3d8,#ecd9ae)!important;border-top:3px solid var(--gold)}
+.panel h3{font-family:"Ma Shan Zheng",serif;color:#5c1226!important}
+.opt.on{background:#5c1226!important;border-color:var(--gold)!important;color:var(--cream)!important}
+.closeBtn{background:#5c1226!important;border:1.5px solid var(--gold);color:var(--cream)!important}
+.treeBox{filter:drop-shadow(0 0 30px rgba(212,175,55,.35)) drop-shadow(0 20px 24px rgba(0,0,0,.7))!important}
+.layer{stroke:rgba(212,175,55,.55)!important}
+.orn.lit{filter:drop-shadow(0 0 14px currentColor) drop-shadow(0 0 30px rgba(255,210,110,.8))}
+body.tree-lit .treeBox{filter:drop-shadow(0 0 46px rgba(243,210,122,.95))!important}
+.polaroid{background:#fdf3d8!important;border:1.5px solid var(--gold);border-radius:10px!important;box-shadow:0 16px 34px rgba(0,0,0,.65)}
+.polaroid .ph{background:linear-gradient(180deg,#38091a,#5c1226)!important;border:1px solid var(--gold)}
+.polaroid .cap{color:#5c1226!important;font-family:"Ma Shan Zheng",serif}
+.gift .box,.gift .lid{border:1.5px solid rgba(212,175,55,.8)}
+.g1 .box,.g1 .lid{background:linear-gradient(160deg,#7a102c,#38091a)!important}
+.g2 .box,.g2 .lid{background:linear-gradient(160deg,#123f2e,#081f16)!important}
+.g3 .box,.g3 .lid{background:linear-gradient(160deg,#8a6d1f,#4a3603)!important}
+.gift .tag{color:var(--gold2)!important;text-shadow:0 2px 8px #000}
+.gift:hover .lid{transform:translateY(-6px) rotate(-4deg)}
+#bellBtn{background:rgba(42,10,18,.85)!important;border-color:var(--gold)!important;box-shadow:0 0 22px rgba(212,175,55,.5)}
+#moonDisc{background:radial-gradient(circle at 40% 38%,#fff8dc,#e8cf9a)!important;box-shadow:0 0 50px 18px rgba(243,210,122,.5)!important}
+.floatWord{color:var(--gold2)!important;text-shadow:0 0 14px rgba(212,175,55,.9)}
+#lockNote{background:rgba(42,10,18,.85)!important;border-color:var(--gold)!important;color:var(--gold2)!important}
+@media (max-height:700px){.candle{display:none}.vine{width:60px}}
+</style>
+</head><body>
 <div class="moon"></div><div class="stars" id="stars"></div>
 <svg class="hills" viewBox="0 0 430 260" preserveAspectRatio="none" aria-hidden="true">
 <ellipse cx="60" cy="300" rx="280" ry="150" fill="#eef3df"/><ellipse cx="390" cy="310" rx="280" ry="160" fill="#f8f4e2"/>
@@ -376,7 +465,7 @@ function sizeSnow(){cv.width=innerWidth;cv.height=innerHeight;
  const n=snowMode==='off'?0:snowMode==='light'?70:170;
  flakes=Array.from({length:n},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:1+Math.random()*3.2,s:.5+Math.random()*1.5,ph:Math.random()*6.28}))}
 sizeSnow();addEventListener('resize',sizeSnow);
-(function loop(t){ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='rgba(201,162,90,.65)';
+(function loop(t){ctx.clearRect(0,0,cv.width,cv.height);ctx.fillStyle='rgba(243,210,122,.85)';
  flakes.forEach(f=>{f.y+=f.s;f.x+=Math.sin(t/900+f.ph)*.6;if(f.y>cv.height+6){f.y=-6;f.x=Math.random()*cv.width}
   ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.29);ctx.fill()});requestAnimationFrame(loop)})(0);
 let actx=null,musicOn=false,musicTimer=null;
@@ -627,4 +716,20 @@ document.querySelectorAll('.polaroid').forEach(el=>{
 </script>
 
 
+
+<div id="arch"></div>
+<svg id="castle" viewBox="0 0 430 160" preserveAspectRatio="none" aria-hidden="true"><path fill="#0d0208" d="M0 160V110h34V70l10-18 10 18v40h26V54l14-26 14 26v56h40V86l12-20 12 20v24h86V86l12-20 12 20v24h40V54l14-26 14 26v56h26V70l10-18 10 18v40h34v50z"/><g fill="#f3d27a" opacity=".9"><rect x="88" y="76" width="7" height="14" rx="3"/><rect x="208" y="98" width="8" height="16" rx="4"/><rect x="334" y="76" width="7" height="14" rx="3"/><rect x="46" y="92" width="6" height="11" rx="3"/><rect x="378" y="92" width="6" height="11" rx="3"/></g></svg>
+<svg class="vine" id="vineL" viewBox="0 0 90 260" aria-hidden="true"><path d="M44 0C20 60 70 110 40 170c-18 36 8 66 2 90" fill="none" stroke="#2e5c3a" stroke-width="4"/><g fill="#7a102c" stroke="#d4af37"><circle cx="38" cy="52" r="13"/><circle cx="56" cy="128" r="11"/><circle cx="34" cy="206" r="12"/></g><g fill="none" stroke="#f3d27a" stroke-width="2"><path d="M31 52a7 7 0 1 1 14 0a4 4 0 1 1-8 0"/><path d="M50 128a6 6 0 1 1 12 0a3.5 3.5 0 1 1-7 0"/><path d="M27 206a6.5 6.5 0 1 1 13 0a4 4 0 1 1-8 0"/></g><g fill="#2e5c3a"><ellipse cx="60" cy="84" rx="13" ry="6" transform="rotate(35 60 84)"/><ellipse cx="20" cy="160" rx="13" ry="6" transform="rotate(-35 20 160)"/><ellipse cx="58" cy="238" rx="12" ry="6" transform="rotate(30 58 238)"/></g></svg>
+<svg class="vine" id="vineR" viewBox="0 0 90 260" aria-hidden="true"><path d="M44 0C20 60 70 110 40 170c-18 36 8 66 2 90" fill="none" stroke="#2e5c3a" stroke-width="4"/><g fill="#7a102c" stroke="#d4af37"><circle cx="38" cy="52" r="13"/><circle cx="56" cy="128" r="11"/><circle cx="34" cy="206" r="12"/></g><g fill="none" stroke="#f3d27a" stroke-width="2"><path d="M31 52a7 7 0 1 1 14 0a4 4 0 1 1-8 0"/><path d="M50 128a6 6 0 1 1 12 0a3.5 3.5 0 1 1-7 0"/><path d="M27 206a6.5 6.5 0 1 1 13 0a4 4 0 1 1-8 0"/></g><g fill="#2e5c3a"><ellipse cx="60" cy="84" rx="13" ry="6" transform="rotate(35 60 84)"/><ellipse cx="20" cy="160" rx="13" ry="6" transform="rotate(-35 20 160)"/><ellipse cx="58" cy="238" rx="12" ry="6" transform="rotate(30 58 238)"/></g></svg>
+<div class="candle" id="candL"><div class="flame"></div><div class="stick"></div><div class="holder"></div></div>
+<div class="candle" id="candR"><div class="flame"></div><div class="stick"></div><div class="holder"></div></div>
+<div class="curtain" id="curL"></div><div class="curtain" id="curR"></div><div id="valance"></div>
+<script>
+// gothic parallax + gold dust tint
+addEventListener('pointermove',e=>{const dx=(e.clientX/innerWidth-.5),dy=(e.clientY/innerHeight-.5);
+ const c=document.getElementById('castle'),a=document.getElementById('arch'),m=document.getElementById('moonDisc');
+ if(c)c.style.transform='translateX('+(dx*-14)+'px)';
+ if(a)a.style.transform='translateX(calc(-50% + '+(dx*8)+'px)) translateY('+(dy*6)+'px)';
+ if(m)m.style.transform='translate('+(dx*18)+'px,'+(dy*10)+'px)';});
+</script>
 </body></html>
